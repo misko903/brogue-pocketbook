@@ -8,8 +8,9 @@
 // Loads <directory>/<code>.txt; "en" or a missing file leaves the English texts. False: no such file.
 bool langLoad(const char *directory, const char *code);
 const char *langCode(void);
-// The next of the languages in the directory after the present one, English included; its code and its own name.
-void langNext(const char *directory, char *code, int size);
+typedef struct { char code[16], name[48]; } Language;
+// The languages in the directory with their own names, English included, sorted by the code; returns their number.
+int langList(const char *directory, Language *out, int most);
 const char *langName(void);
 void langCapital(char *utf8);  // turns the first letter into a capital one, if it has one
 // The text in the chosen language, or the same pointer when there is no translation. Colour escapes of the

@@ -160,20 +160,31 @@ bool langLoad(const char *directory, const char *wanted) {
 const char *langCode(void) { return code; }
 const char *langName(void) { return name; }
 
-void langNext(const char *directory, char *out, int size) {
-    char after[16] = "", first[16] = "en";  // in the order of the codes, round and round
+static int byCode(const void *a, const void *b) { return strcmp(((const Language *)a)->code, ((const Language *)b)->code); }
+
+int langList(const char *directory, Language *out, int most) {
+    if (most < 1) return 0;
+    int count = 1;
+    strcpy(out[0].code, "en");
+    strcpy(out[0].name, "English");
     DIR *d = opendir(directory);
-    for (struct dirent *e; d && (e = readdir(d));) {
-        char one[16];
+    for (struct dirent *e; d && count < most && (e = readdir(d));) {
         const size_t n = strcspn(e->d_name, ".");
-        if (!n || n >= sizeof one || strcmp(e->d_name + n, ".txt")) continue;
-        snprintf(one, sizeof one, "%.*s", (int)n, e->d_name);
-        if (strcmp(one, code) > 0 && (!after[0] || strcmp(one, after) < 0)) strcpy(after, one);
-        if (strcmp(one, first) < 0) strcpy(first, one);
+        if (!n || n >= sizeof out[0].code || strcmp(e->d_name + n, ".txt")) continue;
+        char path[512], line[64] = "";
+        snprintf(path, sizeof path, "%s/%s", directory, e->d_name);
+        FILE *f = fopen(path, "rb");
+        if (!f) continue;
+        Language *l = &out[count++];
+        snprintf(l->code, sizeof l->code, "%.*s", (int)n, e->d_name);
+        const bool named = fgets(line, sizeof line, f) && !strncmp(line, "# ", 2);
+        line[strcspn(line, "\r\n")] = 0;
+        snprintf(l->name, sizeof l->name, "%.40s", named ? line + 2 : l->code);
+        fclose(f);
     }
     if (d) closedir(d);
-    if (strcmp("en", code) > 0 && (!after[0] || strcmp("en", after) < 0)) strcpy(after, "en");
-    snprintf(out, (size_t)size, "%s", after[0] ? after : first);
+    qsort(out, (size_t)count, sizeof *out, byCode);
+    return count;
 }
 
 void langReportMissing(void (*report)(const char *)) { reportMissing = report; }

@@ -55,7 +55,7 @@ static bool start(const char *assets, const char *saves, uint64_t seed) {
     static char full[PATH_MAX];
     if (!realpath(assets, full)) return false;
     if (getenv("BP_MISSING")) langReportMissing(missing);
-    const GameOptions o = {W, H, full, saves, NULL, getenv("BP_LANG"), true, seed, logLine};
+    const GameOptions o = {W, H, full, saves, NULL, getenv("BP_LANG"), true, getenv("BP_GUIDE") != NULL, seed, logLine};
     return gameStart(&o) && settle(60);
 }
 
@@ -137,7 +137,7 @@ static void cancelManyCommands(const char *assets, const char *dir) {
 static void resumeInSync(const char *assets, const char *dir) {
     static char full[PATH_MAX];
     CHECK(realpath(assets, full));
-    const GameOptions o = {W, H, full, dir, NULL, getenv("BP_LANG"), true, 0, watchLog};
+    const GameOptions o = {W, H, full, dir, NULL, getenv("BP_LANG"), true, false, 0, watchLog};
     CHECK(gameStart(&o) && settle(60));
     for (int i = 0; i < 5; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); }
     CHECK(!screenLost && gameInSync());
@@ -233,6 +233,34 @@ static void quitToTitle(const char *assets, const char *dir) {
     CHECK(gameStop(10000));
 }
 
+static bool chooseLanguage(const char *label, const char *name) {
+    button(BUTTON_MENU);
+    if (!settle(20) || !touch(label) || !touch(name)) return false;
+    if (shown(name)) gameInput(INPUT_ESCAPE, 0, 0);  // the menu stays open behind the list
+    return settle(20);
+}
+
+// The guide comes once in a new game, and again only from the menu.
+static void firstGame(const char *assets, const char *dir) {
+    setenv("BP_GUIDE", "1", 1);
+    CHECK(start(assets, dir, 5));
+    CHECK(shown("How to play")); CHECK(touch(" Play ")); CHECK(!shown("How to play"));
+    button(BUTTON_EXPLORE); CHECK(settle(20)); CHECK(!shown("How to play"));
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("How to play")); CHECK(shown("Amulet of Yendor"));
+    CHECK(touch(" Play "));
+    CHECK(gameStop(10000));
+}
+
+static void secondGame(const char *assets, const char *dir) {
+    (void)assets;
+    char command[PATH_MAX + 32];
+    snprintf(command, sizeof command, "rm -f %s/*.broguesave", dir);
+    CHECK(!system(command));
+    setenv("BP_GUIDE", "1", 1);
+    CHECK(start(assets, dir, 5)); CHECK(!shown("How to play"));
+    CHECK(gameStop(10000));
+}
+
 // Everything again in Slovak: the display is translated, the record of the game is the same.
 static void playInSlovak(const char *assets, const char *dir) {
     setenv("BP_LANG", "sk", 1);
@@ -243,13 +271,10 @@ static void playInSlovak(const char *assets, const char *dir) {
     for (int i = 0; i < 30; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); confirmMessages(); }
     CHECK(!gameWantsUpdate());
     button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Aktualizácie")); CHECK(gameWantsUpdate()); CHECK(!gameWantsUpdate());
-    // through all languages and back, from the menu; the choice is kept
-    button(BUTTON_MENU); CHECK(settle(20));
-    CHECK(touch("Jazyk")); CHECK(shown("Čeština")); CHECK(shown("Uložit a skončit"));
-    CHECK(touch("Jazyk")); CHECK(shown("Sprache: Deutsch")); CHECK(touch("Sprache")); CHECK(shown("Language: English"));
-    CHECK(touch("Language")); CHECK(shown("Idioma: Español")); CHECK(touch("Idioma")); CHECK(shown("Langue: Français"));
-    CHECK(touch("Langue")); CHECK(shown("Uložiť a skončiť"));
-    for (int i = 0; i < 3; i++) CHECK(touch(i == 2 ? "Sprache" : "Jazyk"));
+    // another language and back from the list in the menu; the choice is kept
+    CHECK(chooseLanguage("Jazyk", "Čeština")); CHECK(chooseLanguage("Jazyk", "Deutsch")); CHECK(chooseLanguage("Sprache", "Español"));
+    CHECK(chooseLanguage("Idioma", "Français")); CHECK(chooseLanguage("Langue", "Slovenčina")); CHECK(chooseLanguage("Jazyk", "English"));
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(shown("Language: English"));
     CHECK(touch("Save and exit")); CHECK(touch(" Yes ")); CHECK(gameFinished());
     CHECK(gameStop(10000));
 }
@@ -306,7 +331,12 @@ int main(int argc, char **argv) {
         if (!mkdtemp(dir)) return 1;
         const int code = child(playInSlovak, argv[2], dir) || child(languageIsKept, argv[2], dir) || child(resumeInSync, argv[2], dir);
         printf("Slovak: %s\n", code ? "FAILED" : "ok");
-        return code;
+        char other[] = "/tmp/bp-test-XXXXXX";
+        if (code || !mkdtemp(other)) return 1;
+        unsetenv("BP_LANG");
+        const int guide = child(firstGame, argv[2], other) || child(resumeInSync, argv[2], other) || child(secondGame, argv[2], other);
+        printf("guide: %s\n", guide ? "FAILED" : "ok");
+        return guide;
     }
     if (argc == 6 && !strcmp(argv[1], "--long")) {  // ASSETS SAVES SEED STEPS: a long easy game, then save it
         if (!start(argv[2], argv[3], strtoull(argv[4], NULL, 10))) return 1;

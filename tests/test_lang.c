@@ -27,9 +27,9 @@ int main(int argc, char **argv) {
     is("\x19\x50\x50\x50Quit and abandon game  ", "\x19\x50\x50\x50Skončiť a zahodiť hru  ");
     is("The goblin flies, moves quickly, and is immune to fire.", "Goblin: lieta, rýchlo sa pohybuje, je odolný voči ohňu.");
     is("qwerty asdf", "qwerty asdf");
-    char next[16];
-    langNext(argv[1], next, sizeof next);
-    if (strcmp(next, "cs")) { printf("FAIL next %s\n", next); failures++; }
+    Language list[16];
+    const int count = langList(argv[1], list, 16);
+    if (count != 6 || strcmp(list[0].name, "Čeština") || strcmp(list[2].code, "en")) { puts("FAIL list"); failures++; }
     // articles, their forms, the place of adjectives and wood as an adjective
     if (!langLoad(argv[1], "de")) { puts("FAIL de"); failures++; }
     is("you see the ogre shaman", "du bemerkst den Ogerschamanen");

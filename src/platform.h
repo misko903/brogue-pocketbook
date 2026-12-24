@@ -14,6 +14,7 @@ typedef struct {
     const char *openFile;   // a saved game to open; NULL = the newest one, or a new game
     const char *language;   // when the player has not chosen one yet; NULL = English
     bool updates;           // the menu offers to look for a new version
+    bool guide;             // the first new game begins with the guide
     uint64_t seed;          // of a new game; 0 = random
     void (*log)(const char *line);
 } GameOptions;

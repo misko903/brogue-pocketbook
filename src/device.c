@@ -217,7 +217,7 @@ static void start(void) {
     }
     static char language[3];
     snprintf(language, sizeof language, "%.2s", currentLang() ? currentLang() : "en");
-    const GameOptions options = {width, height, APP_DIR, saves, file, language, !testRun, 0, logLine};
+    const GameOptions options = {width, height, APP_DIR, saves, file, language, !testRun, !testRun, 0, logLine};
     running = pixels && gameStart(&options);
     if (!running) {
         Message(ICON_ERROR, "Brogue", "The game could not start. Unpack the whole zip again, please.\n" LOG_PATH, 10000);

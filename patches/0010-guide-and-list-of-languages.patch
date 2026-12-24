@@ -1,0 +1,94 @@
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -306,6 +306,11 @@
+         buttons[buttonCount].hotkey[0] = STEALTH_RANGE_KEY;
+         takeActionOurselves[buttonCount] = true;
+         buttonCount++;
++        if (!playingBack) {
++            strcpy(buttons[buttonCount].text, "  How to play  ");
++            buttons[buttonCount].hotkey[0] = BROGUE_HELP_KEY;
++            buttonCount++;
++        }
+         if (!playingBack && languageName()) {
+             snprintf(buttons[buttonCount].text, BUTTON_TEXT_SIZE, "  %s: %s  ", tr("Language"), languageName());
+             buttons[buttonCount].hotkey[0] = LANGUAGE_KEY;
+@@ -449,6 +454,49 @@
+     return -1;
+ }
+ 
++// A list of the languages under their own names.
++static void languageMenu(void) {
++    enum { MOST = 12, WIDTH = 24 };
++    const char *names[MOST];
++    brogueButton buttons[MOST];
++    short current = 0;
++    char title[COLS];
++    const short count = languageList(names, MOST, &current);
++
++    for (short i = 0; i < count; i++) {
++        initializeButton(&(buttons[i]));
++        snprintf(buttons[i].text, BUTTON_TEXT_SIZE, " [%c] %s", i == current ? 'X' : ' ', names[i]);
++        // as wide as the window, so that they stand one under another
++        while (strLenWithoutEscapes(buttons[i].text) < WIDTH - 2) strcat(buttons[i].text, " ");
++    }
++    snprintf(title, sizeof title, "%s", tr("Language"));
++
++    SavedDisplayBuffer rbuf = saveDisplayBuffer();
++    const short chosen = printTextBox(title, (COLS - WIDTH) / 2, 5, WIDTH, &white, &interfaceBoxColor, buttons, count);
++    restoreDisplayBuffer(&rbuf);
++    if (chosen >= 0 && chosen != current) setLanguage(chosen);
++}
++
++// The first steps; shown once by itself in the first new game, later from the menu.
++static void showGuide(void) {
++    enum { WIDTH = 50 };
++    brogueButton button;
++    char text[COLS * 40];
++
++    initializeButton(&button);
++    strcpy(button.text, "     Play     ");
++    snprintf(text, sizeof text, "%s\n\n%s\n\n%s\n\n%s\n\n%s\n\n%s", tr("How to play"),
++             tr("Bring the Amulet of Yendor from depth 26 back to the surface. When you die, the game is over and a new dungeon awaits."),
++             tr("Explore walks on its own and picks up items. Stairs takes you to the way down."),
++             tr("Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is."),
++             tr("Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near."),
++             tr("When you are hurt, choose \"Rest until better\" in the menu. This guide is there too."));
++
++    SavedDisplayBuffer rbuf = saveDisplayBuffer();
++    printTextBox(text, (COLS - WIDTH) / 2, 4, WIDTH, &white, &interfaceBoxColor, &button, 1);
++    restoreDisplayBuffer(&rbuf);
++}
++
+ #define MAX_MENU_BUTTON_COUNT 5
+ 
+ static void initializeMenuButtons(buttonState *state, brogueButton buttons[5]) {
+@@ -2625,7 +2673,7 @@
+             swapLastEquipment();
+             break;
+         case LANGUAGE_KEY:
+-            nextLanguage();
++            languageMenu();
+             displayRecentMessages();
+             updateFlavorText();
+             break;
+@@ -2672,7 +2720,7 @@
+             displayMessageArchive();
+             break;
+         case BROGUE_HELP_KEY:
+-            printHelpScreen();
++            showGuide();
+             break;
+         case FEATS_KEY:
+             displayFeatsScreen();
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -3185,7 +3185,8 @@
+     const char *tr(const char *english);
+     void upperCaseUtf8(char *theChar);
+     const char *languageName(void);     // NULL: there is only one language
+-    void nextLanguage(void);
++    short languageList(const char *names[], short most, short *current); // their number
++    void setLanguage(short i);
+     boolean canUpdate(void);
+     void askForUpdate(void);
+     // The character at i, which moves on by one byte less than the character has. Not ASCII: TEXT_GLYPH + Unicode.

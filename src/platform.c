@@ -364,19 +364,37 @@ static bool wantsUpdate;
 
 void upperCaseUtf8(char *c) { langCapital(c); }
 
-const char *languageName(void) {
-    char next[16];
-    langNext(languages, next, sizeof next);
-    return strcmp(next, langCode()) ? langName() : NULL;
+enum { LANGUAGES = 32 };
+static Language available[LANGUAGES];
+
+const char *languageName(void) { return langList(languages, available, LANGUAGES) > 1 ? langName() : NULL; }
+
+short languageList(const char *names[], short most, short *current) {
+    const int count = langList(languages, available, min(most, LANGUAGES));
+    for (int i = 0; i < count; i++) {
+        names[i] = available[i].name;
+        if (!strcmp(available[i].code, langCode())) *current = (short)i;
+    }
+    return (short)count;
 }
 
-void nextLanguage(void) {
-    char next[16];
-    langNext(languages, next, sizeof next);
-    if (!langLoad(languages, next)) return;
+void setLanguage(short i) {
+    if (!langLoad(languages, available[i].code)) return;
     FILE *f = fopen(LANGUAGE_FILE, "w");
-    if (f) { fprintf(f, "%s\n", next); fclose(f); }
-    say("language %s", next);
+    if (f) { fprintf(f, "%s\n", available[i].code); fclose(f); }
+    say("language %s", available[i].code);
+}
+
+// The guide opens by itself once, before the first step of the first new game.
+static bool guideIsDue(void) {
+    static const char *const SEEN = "guide";  // a file in the directory with the saved games
+    static bool asked;
+    if (asked || !opt.guide || !waitingForTurn || rogue.playbackMode) return false;
+    asked = true;
+    if (rogue.absoluteTurnNumber || !access(SEEN, F_OK)) return false;
+    FILE *f = fopen(SEEN, "w");
+    if (f) fclose(f);
+    return true;
 }
 
 static void chooseLanguage(void) {
@@ -485,6 +503,7 @@ static void pb_nextEvent(rogueEvent *e, boolean textInput, boolean colorsDance) 
         // names of files are not worth typing on a reader: a game keeps the proposed one, a record is only the last one
         push(KEYSTROKE, strncmp(textRequest.prompt, "Save recording", 14) ? RETURN_KEY : ESCAPE_KEY, 0);
     }
+    if (!queued && guideIsDue()) push(KEYSTROKE, BROGUE_HELP_KEY, 0);
     static bool lost;
     if (rogue.playbackOOS && !lost) say("the saved game is out of sync at turn %lu", (unsigned long)rogue.playerTurnNumber);
     lost = rogue.playbackOOS;

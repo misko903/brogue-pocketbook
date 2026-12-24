@@ -2,6 +2,12 @@
 # Brogue CE for PocketBook. How this file works: docs/translating.md
 
 [text]
+How to play	Ako hrať
+Bring the Amulet of Yendor from depth 26 back to the surface. When you die, the game is over and a new dungeon awaits.	Prines Amulet Yendoru z hĺbky 26 späť na povrch. Po smrti sa hra končí a čaká ťa nové podzemie.
+Explore walks on its own and picks up items. Stairs takes you to the way down.	Skúmať chodí samo a zbiera predmety. Schody ťa dovedú k ceste nadol.
+Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is.	Ťukni na miesto a pôjdeš tam, ťukni na príšeru a zaútočíš. Podrž prst na čomkoľvek a dozvieš sa, čo to je.
+Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near.	Ťukni na predmet v batohu a môžeš ho použiť, nasadiť alebo hodiť. Neznáme elixíry a zvitky skúšaj, keď nie je nablízku žiadna príšera.
+When you are hurt, choose "Rest until better" in the menu. This guide is there too.	Po zranení zvoľ v menu „Odpočívať do uzdravenia“. Nájdeš tam aj tento návod.
 Pure Mage	Čistý mág
 Ascend without using a weapon.	Vystúp na povrch bez použitia zbrane.
 Pure Warrior	Čistý bojovník
