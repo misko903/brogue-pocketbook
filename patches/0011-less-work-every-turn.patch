@@ -1,0 +1,728 @@
+--- a/src/brogue/Architect.c
++++ b/src/brogue/Architect.c
+@@ -3017,7 +3017,7 @@
+             }
+         }
+     }
+-    dijkstraScan(rogue.mapToShore, costMap, true);
++    dijkstraRescan(rogue.mapToShore, costMap, true);
+     freeGrid(costMap);
+ }
+ 
+@@ -3039,7 +3039,7 @@
+     }
+     fillGrid(rogue.wpDistance[wpIndex], 30000);
+     rogue.wpDistance[wpIndex][rogue.wpCoordinates[wpIndex].x][rogue.wpCoordinates[wpIndex].y] = 0;
+-    dijkstraScan(rogue.wpDistance[wpIndex], costMap, true);
++    dijkstraRescan(rogue.wpDistance[wpIndex], costMap, true);
+     freeGrid(costMap);
+ }
+ 
+--- a/src/brogue/Dijkstra.c
++++ b/src/brogue/Dijkstra.c
+@@ -41,24 +41,30 @@
+ 
+ static void pdsUpdate(pdsMap *map, boolean useDiagonals) {
+     short dirs = useDiagonals ? 8 : 4;
++    int offsets[8];
++    for (short dir = 0; dir < 8; dir++) {
++        offsets[dir] = nbDirs[dir][0] + DCOLS * nbDirs[dir][1];
++    }
+ 
+     pdsLink *head = map->front.right;
+     map->front.right = NULL;
+ 
+     while (head != NULL) {
+         for (short dir = 0; dir < dirs; dir++) {
+-            pdsLink *link = head + (nbDirs[dir][0] + DCOLS * nbDirs[dir][1]);
++            pdsLink *link = head + offsets[dir];
+             if (link < map->links || link >= map->links + DCOLS * DROWS) continue;
+ 
++            // most of the neighbors have been reached already
++            if (link->cost < 0 || head->distance + link->cost >= link->distance) continue;
++
+             // verify passability
+-            if (link->cost < 0) continue;
+             if (dir >= 4) {
+                 pdsLink *way1 = head + nbDirs[dir][0];
+                 pdsLink *way2 = head + DCOLS * nbDirs[dir][1];
+                 if (way1->cost == PDS_OBSTRUCTION || way2->cost == PDS_OBSTRUCTION) continue;
+             }
+ 
+-            if (head->distance + link->cost < link->distance) {
++            {
+                 link->distance = head->distance + link->cost;
+ 
+                 // reinsert the touched cell; it'll be close to the beginning of the list now, so
+@@ -206,6 +212,34 @@
+     pdsBatchOutput(&map, distanceMap, useDiagonals);
+ }
+ 
++// The same for a map that is calculated again and again: when nothing has changed since the last time, neither has
++// the result.
++void dijkstraRescan(short **distanceMap, short **costMap, boolean useDiagonals) {
++    static struct {
++        short **map;
++        short distances[DCOLS * DROWS], costs[DCOLS * DROWS], result[DCOLS * DROWS];
++    } known[MAX_WAYPOINT_COUNT + 1];
++    static short oldest = 0;
++    const size_t size = sizeof(known[0].result);    // a grid is one block, see allocGrid()
++    short i;
++
++    for (i = 0; i <= MAX_WAYPOINT_COUNT && known[i].map != distanceMap; i++);
++    if (i > MAX_WAYPOINT_COUNT) {
++        i = oldest;
++        oldest = (oldest + 1) % (MAX_WAYPOINT_COUNT + 1);
++        known[i].map = NULL;
++    }
++    if (known[i].map && !memcmp(known[i].costs, costMap[0], size) && !memcmp(known[i].distances, distanceMap[0], size)) {
++        memcpy(distanceMap[0], known[i].result, size);
++        return;
++    }
++    known[i].map = distanceMap;
++    memcpy(known[i].costs, costMap[0], size);
++    memcpy(known[i].distances, distanceMap[0], size);
++    dijkstraScan(distanceMap, costMap, useDiagonals);
++    memcpy(known[i].result, distanceMap[0], size);
++}
++
+ void calculateDistances(short **distanceMap,
+                         short destinationX, short destinationY,
+                         unsigned long blockingTerrainFlags,
+--- a/src/brogue/Globals.c
++++ b/src/brogue/Globals.c
+@@ -573,22 +573,28 @@
+  /*MUD_DOORWAY*/                {G_DOORWAY, &mudWallForeColor,      &refuseBackColor,   25, 50, DF_EMBERS,0,0,                              0,  NO_LIGHT,       (T_OBSTRUCTS_VISION | T_OBSTRUCTS_GAS | T_IS_FLAMMABLE), (TM_STAND_IN_TILE | TM_VISUALLY_DISTINCT), "hanging animal skins", "you push through the animal skins that hang across the threshold."},
+ };
+ 
++// The columns of tileCatalog that are read for every cell of the map every turn. A whole row of the catalog takes
++// several lines of the cache of the processor, and there are thousands of cells.
++unsigned long tileFlags[NUMBER_TILETYPES], tileMechFlags[NUMBER_TILETYPES];
++short tilePromoteChance[NUMBER_TILETYPES], tileGlowLight[NUMBER_TILETYPES];
++
++void initializeTileTables(void) {
++    for (int i = 0; i < NUMBER_TILETYPES; i++) {
++        tileFlags[i] = tileCatalog[i].flags;
++        tileMechFlags[i] = tileCatalog[i].mechFlags;
++        tilePromoteChance[i] = tileCatalog[i].promoteChance;
++        tileGlowLight[i] = tileCatalog[i].glowLight;
++    }
++}
++
+ unsigned long terrainFlags(pos p) {
+-    return (
+-        tileCatalog[pmapAt(p)->layers[DUNGEON]].flags
+-        | tileCatalog[pmapAt(p)->layers[LIQUID]].flags
+-        | tileCatalog[pmapAt(p)->layers[SURFACE]].flags
+-        | tileCatalog[pmapAt(p)->layers[GAS]].flags
+-    );
++    const enum tileType *layers = pmapAt(p)->layers;
++    return tileFlags[layers[DUNGEON]] | tileFlags[layers[LIQUID]] | tileFlags[layers[SURFACE]] | tileFlags[layers[GAS]];
+ }
+ 
+ unsigned long terrainMechFlags(pos loc) {
+-    return (
+-        tileCatalog[pmapAt(loc)->layers[DUNGEON]].mechFlags
+-        | tileCatalog[pmapAt(loc)->layers[LIQUID]].mechFlags
+-        | tileCatalog[pmapAt(loc)->layers[SURFACE]].mechFlags
+-        | tileCatalog[pmapAt(loc)->layers[GAS]].mechFlags
+-    );
++    const enum tileType *layers = pmapAt(loc)->layers;
++    return tileMechFlags[layers[DUNGEON]] | tileMechFlags[layers[LIQUID]] | tileMechFlags[layers[SURFACE]] | tileMechFlags[layers[GAS]];
+ }
+ 
+ 
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -1571,6 +1571,15 @@
+     color foreColor, backColor;
+     brogueAssert(isPosInMap(loc));
+ 
++    if (rogue.playbackFastForward) {
++        // Nothing is drawn now (see plotCharWithColor). Only a cell that is being remembered has to be looked at.
++        const unsigned long flags = pmapAt(loc)->flags;
++        if ((flags & STABLE_MEMORY) || !(flags & (DISCOVERED | MAGIC_MAPPED))
++            || (flags & (ANY_KIND_OF_VISIBLE | ITEM_DETECTED | HAS_PLAYER))) {
++            return;
++        }
++    }
++
+     getCellAppearance(loc, &cellChar, &foreColor, &backColor);
+     plotCharWithColor(cellChar, mapToWindow(loc), &foreColor, &backColor);
+ }
+--- a/src/brogue/Light.c
++++ b/src/brogue/Light.c
+@@ -51,18 +51,129 @@
+ }
+ 
+ // Returns true if any part of the light hit cells that are in the player's field of view.
++// Most lights shine from the same place on the same cells turn after turn. The cells are remembered with their
++// brightness until something that blocks sight changes, see noticeBlockedSight().
++typedef struct litCell { unsigned char x, y; short multiplier; } litCell;
++
++typedef struct litArea {
++    fixpt radius;                       // 0: nothing is remembered
++    short fadeToPercent;
++    boolean isMinersLight, passThroughCreatures;
++    int cells, cellCount;               // in litCells
++    int walls, wallCount;               // in litWalls and wallCells
++} litArea;
++
++enum { LIT_CELLS_MAX = 40000, LIT_WALLS_MAX = 30000, WALLS_OF_LIGHT_MAX = 3000 };
++
++static litArea litAreas[DCOLS][DROWS];
++static litCell litCells[LIT_CELLS_MAX], wallCells[LIT_WALLS_MAX];
++static fovWall litWalls[LIT_WALLS_MAX];
++static int litCellCount, litWallCount;
++static boolean sightIsNoticed = false;  // during updateLighting nothing moves
++
++static void forgetLitAreas(void) {
++    memset(litAreas, 0, sizeof(litAreas));
++    litCellCount = litWallCount = 0;
++}
++
++// Called before the lights are painted: has a wall, a door, a creature... moved since the last time?
++static void noticeBlockedSight(void) {
++    static uint32_t blocked[DCOLS][2];
++    boolean terrainChanged = false, creaturesChanged = false;
++    for (int i = 0; i < DCOLS; i++) {
++        uint32_t terrain = 0, creatures = 0;
++        for (int j = 0; j < DROWS; j++) {
++            terrain |= (uint32_t) (cellHasTerrainFlag((pos){ i, j }, T_OBSTRUCTS_VISION) != 0) << j;
++            creatures |= (uint32_t) ((pmap[i][j].flags & (HAS_MONSTER | HAS_PLAYER)) != 0) << j;
++        }
++        terrainChanged = terrainChanged || terrain != blocked[i][0];
++        creaturesChanged = creaturesChanged || creatures != blocked[i][1];
++        blocked[i][0] = terrain;
++        blocked[i][1] = creatures;
++    }
++    if (terrainChanged) {
++        forgetLitAreas();
++    } else if (creaturesChanged) {
++        // they are in the way of a few lights only
++        for (int i = 0; i < DCOLS; i++) {
++            for (int j = 0; j < DROWS; j++) {
++                if (!litAreas[i][j].passThroughCreatures) {
++                    litAreas[i][j] = (litArea) { 0 };
++                }
++            }
++        }
++    }
++}
++
++static const litArea *areaOfLight(const lightSource *theLight, short x, short y, fixpt radius, boolean isMinersLight) {
++    const short radiusRounded = fp_round(radius), fadeToPercent = theLight->radialFadeToPercent;
++    litArea *area = &litAreas[x][y];
++    if (area->radius == radius && area->fadeToPercent == fadeToPercent && area->isMinersLight == isMinersLight
++        && area->passThroughCreatures == theLight->passThroughCreatures) {
++        return area;
++    }
++
++    static fovWall walls[WALLS_OF_LIGHT_MAX];
++    short wallCount = 0;
++    char grid[DCOLS][DROWS];
++    const short x0 = max(0, x - radiusRounded), x1 = min(DCOLS, x + radiusRounded);
++    const short y0 = max(0, y - radiusRounded), y1 = min(DROWS, y + radiusRounded);
++    if (litCellCount + DCOLS * DROWS > LIT_CELLS_MAX || litWallCount + WALLS_OF_LIGHT_MAX > LIT_WALLS_MAX) {
++        forgetLitAreas();
++    }
++    // zero out only the relevant rectangle of the grid
++    for (short i = x0; i < x1; i++) {
++        for (short j = y0; j < y1; j++) {
++            grid[i][j] = 0;
++        }
++    }
++    getFOVMaskAndWalls(grid, x, y, radius, T_OBSTRUCTS_VISION, (theLight->passThroughCreatures ? 0 : (HAS_MONSTER | HAS_PLAYER)),
++                       !isMinersLight, walls, &wallCount, WALLS_OF_LIGHT_MAX);
++    brogueAssert(wallCount <= WALLS_OF_LIGHT_MAX);
++
++    // The numbers fit into 32 bits, and a division of 64 bits is slow on the processors of readers.
++#define MULTIPLIER(i, j) (100 - (int32_t) ((100 - fadeToPercent) * fp_sqrt((((i)-x) * ((i)-x) + ((j)-y) * ((j)-y)) * FP_FACTOR)) / (int32_t) radius)
++    *area = (litArea) { radius, fadeToPercent, isMinersLight, theLight->passThroughCreatures, litCellCount, 0, litWallCount, 0 };
++    for (short i = x0; i < x1; i++) {
++        for (short j = y0; j < y1; j++) {
++            if (grid[i][j]) {
++                litCells[litCellCount++] = (litCell) { i, j, MULTIPLIER(i, j) };
++            }
++        }
++    }
++    for (short w = 0; w < min(wallCount, WALLS_OF_LIGHT_MAX); w++) {
++        if (walls[w].x >= x0 && walls[w].x < x1 && walls[w].y >= y0 && walls[w].y < y1) {
++            wallCells[litWallCount] = (litCell) { walls[w].x, walls[w].y, MULTIPLIER(walls[w].x, walls[w].y) };
++            litWalls[litWallCount++] = walls[w];
++        }
++    }
++#undef MULTIPLIER
++    area->cellCount = litCellCount - area->cells;
++    area->wallCount = litWallCount - area->walls;
++    return area;
++}
++
++static boolean lightCell(const litCell *cell, const short colorComponents[3], boolean dispelShadows) {
++    pcell *p = &pmap[cell->x][cell->y];
++    short *light = tmap[cell->x][cell->y].light;
++    for (int k = 0; k < 3; k++) {
++        light[k] += colorComponents[k] * cell->multiplier / 100;
++    }
++    if (dispelShadows) {
++        p->flags &= ~IS_IN_SHADOW;
++    }
++    return (p->flags & (IN_FIELD_OF_VIEW | ANY_KIND_OF_VISIBLE)) != 0;
++}
++
+ boolean paintLight(const lightSource *theLight, short x, short y, boolean isMinersLight, boolean maintainShadows) {
+-    short i, j, k;
+-    short colorComponents[3], randComponent, lightMultiplier;
+-    short fadeToPercent, radiusRounded;
++    short colorComponents[3], randComponent;
+     fixpt radius;
+-    char grid[DCOLS][DROWS];
+     boolean dispelShadows, overlappedFieldOfView;
+ 
+     brogueAssert(rogue.RNG == RNG_SUBSTANTIVE);
+ 
+-    radius = randClump(theLight->lightRadius) * FP_FACTOR / 100;
+-    radiusRounded = fp_round(radius);
++    const short hundredths = randClump(theLight->lightRadius);
++    radius = hundredths / 100 * FP_FACTOR + hundredths % 100 * (int32_t) FP_FACTOR / 100;
+ 
+     randComponent = rand_range(0, theLight->lightColor->rand);
+     colorComponents[0] = randComponent + theLight->lightColor->red + rand_range(0, theLight->lightColor->redRand);
+@@ -73,31 +184,26 @@
+     // so the player can be in shadow despite casting his own light.
+     dispelShadows = !maintainShadows && (colorComponents[0] + colorComponents[1] + colorComponents[2]) > 0;
+ 
+-    fadeToPercent = theLight->radialFadeToPercent;
+-
+-    // zero out only the relevant rectangle of the grid
+-    for (i = max(0, x - radiusRounded); i < DCOLS && i < x + radiusRounded; i++) {
+-        for (j = max(0, y - radiusRounded); j < DROWS && j < y + radiusRounded; j++) {
+-            grid[i][j] = 0;
+-        }
++    if (!sightIsNoticed) {
++        noticeBlockedSight();
+     }
+-
+-    getFOVMask(grid, x, y, radius, T_OBSTRUCTS_VISION, (theLight->passThroughCreatures ? 0 : (HAS_MONSTER | HAS_PLAYER)),
+-               (!isMinersLight));
+-
+     overlappedFieldOfView = false;
++    const litArea *area = areaOfLight(theLight, x, y, radius, isMinersLight);
+ 
+-    for (i = max(0, x - radiusRounded); i < DCOLS && i < x + radiusRounded; i++) {
+-        for (j = max(0, y - radiusRounded); j < DROWS && j < y + radiusRounded; j++) {
+-            if (grid[i][j]) {
+-                lightMultiplier =   100 - (100 - fadeToPercent) * fp_sqrt(((i-x) * (i-x) + (j-y) * (j-y)) * FP_FACTOR) / radius;
+-                for (k=0; k<3; k++) {
+-                    tmap[i][j].light[k] += colorComponents[k] * lightMultiplier / 100;;
+-                }
+-                if (dispelShadows) {
+-                    pmap[i][j].flags &= ~IS_IN_SHADOW;
+-                }
+-                if (pmap[i][j].flags & (IN_FIELD_OF_VIEW | ANY_KIND_OF_VISIBLE)) {
++    for (int i = 0; i < area->cellCount; i++) {
++        if (lightCell(&litCells[area->cells + i], colorComponents, dispelShadows)) {
++            overlappedFieldOfView = true;
++        }
++    }
++    if (area->wallCount) {
++        // a wall can be listed several times, seen from different cells
++        static unsigned long painted[DCOLS][DROWS], painting = 0;
++        painting++;
++        for (int i = 0; i < area->wallCount; i++) {
++            const fovWall *wall = &litWalls[area->walls + i];
++            if (painted[wall->x][wall->y] != painting && (pmap[wall->xFront][wall->yFront].flags & IN_FIELD_OF_VIEW)) {
++                painted[wall->x][wall->y] = painting;
++                if (lightCell(&wallCells[area->walls + i], colorComponents, dispelShadows)) {
+                     overlappedFieldOfView = true;
+                 }
+             }
+@@ -223,12 +329,15 @@
+         }
+     }
+ 
++    noticeBlockedSight();
++    sightIsNoticed = true;
++
+     // Paint all glowing tiles.
+     for (i = 0; i < DCOLS; i++) {
+         for (j = 0; j < DROWS; j++) {
+             for (layer = 0; layer < NUMBER_TERRAIN_LAYERS; layer++) {
+                 tile = pmap[i][j].layers[layer];
+-                if (tileCatalog[tile].glowLight) {
++                if (tileGlowLight[tile]) {
+                     paintLight(&(lightCatalog[tileCatalog[tile].glowLight]), i, j, false, false);
+                 }
+             }
+@@ -268,6 +377,7 @@
+ 
+     // Miner's light:
+     paintLight(&rogue.minersLight, player.loc.x, player.loc.y, true, true);
++    sightIsNoticed = false;
+ 
+     if (player.status[STATUS_INVISIBLE]) {
+         player.info.foreColor = &playerInvisibleColor;
+--- a/src/brogue/Math.c
++++ b/src/brogue/Math.c
+@@ -126,6 +126,25 @@
+     unsigned long div;
+     long r;
+ 
++    if (n < 0x10000) {
++        // The same numbers as below. The processors of readers divide slowly, and x * n / 2^32 is at most by one
++        // lower than x / div when n is this small.
++        static uint32_t divisors[256];
++        uint32_t step = n < 256 ? divisors[n] : 0;
++        if (!step) {
++            step = UINT32_MAX / (uint32_t) n;
++            if (n < 256) {
++                divisors[n] = step;
++            }
++        }
++        do {
++            const uint32_t x = ranval(&(RNGState[RNG]));
++            const uint32_t quotient = (uint32_t) (((uint64_t) x * (uint32_t) n) >> 32);
++            r = quotient + (x - quotient * step >= step);
++        } while (r >= n);
++        return r;
++    }
++
+     div = RAND_MAX_COMBO/n;
+ 
+     do {
+@@ -234,6 +253,8 @@
+         693567, 696657, 699733, 702795, 705845, 708881, 711903, 714913, 717911, 720896, 723869, 726829, 729779, 732715, 735639, 738553
+     };
+ 
++    static struct { fixpt square, root; } known[256];   // the same few numbers come again and again; 0 has the root 0
++
+     if (u < 0) return -fp_sqrt(-u);
+ 
+     if ((u & (127LL << FP_BASE)) == u) {
+@@ -241,6 +262,11 @@
+         return SQUARE_ROOTS[u >> FP_BASE];
+     }
+ 
++    const int slot = (int) ((u ^ (u >> FP_BASE)) & 255);
++    if (known[slot].square == u) {
++        return known[slot].root;
++    }
++
+     // Find the unique k such that 2^(k-1) <= u < 2^k
+     // FP_BASE is the msbpos-1 of FP_FACTOR ("one")
+     int k = msbpos(u) - FP_BASE;
+@@ -265,6 +291,8 @@
+         }
+     }
+ 
++    known[slot].square = u;
++    known[slot].root = x;
+     return x;
+ }
+ 
+--- a/src/brogue/Movement.c
++++ b/src/brogue/Movement.c
+@@ -2411,31 +2411,29 @@
+     }
+ }
+ 
+-// Returns a boolean grid indicating whether each square is in the field of view of (loc.x, loc.y).
+-// forbiddenTerrain is the set of terrain flags that will block vision (but the blocking cell itself is
+-// illuminated); forbiddenFlags is the set of map flags that will block vision.
+-// If cautiousOnWalls is set, we will not illuminate blocking tiles unless the tile one space closer to the origin
+-// is visible to the player; this is to prevent lights from illuminating a wall when the player is on the other
+-// side of the wall.
+-void getFOVMask(char grid[DCOLS][DROWS], short xLoc, short yLoc, fixpt maxRadius,
+-                unsigned long forbiddenTerrain, unsigned long forbiddenFlags, boolean cautiousOnWalls) {
+-    pos loc = { xLoc, yLoc };
+-
+-    for (int i=1; i<=8; i++) {
+-        scanOctantFOV(grid, loc.x, loc.y, i, maxRadius, 1, LOS_SLOPE_GRANULARITY * -1, 0,
+-                      forbiddenTerrain, forbiddenFlags, cautiousOnWalls);
+-    }
++typedef struct fovScan {
++    char (*grid)[DROWS];
++    pos origin;
++    short xColumn, xRow, yColumn, yRow;     // the octant: where a step to the next column or row goes
++    fixpt maxRadius, radiusSquared;
++    unsigned long forbiddenTerrain, forbiddenFlags;
++    boolean cautiousOnWalls;
++    fovWall *walls;                         // with cautiousOnWalls: only list the walls and leave the test to the caller
++    short *wallCount, wallsMax;
++} fovScan;
++
++static boolean blocksSight(const fovScan *s, short x, short y) {
++    const pcell *cell = &pmap[x][y];
++    return (((tileFlags[cell->layers[DUNGEON]] | tileFlags[cell->layers[LIQUID]]
++              | tileFlags[cell->layers[SURFACE]] | tileFlags[cell->layers[GAS]]) & s->forbiddenTerrain)
++            || (cell->flags & s->forbiddenFlags));
+ }
+ 
+ // This is a custom implementation of recursive shadowcasting.
+-void scanOctantFOV(char grid[DCOLS][DROWS], short xLoc, short yLoc, short octant, fixpt maxRadius,
+-                   short columnsRightFromOrigin, long startSlope, long endSlope, unsigned long forbiddenTerrain,
+-                   unsigned long forbiddenFlags, boolean cautiousOnWalls) {
+-    const pos loc = { xLoc, yLoc };
++static void scanOctantFOV(const fovScan *s, short columnsRightFromOrigin, long startSlope, long endSlope) {
++    if (columnsRightFromOrigin * FP_FACTOR >= s->maxRadius) return;
+ 
+-    if (columnsRightFromOrigin * FP_FACTOR >= maxRadius) return;
+-
+-    short i, a, b, iStart, iEnd, x, y, x2, y2; // x and y are temporary variables on which we do the octant transform
++    short i, a, b, iStart, iEnd, x, y;
+     long newStartSlope, newEndSlope;
+     boolean cellObstructed;
+ 
+@@ -2448,46 +2446,41 @@
+     iEnd = max(a, b);
+ 
+     // restrict vision to a circle of radius maxRadius
+-    if ((columnsRightFromOrigin*columnsRightFromOrigin + iEnd*iEnd) >= maxRadius*maxRadius / FP_FACTOR / FP_FACTOR) {
++    if ((columnsRightFromOrigin*columnsRightFromOrigin + iEnd*iEnd) >= s->radiusSquared) {
+         return;
+     }
+-    if ((columnsRightFromOrigin*columnsRightFromOrigin + iStart*iStart) >= maxRadius*maxRadius / FP_FACTOR / FP_FACTOR) {
+-        iStart = (int) (-1 * fp_sqrt((maxRadius*maxRadius / FP_FACTOR) - (columnsRightFromOrigin*columnsRightFromOrigin * FP_FACTOR)) / FP_FACTOR);
++    if ((columnsRightFromOrigin*columnsRightFromOrigin + iStart*iStart) >= s->radiusSquared) {
++        iStart = (int) (-1 * fp_sqrt((s->maxRadius*s->maxRadius / FP_FACTOR) - (columnsRightFromOrigin*columnsRightFromOrigin * FP_FACTOR)) / FP_FACTOR);
+     }
+ 
+-    x = loc.x + columnsRightFromOrigin;
+-    y = loc.y + iStart;
+-    betweenOctant1andN(&x, &y, loc.x, loc.y, octant);
+-    boolean currentlyLit = coordinatesAreInMap(x, y) && !(cellHasTerrainFlag((pos){ x, y }, forbiddenTerrain) ||
+-                                                          (pmap[x][y].flags & forbiddenFlags));
+-    for (i = iStart; i <= iEnd; i++) {
+-        x = loc.x + columnsRightFromOrigin;
+-        y = loc.y + i;
+-        betweenOctant1andN(&x, &y, loc.x, loc.y, octant);
++    x = s->origin.x + columnsRightFromOrigin * s->xColumn + iStart * s->xRow;
++    y = s->origin.y + columnsRightFromOrigin * s->yColumn + iStart * s->yRow;
++    boolean currentlyLit = coordinatesAreInMap(x, y) && !blocksSight(s, x, y);
++    for (i = iStart; i <= iEnd; i++, x += s->xRow, y += s->yRow) {
+         if (!coordinatesAreInMap(x, y)) {
+             // We're off the map -- here there be memory corruption.
+             continue;
+         }
+-        cellObstructed = (cellHasTerrainFlag((pos){ x, y }, forbiddenTerrain) || (pmap[x][y].flags & forbiddenFlags));
++        cellObstructed = blocksSight(s, x, y);
+         // if we're cautious on walls and this is a wall:
+-        if (cautiousOnWalls && cellObstructed) {
++        if (s->cautiousOnWalls && cellObstructed) {
+             // (x2, y2) is the tile one space closer to the origin from the tile we're on:
+-            x2 = loc.x + columnsRightFromOrigin - 1;
+-            y2 = loc.y + i;
+-            if (i < 0) {
+-                y2++;
+-            } else if (i > 0) {
+-                y2--;
+-            }
+-            betweenOctant1andN(&x2, &y2, loc.x, loc.y, octant);
+-
+-            if (pmap[x2][y2].flags & IN_FIELD_OF_VIEW) {
++            const short closer = (i < 0) - (i > 0);
++            const short x2 = x - s->xColumn + closer * s->xRow;
++            const short y2 = y - s->yColumn + closer * s->yRow;
++
++            if (s->walls) {
++                if (*s->wallCount < s->wallsMax) {
++                    s->walls[*s->wallCount] = (fovWall) { x, y, x2, y2 };
++                }
++                (*s->wallCount)++;
++            } else if (pmap[x2][y2].flags & IN_FIELD_OF_VIEW) {
+                 // previous tile is visible, so illuminate
+-                grid[x][y] = 1;
++                s->grid[x][y] = 1;
+             }
+         } else {
+             // illuminate
+-            grid[x][y] = 1;
++            s->grid[x][y] = 1;
+         }
+         if (!cellObstructed && !currentlyLit) { // next column slope starts here
+             newStartSlope = (long int) ((LOS_SLOPE_GRANULARITY * (i) - LOS_SLOPE_GRANULARITY / 2) / (columnsRightFromOrigin * 2 + 1) * 2);
+@@ -2497,8 +2490,7 @@
+                             / (columnsRightFromOrigin * 2 - 1) * 2);
+             if (newStartSlope <= newEndSlope) {
+                 // run next column
+-                scanOctantFOV(grid, loc.x, loc.y, octant, maxRadius, columnsRightFromOrigin + 1, newStartSlope, newEndSlope,
+-                              forbiddenTerrain, forbiddenFlags, cautiousOnWalls);
++                scanOctantFOV(s, columnsRightFromOrigin + 1, newStartSlope, newEndSlope);
+             }
+             currentlyLit = false;
+         }
+@@ -2507,12 +2499,42 @@
+         newEndSlope = endSlope;
+         if (newStartSlope <= newEndSlope) {
+             // run next column
+-            scanOctantFOV(grid, loc.x, loc.y, octant, maxRadius, columnsRightFromOrigin + 1, newStartSlope, newEndSlope,
+-                          forbiddenTerrain, forbiddenFlags, cautiousOnWalls);
++            scanOctantFOV(s, columnsRightFromOrigin + 1, newStartSlope, newEndSlope);
+         }
+     }
+ }
+ 
++// Returns a boolean grid indicating whether each square is in the field of view of (loc.x, loc.y).
++// forbiddenTerrain is the set of terrain flags that will block vision (but the blocking cell itself is
++// illuminated); forbiddenFlags is the set of map flags that will block vision.
++// If cautiousOnWalls is set, we will not illuminate blocking tiles unless the tile one space closer to the origin
++// is visible to the player; this is to prevent lights from illuminating a wall when the player is on the other
++// side of the wall.
++void getFOVMask(char grid[DCOLS][DROWS], short xLoc, short yLoc, fixpt maxRadius,
++                unsigned long forbiddenTerrain, unsigned long forbiddenFlags, boolean cautiousOnWalls) {
++    getFOVMaskAndWalls(grid, xLoc, yLoc, maxRadius, forbiddenTerrain, forbiddenFlags, cautiousOnWalls, NULL, NULL, 0);
++}
++
++// The same, but with a list of walls: with cautiousOnWalls they are listed there and not tested. wallCount may get
++// higher than wallsMax, then the list is not complete.
++void getFOVMaskAndWalls(char grid[DCOLS][DROWS], short xLoc, short yLoc, fixpt maxRadius,
++                        unsigned long forbiddenTerrain, unsigned long forbiddenFlags, boolean cautiousOnWalls,
++                        fovWall *walls, short *wallCount, short wallsMax) {
++    // the same order and directions as in betweenOctant1andN()
++    static const short octants[8][4] = {{1, 0, 0, 1}, {1, 0, 0, -1}, {0, -1, 1, 0}, {0, 1, 1, 0},
++                                        {-1, 0, 0, -1}, {-1, 0, 0, 1}, {0, 1, -1, 0}, {0, -1, -1, 0}};
++    fovScan s = {grid, {xLoc, yLoc}, 0, 0, 0, 0, maxRadius, maxRadius*maxRadius / FP_FACTOR / FP_FACTOR,
++                 forbiddenTerrain, forbiddenFlags, cautiousOnWalls, walls, wallCount, wallsMax};
++
++    for (int i=0; i<8; i++) {
++        s.xColumn = octants[i][0];
++        s.xRow = octants[i][1];
++        s.yColumn = octants[i][2];
++        s.yRow = octants[i][3];
++        scanOctantFOV(&s, 1, LOS_SLOPE_GRANULARITY * -1, 0);
++    }
++}
++
+ void addScentToCell(short x, short y, short distance) {
+     unsigned short value;
+     if (!cellHasTerrainFlag((pos){ x, y }, T_OBSTRUCTS_SCENT) || !cellHasTerrainFlag((pos){ x, y }, T_OBSTRUCTS_PASSABILITY)) {
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -1245,6 +1245,12 @@
+ #define clamp(x, low, hi)   (min(hi, max(x, low))) // pins x to the [y, z] interval
+ 
+ unsigned long terrainFlags(pos loc);
++extern unsigned long tileFlags[], tileMechFlags[];
++extern short tilePromoteChance[], tileGlowLight[];
++void initializeTileTables(void);
++
++// A wall that is lit only when the cell in front of it is in the field of view of the player.
++typedef struct fovWall { unsigned char x, y, xFront, yFront; } fovWall;
+ unsigned long terrainMechFlags(pos loc);
+ 
+ boolean cellHasTerrainFlag(pos loc, unsigned long flagMask);
+@@ -3205,9 +3211,9 @@
+ 
+     void getFOVMask(char grid[DCOLS][DROWS], short xLoc, short yLoc, fixpt maxRadius,
+                     unsigned long forbiddenTerrain, unsigned long forbiddenFlags, boolean cautiousOnWalls);
+-    void scanOctantFOV(char grid[DCOLS][DROWS], short xLoc, short yLoc, short octant, fixpt maxRadius,
+-                       short columnsRightFromOrigin, long startSlope, long endSlope, unsigned long forbiddenTerrain,
+-                       unsigned long forbiddenFlags, boolean cautiousOnWalls);
++    void getFOVMaskAndWalls(char grid[DCOLS][DROWS], short xLoc, short yLoc, fixpt maxRadius,
++                            unsigned long forbiddenTerrain, unsigned long forbiddenFlags, boolean cautiousOnWalls,
++                            fovWall *walls, short *wallCount, short wallsMax);
+ 
+     creature *generateMonster(short monsterID, boolean itemPossible, boolean mutationPossible);
+     void initializeMonster(creature *monst, boolean itemPossible);
+@@ -3581,6 +3587,7 @@
+                           rogueEvent *returnEvent);
+ 
+     void dijkstraScan(short **distanceMap, short **costMap, boolean useDiagonals);
++    void dijkstraRescan(short **distanceMap, short **costMap, boolean useDiagonals);
+ 
+     void loadSettingsFromConfig(void);
+     void writeSettingsToConfig(void);
+--- a/src/brogue/RogueMain.c
++++ b/src/brogue/RogueMain.c
+@@ -32,6 +32,7 @@
+ 
+ int rogueMain(void) {
+     previousGameSeed = 0;
++    initializeTileTables();
+     mainBrogueJunction();
+     return rogue.gameExitStatusCode;
+ }
+@@ -645,6 +646,12 @@
+             if (pmap[i][j].flags & ANY_KIND_OF_VISIBLE) {
+                 // Remember visible cells upon exiting.
+                 storeMemories(i, j);
++                if (rogue.playbackFastForward) {
++                    // The items were not remembered while nothing was drawn, see refreshDungeonCell.
++                    enum displayGlyph glyph;
++                    color foreColor, backColor;
++                    getCellAppearance((pos){ i, j }, &glyph, &foreColor, &backColor);
++                }
+             }
+             for (layer = 0; layer < NUMBER_TERRAIN_LAYERS; layer++) {
+                 levels[oldLevelNumber - 1].mapStorage[i][j].layers[layer] = pmap[i][j].layers[layer];
+--- a/src/brogue/Time.c
++++ b/src/brogue/Time.c
+@@ -1261,6 +1261,16 @@
+     enum directions dir;
+     unsigned short newGasVolume[DCOLS][DROWS];
+ 
++    // Most of the map is without gas. A bit for every cell, with an empty column on both sides:
++    static const char bitsSet[8] = {0, 1, 1, 2, 1, 2, 2, 3};
++    uint32_t open[DCOLS + 2] = {0}, filled[DCOLS + 2] = {0};
++    for (i=0; i<DCOLS; i++) {
++        for (j=0; j<DROWS; j++) {
++            open[i + 1] |= (uint32_t) !cellHasTerrainFlag((pos){ i, j }, T_OBSTRUCTS_GAS) << (j + 1);
++            filled[i + 1] |= (uint32_t) (pmap[i][j].volume != 0) << (j + 1);
++        }
++    }
++
+     for (i=0; i<DCOLS; i++) {
+         for (j=0; j<DROWS; j++) {
+             newGasVolume[i][j] = 0;
+@@ -1269,7 +1279,18 @@
+ 
+     for (i=0; i<DCOLS; i++) {
+         for (j=0; j<DROWS; j++) {
+-            if (!cellHasTerrainFlag((pos){ i, j }, T_OBSTRUCTS_GAS)) {
++            if (((open[i + 1] >> (j + 1)) & 1) && !(((filled[i] | filled[i + 1] | filled[i + 2]) >> j) & 7)) {
++                // no gas here nor around: the same as below, with all volumes 0
++                numSpaces = bitsSet[(open[i] >> j) & 7] + bitsSet[(open[i + 1] >> j) & 7] + bitsSet[(open[i + 2] >> j) & 7];
++                if (cellHasTerrainFlag((pos){ i, j }, T_AUTO_DESCENT)) {
++                    numSpaces++;
++                }
++                rand_range(0, numSpaces - 1);
++                if (pmap[i][j].layers[GAS] && newGasVolume[i][j] < 1) {
++                    pmap[i][j].layers[GAS] = NOTHING;
++                    refreshDungeonCell((pos){ i, j });
++                }
++            } else if (!cellHasTerrainFlag((pos){ i, j }, T_OBSTRUCTS_GAS)) {
+                 sum = pmap[i][j].volume;
+                 numSpaces = 1;
+                 highestNeighborVolume = pmap[i][j].volume;
+@@ -1477,11 +1498,15 @@
+     }
+ 
+     // Do random tile promotions in two passes to keep generations distinct.
++    boolean anyPromotions = false;
+     // First pass, make a note of each terrain layer at each coordinate that is going to promote:
+     for (i=0; i<DCOLS; i++) {
+         for (j=0; j<DROWS; j++) {
+             promotions[i][j] = 0;
+             for (layer = 0; layer < NUMBER_TERRAIN_LAYERS; layer++) {
++                if (!tilePromoteChance[pmap[i][j].layers[layer]]) {
++                    continue;   // most of the tiles
++                }
+                 tile = &(tileCatalog[pmap[i][j].layers[layer]]);
+                 if (tile->promoteChance < 0) {
+                     promoteChance = 0;
+@@ -1500,13 +1525,14 @@
+                     && !(pmap[i][j].flags & CAUGHT_FIRE_THIS_TURN)
+                     && rand_range(0, 10000) < promoteChance) {
+                     promotions[i][j] |= Fl(layer);
++                    anyPromotions = true;
+                     //promoteTile(i, j, layer, false);
+                 }
+             }
+         }
+     }
+     // Second pass, do the promotions:
+-    for (i=0; i<DCOLS; i++) {
++    for (i=0; i<DCOLS && anyPromotions; i++) {
+         for (j=0; j<DROWS; j++) {
+             for (layer = 0; layer < NUMBER_TERRAIN_LAYERS; layer++) {
+                 if ((promotions[i][j] & Fl(layer))) {
