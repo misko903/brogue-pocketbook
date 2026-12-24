@@ -78,6 +78,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create "$GITHUB_REF_NAME" brogue-pocketbook.zip --repo "$GITHUB_REPOSITORY" --prerelease \
-            --title "Brogue for PocketBook ${GITHUB_REF_NAME#v}" \
-            --notes "Test version, see the README of this tag. Unpack the zip to the root of the reader. Source: \`git clone --recursive --branch $GITHUB_REF_NAME https://github.com/$GITHUB_REPOSITORY\`"
+          # The release exists already when the tag was made together with it on the GitHub page.
+          gh release view "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" > /dev/null ||
+            gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --prerelease --verify-tag \
+              --title "Brogue for PocketBook ${GITHUB_REF_NAME#v}" --notes "Test version, see the README of this tag."
+          gh release upload "$GITHUB_REF_NAME" brogue-pocketbook.zip --repo "$GITHUB_REPOSITORY"
