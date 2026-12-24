@@ -1,0 +1,40 @@
+diff --git a/src/brogue/IO.c b/src/brogue/IO.c
+index 6d4b40c..ca8f806 100644
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -1801,6 +1801,7 @@ void plotCharWithColor(enum displayGlyph inputChar, windowpos loc, const color *
+     target->backColorComponents[0] = backRed;
+     target->backColorComponents[1] = backGreen;
+     target->backColorComponents[2] = backBlue;
++    target->opacity = 0;
+ 
+     restoreRNG;
+ }
+@@ -1990,6 +1991,11 @@ void overlayDisplayBuffer(const screenDisplayBuffer *overBuf) {
+                 applyColorAverage(&backColor, &tempColor, 100 - overBuf->cells[i][j].opacity);
+ 
+                 plotCharWithColor(character, (windowpos){ i, j }, &foreColor, &backColor);
++                // The faint shadow around a window is not a part of it.
++                if (overBuf->cells[i][j].opacity >= OVERLAY_MIN_OPACITY) {
++                    displayBuffer.cells[i][j].opacity =
++                        overBuf->cells[i][j].character == ' ' ? OVERLAY_BLANK_MARK : OVERLAY_CELL_MARK;
++                }
+             }
+         }
+     }
+diff --git a/src/brogue/Rogue.h b/src/brogue/Rogue.h
+index 4df6e1f..305ed39 100644
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -1310,6 +1310,11 @@ enum dungeonLayers {
+     NUMBER_TERRAIN_LAYERS
+ };
+ 
++// In displayBuffer, the opacity of a cell that overlayDisplayBuffer has drawn (a window over the map):
++#define OVERLAY_CELL_MARK   77  // with a character of the window
++#define OVERLAY_BLANK_MARK  78  // blank; the character of the map shows through
++#define OVERLAY_MIN_OPACITY 50
++
+ // keeps track of graphics so we only redraw if the cell has changed:
+ typedef struct cellDisplayBuffer {
+     enum displayGlyph character;

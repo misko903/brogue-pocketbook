@@ -1,0 +1,56 @@
+name: Build
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with: {submodules: true}
+      - run: cmake -B build && cmake --build build -j && ctest --test-dir build --output-on-failure
+
+  pocketbook:
+    runs-on: ubuntu-latest
+    env:
+      SDK: ${{ github.workspace }}/../sdk
+    steps:
+      - uses: actions/checkout@v5
+        with: {submodules: true}
+      - name: SDK revision
+        id: sdkrev
+        run: echo "sha=$(git ls-remote https://github.com/pocketbook/SDK_6.3.0.git refs/heads/6.5 | cut -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v4
+        id: cache
+        with:
+          path: ${{ env.SDK }}
+          key: pocketbook-sdk-b288-${{ steps.sdkrev.outputs.sha }}
+      - name: Fetch SDK (SDK-B288 only)
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          git clone --depth 1 --filter=blob:none --sparse -b 6.5 https://github.com/pocketbook/SDK_6.3.0.git "$SDK"
+          git -C "$SDK" sparse-checkout set SDK-B288
+          rm -rf "$SDK/.git"
+      - name: Prepare toolchain
+        run: |
+          # The SDK's clang needs ncurses 5, which Ubuntu 24.04 no longer ships (see knihovnicek).
+          curl -sSfLo /tmp/libtinfo5.deb \
+            https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2_amd64.deb
+          echo "d2597b5aec92a930cf549e1b429ad892595813e72ec7814685ea146a9fb715e5  /tmp/libtinfo5.deb" | sha256sum -c -
+          sudo dpkg -i /tmp/libtinfo5.deb
+          "$SDK/SDK-B288/bin/update_path.sh"
+      - name: Build
+        run: |
+          cmake -B build-arm -DBP_DEVICE=ON -DBP_VERSION="dev-${GITHUB_SHA::7}" \
+            -DCMAKE_TOOLCHAIN_FILE="$SDK/SDK-B288/share/cmake/arm_conf.cmake"
+          cmake --build build-arm -j
+          sh tools/package.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: brogue-pocketbook
+          path: dist/

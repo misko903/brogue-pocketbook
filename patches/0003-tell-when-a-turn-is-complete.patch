@@ -1,0 +1,37 @@
+diff --git a/src/brogue/IO.c b/src/brogue/IO.c
+index aaa5686..ec709c5 100644
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -533,6 +533,10 @@ static void initializeMenuButtons(buttonState *state, brogueButton buttons[5]) {
+ }
+ 
+ 
++// True while the game waits for the next command of the player, and not inside a turn or a question.
++// Only then is the recording complete, so only then can the game be saved.
++boolean waitingForTurn = false;
++
+ // This is basically the main loop for the game.
+ void mainInputLoop(void) {
+     pos oldTargetLoc = { 0, 0 };
+@@ -695,7 +699,9 @@ void mainInputLoop(void) {
+ 
+             // Get the input!
+             rogue.playbackMode = playingBack;
++            waitingForTurn = true;
+             doEvent = moveCursor(&targetConfirmed, &canceled, &tabKey, &rogue.cursorLoc, &theEvent, &state, !textDisplayed, rogue.cursorMode, true);
++            waitingForTurn = false;
+             rogue.playbackMode = false;
+ 
+             if (state.buttonChosen == 3) { // Actions menu button.
+diff --git a/src/brogue/Rogue.h b/src/brogue/Rogue.h
+index 305ed39..cafb7b2 100644
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -3117,6 +3117,7 @@ extern "C" {
+     void clearCursorPath(void);
+     void hideCursor(void);
+     void showCursor(void);
++    extern boolean waitingForTurn;
+     void mainInputLoop(void);
+     boolean isDisturbed(short x, short y);
+     void discover(short x, short y);

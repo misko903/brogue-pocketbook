@@ -1,0 +1,219 @@
+// The game without a reader: plays a script and writes pictures of the display.
+//   host --test ASSETS            self-test in a temporary directory
+//   host ASSETS SAVES SCRIPT OUT  SCRIPT is a list of: x z s i m M(ap) e(scape) tX,Y hX,Y wN (N explores)
+#define _GNU_SOURCE
+#include <dirent.h>
+#include <limits.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#include <unistd.h>
+#include <sys/wait.h>
+
+#include "platform.h"
+
+enum { W = 1072, H = 1448 };
+static uint8_t pixels[W * H];
+
+static void logLine(const char *s) { fprintf(stderr, "%s\n", s); }
+
+static double now(void) {
+    struct timespec t;
+    clock_gettime(CLOCK_MONOTONIC, &t);
+    return t.tv_sec + t.tv_nsec / 1e9;
+}
+
+static bool settle(double limit) {
+    const double end = now() + limit;
+    while (!gameWaiting()) {
+        if (now() > end) return false;
+        usleep(500);
+    }
+    Rect r;
+    bool level;
+    gameTakeFrame(pixels, &r, &level);
+    return true;
+}
+
+static void save(const char *dir, int n) {
+    char path[PATH_MAX + 20];
+    snprintf(path, sizeof path, "%s/%03d.pgm", dir, n);
+    FILE *f = fopen(path, "wb");
+    if (!f) return;
+    fprintf(f, "P5 %d %d 255\n", W, H);
+    fwrite(pixels, 1, sizeof pixels, f);
+    fclose(f);
+}
+
+static void button(Button b) { gameInput(INPUT_TAP, W / 6 + b % 3 * W / 3, H - H * 15 / 100 + 30 + b / 3 * H * 75 / 1000); }
+
+static bool start(const char *assets, const char *saves, uint64_t seed) {
+    static char full[PATH_MAX];
+    if (!realpath(assets, full)) return false;
+    const GameOptions o = {W, H, full, saves, NULL, seed, logLine};
+    return gameStart(&o) && settle(60);
+}
+
+#define CHECK(x) do { if (!(x)) { printf("FAIL line %d: %s\n", __LINE__, #x); fflush(stdout); _exit(1); } } while (0)
+
+static int saves(const char *dir) {
+    int n = 0;
+    DIR *d = opendir(dir);
+    for (struct dirent *e; d && (e = readdir(d));) n += strstr(e->d_name, ".broguesave") != NULL;
+    if (d) closedir(d);
+    return n;
+}
+
+static int child(void (*part)(const char *, const char *), const char *assets, const char *dir) {
+    fflush(stdout);
+    const pid_t p = fork();
+    if (!p) { part(assets, dir); _exit(0); }
+    int status;
+    waitpid(p, &status, 0);
+    return WIFEXITED(status) ? WEXITSTATUS(status) : 99;
+}
+
+static uint8_t before[W * H];
+
+static void playAndQuit(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 12345));
+    memcpy(before, pixels, sizeof before);
+    for (int i = 0; i < 12; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); }
+    CHECK(memcmp(before, pixels, sizeof before));
+    gameInput(INPUT_TAP, 536, 20);     // beside the map: nothing happens
+    gameInput(INPUT_TAP, 536, 700);
+    CHECK(settle(20));
+    button(BUTTON_PACK); CHECK(settle(20));
+    gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+    FILE *f = fopen("/tmp/bp-last.raw", "wb"); fwrite(pixels, 1, sizeof pixels, f); fclose(f);
+    CHECK(gameStop(10000));
+}
+
+static void resumeAndCompare(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 0));
+    FILE *f = fopen("/tmp/bp-last.raw", "rb"); CHECK(f && fread(before, 1, sizeof before, f) == sizeof before); fclose(f);
+    // the same map and status; the messages at the top are not part of a saved game
+    const size_t skip = (size_t)W * (H / 10 + 5);
+    if (memcmp(before + skip, pixels + skip, sizeof before - skip)) {
+        f = fopen("/tmp/bp-now.raw", "wb"); fwrite(pixels, 1, sizeof pixels, f); fclose(f);
+        CHECK(!"the resumed game looks different, see /tmp/bp-*.raw");
+    }
+    button(BUTTON_EXPLORE);
+    CHECK(gameStop(10000));            // closed while walking
+}
+
+static void playAndCrash(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 0));
+    for (int i = 0; i < 15; i++) { button(BUTTON_SEARCH); CHECK(settle(20)); }
+    _exit(0);
+}
+
+static void resumeOnly(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 0));
+    CHECK(gameStop(10000));
+}
+
+static bool screenLost;  // set from the log: the loaded game does not match its record
+static void watchLog(const char *s) { if (strstr(s, "out of sync")) screenLost = true; logLine(s); }
+
+// Opening the pack or a command and closing it again leaves no trace, also when the record is written in between.
+static void cancelManyCommands(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 777));
+    for (int i = 0; i < 40; i++) {
+        gameKey(i % 2 ? 'a' : 't'); CHECK(settle(20));
+        gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+        gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+        if (i % 5 == 0) { button(BUTTON_EXPLORE); CHECK(settle(20)); }
+    }
+    gameKey('t'); CHECK(settle(20));   // closed in the middle of a question
+    CHECK(gameStop(10000));
+}
+
+static void resumeInSync(const char *assets, const char *dir) {
+    static char full[PATH_MAX];
+    CHECK(realpath(assets, full));
+    const GameOptions o = {W, H, full, dir, NULL, 0, watchLog};
+    CHECK(gameStart(&o) && settle(60));
+    for (int i = 0; i < 5; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); }
+    CHECK(!screenLost);
+    CHECK(gameStop(10000));
+}
+
+// Starving: the game asks for --MORE-- inside a turn. The reader may be closed right then.
+static void closeInsideTurn(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 6));
+    gameKey('&'); settle(20); gameKey('y'); settle(20);
+    for (int i = 0; i < 170; i++) {
+        button(BUTTON_EXPLORE); settle(30);
+        if (i % 4 == 3) { gameKey('Z'); settle(30); }
+        if (i % 6 == 5) { gameKey('>'); settle(30); gameKey('>'); settle(30); }
+        if (i % 40 == 39) { gameInput(INPUT_ESCAPE, 0, 0); settle(30); }
+    }
+    CHECK(gameStop(10000));
+}
+
+int main(int argc, char **argv) {
+    if (argc == 3 && !strcmp(argv[1], "--test")) {
+        char dir[] = "/tmp/bp-test-XXXXXX";
+        if (!mkdtemp(dir)) return 1;
+        struct { const char *name; void (*part)(const char *, const char *); } parts[] = {
+            {"play and quit", playAndQuit}, {"resume, close while walking", resumeAndCompare},
+            {"crash", playAndCrash}, {"resume after a crash", resumeOnly}};
+        for (int i = 0; i < 4; i++) {
+            const int code = child(parts[i].part, argv[2], dir);
+            printf("%s: %s, %d saved\n", parts[i].name, code ? "FAILED" : "ok", saves(dir));
+            if (code || saves(dir) != 1) return 1;
+        }
+        struct { const char *name; void (*part)(const char *, const char *); } saving[] = {
+            {"cancelled commands", cancelManyCommands}, {"closed inside a turn", closeInsideTurn}};
+        for (int i = 0; i < 2; i++) {
+            char other[] = "/tmp/bp-test-XXXXXX";
+            if (!mkdtemp(other)) return 1;
+            int code = child(saving[i].part, argv[2], other);
+            if (!code) code = child(resumeInSync, argv[2], other);
+            printf("%s: %s\n", saving[i].name, code ? "FAILED" : "ok");
+            if (code) return 1;
+        }
+        return 0;
+    }
+    if (argc == 6 && !strcmp(argv[1], "--long")) {  // ASSETS SAVES SEED STEPS: a long easy game, then save it
+        if (!start(argv[2], argv[3], strtoull(argv[4], NULL, 10))) return 1;
+        const char easy[] = "&y";
+        for (const char *k = easy; *k; k++) { gameKey(*k); settle(20); }
+        for (int i = 0; i < atoi(argv[5]) && !gameFinished(); i++) {
+            button(BUTTON_EXPLORE); settle(30);
+            if (i % 4 == 3) { gameKey('Z'); settle(30); }
+            if (i % 6 == 5) { gameKey('>'); settle(30); gameKey('>'); settle(30); }
+            if (i % 40 == 39) gameInput(INPUT_ESCAPE, 0, 0), settle(30);
+        }
+        save("/tmp", 999);
+        return !gameStop(10000);
+    }
+    if (argc < 5) return 2;
+    char out[PATH_MAX];
+    if (!realpath(argv[4], out)) return 2;
+    double t0 = now();
+    if (!start(argv[1], argv[2], 12345)) return 1;
+    printf("start %.0f ms\n", (now() - t0) * 1000);
+    int n = 0;
+    save(out, n++);
+    for (char *s = strtok(argv[3], " "); s; s = strtok(NULL, " ")) {
+        int x = 0, y = 0;
+        t0 = now();
+        if (*s == 'w') {
+            for (int i = atoi(s + 1); i > 0 && !gameFinished(); i--) { button(BUTTON_EXPLORE); if (!settle(20)) return 3; }
+        } else {
+            sscanf(s + 1, "%d,%d", &x, &y);
+            if (*s == 't') gameInput(INPUT_TAP, x, y);
+            else if (*s == 'h') gameInput(INPUT_HOLD, x, y);
+            else if (*s == 'e') gameInput(INPUT_ESCAPE, 0, 0);
+            else button(*s == 'x' ? BUTTON_EXPLORE : *s == 'z' ? BUTTON_REST : *s == 's' ? BUTTON_SEARCH : *s == 'i' ? BUTTON_PACK : *s == 'M' ? BUTTON_MAP : BUTTON_MENU);
+            if (!settle(20)) { printf("stuck after %s\n", s); return 3; }
+        }
+        printf("%d %s %.0f ms\n", n, s, (now() - t0) * 1000);
+        save(out, n++);
+    }
+    printf("stop %d\n", gameStop(10000));
+    return 0;
+}

@@ -1,0 +1,16 @@
+diff --git a/src/brogue/IO.c b/src/brogue/IO.c
+index ca8f806..aaa5686 100644
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -1785,7 +1785,11 @@ void plotCharWithColor(enum displayGlyph inputChar, windowpos loc, const color *
+     backGreen =     min(100, max(0, backGreen));
+     backBlue =      min(100, max(0, backBlue));
+ 
++    // The random shades of water sometimes match its background. Without colours the wave must stay.
++    const boolean litLiquid = inputChar == G_LIQUID && foreRed + foreGreen + foreBlue > 0;
++
+     if (inputChar != ' '
++        && !litLiquid
+         && foreRed      == backRed
+         && foreGreen    == backGreen
+         && foreBlue     == backBlue) {
