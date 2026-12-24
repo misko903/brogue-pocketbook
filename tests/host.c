@@ -214,9 +214,19 @@ static void saveFromMenu(const char *assets, const char *dir) {
     CHECK(start(assets, dir, 5));
     button(BUTTON_EXPLORE); CHECK(settle(20));
     button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Save and exit")); CHECK(touch(" Yes "));
+    CHECK(gameFinished());             // no message to confirm: the application closes by itself
     CHECK(saves(dir) == 1);
     CHECK(gameStop(10000));
     CHECK(saves(dir) == 1);
+}
+
+// Back on the title screen the game must wait for a touch and not animate without end.
+static void quitToTitle(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 5));
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Quit and abandon")); CHECK(touch("Yes"));
+    for (int i = 0; i < 10 && !shown("New Game"); i++) { gameInput(INPUT_TAP, 536, 700); CHECK(settle(20)); }
+    CHECK(touch("Quit")); CHECK(gameFinished());
+    CHECK(gameStop(10000));
 }
 
 static void quitAndPlaySeed(const char *assets, const char *dir) {
@@ -246,8 +256,8 @@ int main(int argc, char **argv) {
         struct { const char *name; void (*part)(const char *, const char *); } saving[] = {
             {"cancelled commands", cancelManyCommands}, {"closed inside a turn", closeInsideTurn},
             {"throw, take off, name, read", useThings}, {"quit, dungeon by number", quitAndPlaySeed},
-            {"save from the menu", saveFromMenu}};
-        for (int i = 0; i < 5; i++) {
+            {"save from the menu", saveFromMenu}, {"quit from the title", quitToTitle}};
+        for (int i = 0; i < 6; i++) {
             char other[] = "/tmp/bp-test-XXXXXX";
             if (!mkdtemp(other)) return 1;
             int code = child(saving[i].part, argv[2], other);

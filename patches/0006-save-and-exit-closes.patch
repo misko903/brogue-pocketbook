@@ -1,0 +1,21 @@
+--- a/src/brogue/Recordings.c
++++ b/src/brogue/Recordings.c
+@@ -1208,7 +1208,7 @@
+                 rename(currentFilePath, filePath);
+                 strcpy(currentFilePath, filePath);
+                 rogue.recording = false;
+-                message("Saved.", REQUIRE_ACKNOWLEDGMENT);
++                rogue.nextGame = NG_QUIT;   // "Save and exit" closes the application, there is nothing to confirm
+                 rogue.gameHasEnded = true;
+                 rogue.gameExitStatusCode = EXIT_STATUS_SUCCESS;
+             } else {
+--- a/src/brogue/RogueMain.c
++++ b/src/brogue/RogueMain.c
+@@ -1062,6 +1062,7 @@
+     levels = NULL;
+ 
+     free(rogue.featRecord);
++    rogue.gameInProgress = false;   // also when it ended without gameOver(), such as after saving
+ }
+ 
+ void gameOver(char *killedBy, boolean useCustomPhrasing) {
