@@ -934,7 +934,7 @@ The {n} bear<s|> an intrinsic <enchantment|penalty> of {d}, <and|but> <carries|c
 a surge of energy courses through your pack, recharging your {r}.	batohom prebehne vlna energie a nabije palice i talizmany.
 You can feel an aura of benevolent magic radiating from the {n}.	Cítiš, že z predmetu vyžaruje dobrá mágia.
 A rare mutation will cause <him|her|it> to explode violently when <he|she|it> dies.	Vzácna mutácia spôsobí, že po smrti prudko vybuchne.
-You're not hungry enough to fully enjoy the {n}. Eat it anyway?	Nemáš taký hlad, aby ti {1} padlo na úžitok. Aj tak zjesť?
+You're not hungry enough to fully enjoy the {n}. Eat it anyway?	Ešte nemáš dosť veľký hlad. Aj tak zjesť {1a}?
 Your {n} emits a flash of light, and {r}spectral duplicate<s|> appear<s|>!	{1} sa zablysne a zjavia sa prízračné kópie!
 you wince as your grip involuntarily tightens around your {n}.	ruka sa ti proti tvojej vôli bolestivo zovrie, drží ju {1}.
 {n} swirls with dark sorcery as the lich regenerates its form!	Fylaktérium víri temnou mágiou a lich obnovuje svoje telo!
@@ -973,7 +973,7 @@ Your {n} fizzles; it must be out of charges for now.	Len to zaprská, náboje sa
 you can detect the aura of benevolent magic here.	cítiš tu auru dobrej mágie.
 you can detect the aura of malevolent magic here.	cítiš tu auru zlej mágie.
 you can detect the aura of mysterious magic here.	cítiš tu auru tajomnej mágie.
-You are not yet hungry enough to fully enjoy a {n}.	Ešte nemáš taký hlad, aby {1} poriadne padlo na úžitok.
+You are not yet hungry enough to fully enjoy a {n}.	Ešte nemáš na to dosť veľký hlad: {1}.
 Wearing the {n}<, assuming it has no hidden properties,|> will result in an armor rating of {d}.	S týmto brnením bude hodnota ochrany {2}.
 you launch {n} backward with the force of your blow	silou úderu odhadzuješ {1a}
 you free the grateful {n} and gain a faithful ally.	oslobodený tvor je vďačný a máš verného spojenca: {1}.
@@ -997,7 +997,7 @@ your {n} seizes you with a malevolent force.	{1} ťa zviera zlou silou.
 you can sense a small psychic emanation {r}.	cítiš tu myseľ malého tvora.
 you can sense a large psychic emanation {r}.	cítiš tu myseľ veľkého tvora.
 It will increase your maximum health by {d}{r}.	Zvýši najvyššie zdravie o {1}.
-You are hungry enough to fully enjoy a {n}.	Máš taký hlad, že {1} ti padne na úžitok.
+You are hungry enough to fully enjoy a {n}.	Máš na to dosť veľký hlad: {1}.
 <Escaped|Mastered> the Dungeons of Doom with a lumenstone!	Podzemie skazy pokorené, so svetlokameňom!
 <Escaped|Mastered> the Dungeons of Doom with {d} lumenstones!	Podzemie skazy pokorené, svetlokameňov: {1}!
 The {n} <carries|carry> a <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Tvoja sila pridáva predmetu {2}.
