@@ -1,0 +1,327 @@
+--- a/src/brogue/Buttons.c
++++ b/src/brogue/Buttons.c
+@@ -77,9 +77,11 @@
+ 
+     short symbolNumber = 0;
+ 
+-    for (int i = 0, textLoc = 0; i < width && i + button->x < COLS; i++, textLoc++) {
+-        while (button->text[textLoc] == COLOR_ESCAPE) {
+-            textLoc = decodeMessageColor(button->text, textLoc, &fColorBase);
++    const char *text = tr(button->text);
++    short textLoc = 0;
++    for (int i = 0; i < width && i + button->x < COLS; i++, textLoc++) {
++        while (text[textLoc] == COLOR_ESCAPE) {
++            textLoc = decodeMessageColor(text, textLoc, &fColorBase);
+         }
+ 
+         color fColor = fColorBase;
+@@ -102,8 +104,8 @@
+         bakeColor(&bColor);
+         separateColors(&fColor, &bColor);
+ 
+-        enum displayGlyph displayCharacter = button->text[textLoc];
+-        if (button->text[textLoc] == '*') {
++        enum displayGlyph displayCharacter = textGlyph(text, &textLoc);
++        if (displayCharacter == '*') {
+             if (button->symbol[symbolNumber]) {
+                 displayCharacter = button->symbol[symbolNumber];
+             }
+--- a/src/brogue/Combat.c
++++ b/src/brogue/Combat.c
+@@ -1273,8 +1273,13 @@
+ short strLenWithoutEscapes(const char *str) {
+     short i, count;
+ 
++    str = tr(str);
+     count = 0;
+     for (i=0; str[i];) {
++        if ((str[i] & 0xC0) == 0x80) { // inside of a character
++            i++;
++            continue;
++        }
+         if (str[i] == COLOR_ESCAPE) {
+             i += 4;
+             continue;
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -306,6 +306,17 @@
+         buttons[buttonCount].hotkey[0] = STEALTH_RANGE_KEY;
+         takeActionOurselves[buttonCount] = true;
+         buttonCount++;
++        if (!playingBack && languageName()) {
++            snprintf(buttons[buttonCount].text, BUTTON_TEXT_SIZE, "  %s: %s  ", tr("Language"), languageName());
++            buttons[buttonCount].hotkey[0] = LANGUAGE_KEY;
++            takeActionOurselves[buttonCount] = true;
++            buttonCount++;
++        }
++        if (!playingBack && canUpdate()) {
++            strcpy(buttons[buttonCount].text, "  Check for updates  ");
++            buttons[buttonCount].hotkey[0] = UPDATE_KEY;
++            buttonCount++;
++        }
+ 
+         if (hasGraphics) {
+             if (KEYBOARD_LABELS) {
+@@ -2613,6 +2624,14 @@
+         case SWAP_KEY:
+             swapLastEquipment();
+             break;
++        case LANGUAGE_KEY:
++            nextLanguage();
++            displayRecentMessages();
++            updateFlavorText();
++            break;
++        case UPDATE_KEY:
++            askForUpdate();
++            break;
+         case TRUE_COLORS_KEY:
+             rogue.trueColorMode = !rogue.trueColorMode;
+             displayLevel();
+@@ -2814,7 +2833,7 @@
+     if (inputText != defaultEntry) {
+         strcpy(inputText, defaultEntry);
+     }
+-    charNum = strLenWithoutEscapes(inputText);
++    charNum = strlen(inputText);
+     for (i = charNum; i < maxLength; i++) {
+         inputText[i] = ' ';
+     }
+@@ -2911,7 +2930,13 @@
+     rogue.RNG = RNG_COSMETIC;
+     //assureCosmeticRNG;
+ 
+-    messageLength = strLenWithoutEscapes(message);
++    char text[COLS*4];
++    enum displayGlyph glyphs[COLS];
++    snprintf(text, sizeof(text), "%s", tr(message));
++    messageLength = 0;
++    for (short k = 0; text[k] && messageLength < COLS; k++) {
++        glyphs[messageLength++] = textGlyph(text, &k);
++    }
+     fastForward = false;
+ 
+     for (j=0; j<messageLength; j++) {
+@@ -2932,7 +2957,7 @@
+                 backColor = backColors[j];
+                 applyColorAverage(&backColor, bColor, 100 - percentComplete);
+                 if (percentComplete < 50) {
+-                    dchar = message[j];
++                    dchar = glyphs[j];
+                     foreColor = *fColor;
+                     applyColorAverage(&foreColor, &backColor, percentComplete * 2);
+                 } else {
+@@ -3075,13 +3100,14 @@
+ 
+ static int formatCountedMessage(char *buffer, size_t size, archivedMessage *m) {
+     int length;
++    const char *message = tr(m->message);
+ 
+     if (m->count <= 1) {
+-        length = snprintf(buffer, size, "%s", m->message);
++        length = snprintf(buffer, size, "%s", message);
+     } else if (m->count >= MAX_MESSAGE_REPEATS) {
+-        length = snprintf(buffer, size, "%s (many)", m->message);
++        length = snprintf(buffer, size, "%s (many)", message);
+     } else {
+-        length = snprintf(buffer, size, "%s (x%d)", m->message, m->count);
++        length = snprintf(buffer, size, "%s (x%d)", message, m->count);
+     }
+ 
+     return length;
+@@ -3095,7 +3121,7 @@
+ static short foldMessages(char buffer[COLS*20], short offset, unsigned long *turnOutput) {
+     short i, folded, messageLength, lineLength, length;
+     unsigned long turn;
+-    char counted[COLS*2];
++    char counted[COLS*4];
+     archivedMessage *m;
+ 
+     folded = 0;
+@@ -3111,7 +3137,7 @@
+     }
+ 
+     if (!(m->flags & FOLDABLE)) {
+-        formatCountedMessage(buffer, COLS*2, m);
++        formatCountedMessage(buffer, COLS*4, m);
+         return folded;
+     }
+ 
+@@ -3127,7 +3153,7 @@
+     buffer[length] = '\0';
+     for (i = folded; i >= 1; i--) {
+         m = getArchivedMessage(offset + i);
+-        formatCountedMessage(counted, COLS*2, m);
++        formatCountedMessage(counted, COLS*4, m);
+         messageLength = strLenWithoutEscapes(counted);
+ 
+         if (length == 0) {
+@@ -3431,11 +3457,11 @@
+ // It will disappear when messages are refreshed and will not be archived.
+ // This is primarily used to display prompts.
+ void temporaryMessage(const char *msg, unsigned long flags) {
+-    char message[COLS];
++    char message[COLS*4];
+     short i, j;
+ 
+     assureCosmeticRNG;
+-    strcpy(message, msg);
++    snprintf(message, sizeof(message), "%s", tr(msg));
+ 
+     for (i=0; message[i] == COLOR_ESCAPE; i += 4) {
+         upperCase(&(message[i]));
+@@ -3682,7 +3708,7 @@
+                 }
+             }
+ 
+-            plotCharWithColor(displayedMessage[i][m], (windowpos){ mapToWindowX(j), MESSAGE_LINES - i - 1 },
++            plotCharWithColor(textGlyph(displayedMessage[i], &m), (windowpos){ mapToWindowX(j), MESSAGE_LINES - i - 1 },
+                               &messageColor,
+                               &black);
+         }
+@@ -3723,9 +3749,25 @@
+ void upperCase(char *theChar) {
+     if (*theChar >= 'a' && *theChar <= 'z') {
+         (*theChar) += ('A' - 'a');
++    } else if (*theChar & 0x80) {
++        upperCaseUtf8(theChar);
+     }
+ }
+ 
++enum displayGlyph textGlyph(const char *text, short *i) {
++    unsigned long c = (unsigned char) text[*i];
++    short more = c >= 0xF0 ? 3 : c >= 0xE0 ? 2 : c >= 0xC0 ? 1 : 0;
++
++    if (c < 0x80) {
++        return c;
++    }
++    c &= 0x3F >> more;
++    while (more-- > 0 && (text[*i + 1] & 0xC0) == 0x80) {
++        c = (c << 6) | (text[++(*i)] & 0x3F);
++    }
++    return TEXT_GLYPH + c;
++}
++
+ enum entityDisplayTypes {
+     EDT_NOTHING = 0,
+     EDT_CREATURE,
+@@ -3966,6 +4008,10 @@
+     short i;
+ 
+     color fColor = *foreColor;
++    char text[TEXT_MAX_LENGTH];
++
++    snprintf(text, sizeof(text), "%s", tr(theString));
++    theString = text;
+ 
+     for (i=0; theString[i] != '\0' && x < COLS; i++, x++) {
+         while (theString[i] == COLOR_ESCAPE) {
+@@ -3975,7 +4021,7 @@
+             }
+         }
+ 
+-        plotCharToBuffer(theString[i], (windowpos){ x, y }, &fColor, backColor, dbuf);
++        plotCharToBuffer(textGlyph(theString, &i), (windowpos){ x, y }, &fColor, backColor, dbuf);
+     }
+ }
+ 
+@@ -4012,6 +4058,9 @@
+                 }
+             }
+             buf[m++] = sourceText[i++];
++            while ((sourceText[i] & 0xC0) == 0x80) { // the rest of the character
++                buf[m++] = sourceText[i++];
++            }
+             wordWidth++;
+         }
+     }
+@@ -4026,7 +4075,7 @@
+     char printString[TEXT_MAX_LENGTH];
+     short spaceLeftOnLine, wordWidth;
+ 
+-    strcpy(printString, sourceText); // a copy we can write on
++    snprintf(printString, sizeof(printString), "%s", tr(sourceText)); // a copy we can write on
+     breakUpLongWordsIn(printString, width, true); // break up any words that are wider than the width.
+ 
+     textLength = strlen(printString); // do NOT discount escape sequences
+@@ -4046,8 +4095,8 @@
+             if (printString[w] == COLOR_ESCAPE) {
+                 w += 4;
+             } else {
++                wordWidth += (printString[w] & 0xC0) != 0x80;
+                 w++;
+-                wordWidth++;
+             }
+         }
+ 
+@@ -4096,7 +4145,9 @@
+         }
+ 
+         if (locIsInWindow((windowpos){ px, py })) {
+-            plotCharToBuffer(printString[i], (windowpos){ px, py }, &fColor, backColor, dbuf);
++            plotCharToBuffer(textGlyph(printString, &i), (windowpos){ px, py }, &fColor, backColor, dbuf);
++        } else {
++            textGlyph(printString, &i);
+         }
+ 
+         px++;
+@@ -4247,7 +4298,7 @@
+     clearDisplayBuffer(&dbuf);
+ 
+     // Title
+-    char buf[COLS*2] = "-- FEATS --";
++    char buf[COLS*4] = "-- FEATS --";
+     short y = 1;
+     printString(buf, mapToWindowX((DCOLS - FEAT_NAME_LENGTH - strLenWithoutEscapes(buf)) / 2), y, &flavorTextColor, &black, &dbuf);
+ 
+@@ -4264,7 +4315,12 @@
+             strcpy(featColorEscape, failedColorEscape);
+             strcpy(featStatusChar,"-");
+         }
+-        sprintf(buf, "%*s %s%s %s", FEAT_NAME_LENGTH, featTable[i].name, featColorEscape, featStatusChar, featTable[i].description);
++        char featName[COLS] = "";
++        for (int j = strLenWithoutEscapes(featTable[i].name); j < FEAT_NAME_LENGTH; j++) {
++            strcat(featName, " ");
++        }
++        strcat(featName, tr(featTable[i].name));
++        snprintf(buf, sizeof(buf), "%s %s%s %s", featName, featColorEscape, featStatusChar, tr(featTable[i].description));
+         printString(buf, mapToWindowX(0), y + i + 1, &itemMessageColor, &black, &dbuf);
+     }
+ 
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -138,7 +138,7 @@
+ 
+ // Maximum string size supported by various functions like printTextBox, wrapText,
+ // printStringWithWrapping, and breakUpLongWordsIn
+-#define TEXT_MAX_LENGTH (COLS * ROWS * 2)
++#define TEXT_MAX_LENGTH (COLS * ROWS * 4)
+ 
+ // Returns the sign of the input:
+ // - if (x == 0)  ===> returns 0
+@@ -1235,6 +1235,9 @@
+ #define PAGE_DOWN_KEY       63277
+ #define SCREENSHOT_KEY      63237 // arbitrary; only needs to differ from the other key codes
+ 
++#define LANGUAGE_KEY        '*'
++#define UPDATE_KEY          '%'
++
+ #define UNKNOWN_KEY         (128+19)
+ 
+ #define min(x, y)       (((x) < (y)) ? (x) : (y))
+@@ -3169,6 +3172,16 @@
+     short decodeMessageColor(const char *msg, short i, color *returnColor);
+     const color *messageColorFromVictim(creature *monst);
+     void upperCase(char *theChar);
++    // The text in the language of the player; provided by the platform.
++    const char *tr(const char *english);
++    void upperCaseUtf8(char *theChar);
++    const char *languageName(void);     // NULL: there is only one language
++    void nextLanguage(void);
++    boolean canUpdate(void);
++    void askForUpdate(void);
++    // The character at i, which moves on by one byte less than the character has. Not ASCII: TEXT_GLYPH + Unicode.
++    enum { TEXT_GLYPH = 0x10000 };
++    enum displayGlyph textGlyph(const char *text, short *i);
+     void updateMessageDisplay(void);
+     void deleteMessages(void);
+     void confirmMessages(void);

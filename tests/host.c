@@ -11,12 +11,15 @@
 #include <unistd.h>
 #include <sys/wait.h>
 
+#include "lang.h"
 #include "platform.h"
 
 enum { W = 1072, H = 1448 };
 static uint8_t pixels[W * H];
 
 static void logLine(const char *s) { fprintf(stderr, "%s\n", s); }
+
+static void missing(const char *s) { fprintf(stderr, "MISSING %s\n", s); }
 
 static double now(void) {
     struct timespec t;
@@ -51,7 +54,8 @@ static void button(Button b) { gameInput(INPUT_TAP, W / 8 + b % BUTTON_COLUMNS *
 static bool start(const char *assets, const char *saves, uint64_t seed) {
     static char full[PATH_MAX];
     if (!realpath(assets, full)) return false;
-    const GameOptions o = {W, H, full, saves, NULL, seed, logLine};
+    if (getenv("BP_MISSING")) langReportMissing(missing);
+    const GameOptions o = {W, H, full, saves, NULL, getenv("BP_LANG"), true, seed, logLine};
     return gameStart(&o) && settle(60);
 }
 
@@ -133,7 +137,7 @@ static void cancelManyCommands(const char *assets, const char *dir) {
 static void resumeInSync(const char *assets, const char *dir) {
     static char full[PATH_MAX];
     CHECK(realpath(assets, full));
-    const GameOptions o = {W, H, full, dir, NULL, 0, watchLog};
+    const GameOptions o = {W, H, full, dir, NULL, getenv("BP_LANG"), true, 0, watchLog};
     CHECK(gameStart(&o) && settle(60));
     for (int i = 0; i < 5; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); }
     CHECK(!screenLost && gameInSync());
@@ -229,6 +233,32 @@ static void quitToTitle(const char *assets, const char *dir) {
     CHECK(gameStop(10000));
 }
 
+// Everything again in Slovak: the display is translated, the record of the game is the same.
+static void playInSlovak(const char *assets, const char *dir) {
+    setenv("BP_LANG", "sk", 1);
+    CHECK(start(assets, dir, 5));
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(shown("šípok")); CHECK(shown("kožené brnenie"));
+    CHECK(touch("dýka")); CHECK(shown("odložiť")); gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+    gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+    for (int i = 0; i < 30; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); confirmMessages(); }
+    CHECK(!gameWantsUpdate());
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Aktualizácie")); CHECK(gameWantsUpdate()); CHECK(!gameWantsUpdate());
+    // English and back, from the menu; the choice is kept
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Jazyk")); CHECK(shown("Language: English")); CHECK(shown("Save and exit"));
+    CHECK(touch("Language")); CHECK(shown("Uložiť a skončiť")); CHECK(touch("Jazyk"));
+    CHECK(touch("Save and exit")); CHECK(touch(" Yes ")); CHECK(gameFinished());
+    CHECK(gameStop(10000));
+}
+
+static void languageIsKept(const char *assets, const char *dir) {
+    setenv("BP_LANG", "sk", 1);
+    CHECK(start(assets, dir, 5));
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(shown("darts"));
+    gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+    CHECK(gameInSync());
+    CHECK(gameStop(10000));
+}
+
 static void quitAndPlaySeed(const char *assets, const char *dir) {
     CHECK(start(assets, dir, 5));
     memcpy(before, pixels, sizeof before);
@@ -266,6 +296,13 @@ int main(int argc, char **argv) {
             if (code) return 1;
         }
         return 0;
+    }
+    if (argc == 3 && !strcmp(argv[1], "--test-sk")) {
+        char dir[] = "/tmp/bp-test-XXXXXX";
+        if (!mkdtemp(dir)) return 1;
+        const int code = child(playInSlovak, argv[2], dir) || child(languageIsKept, argv[2], dir) || child(resumeInSync, argv[2], dir);
+        printf("Slovak: %s\n", code ? "FAILED" : "ok");
+        return code;
     }
     if (argc == 6 && !strcmp(argv[1], "--long")) {  // ASSETS SAVES SEED STEPS: a long easy game, then save it
         if (!start(argv[2], argv[3], strtoull(argv[4], NULL, 10))) return 1;

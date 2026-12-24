@@ -13,6 +13,7 @@
 
 #include "engine_platform.h"
 #include "GlobalsBase.h"
+#include "lang.h"
 
 // Brogue's main.c is not used; these are the globals it would define.
 struct brogueConsole currentConsole;
@@ -103,18 +104,21 @@ static uint32_t replaceMissing(uint32_t c) {
 static void pb_plotChar(enum displayGlyph g, short x, short y, short fr, short fg, short fb, short br, short bg, short bb) {
     if (x < 0 || y < 0 || x >= GRID_W || y >= GRID_H) return;
     Cell *c = &screen.cells[y][x];
-    c->ch = g < 128 ? (uint32_t)g : replaceMissing(glyphToUnicode(g));
-    c->kind = (uint8_t)kindOf(g);
+    if ((int)g >= TEXT_GLYPH) c->ch = (uint32_t)g - TEXT_GLYPH;
+    else c->ch = g < 128 ? (uint32_t)g : replaceMissing(glyphToUnicode(g));
+    c->kind = (uint8_t)((int)g >= TEXT_GLYPH ? KIND_TERRAIN : kindOf(g));
     if (c->kind == KIND_EMPTY && br + bg + bb > 0) c->kind = KIND_FLOOR;  // seen, but with nothing to draw
     c->fore[0] = (uint8_t)fr; c->fore[1] = (uint8_t)fg; c->fore[2] = (uint8_t)fb;
     c->back[0] = (uint8_t)br; c->back[1] = (uint8_t)bg; c->back[2] = (uint8_t)bb;
 }
 
 static void fillStatus(void) {
+    char line[160];
     screen.status[0][0] = screen.status[1][0] = 0;
     if (!rogue.gameInProgress || rogue.playbackMode) return;
-    snprintf(screen.status[0], sizeof screen.status[0], "HP %d/%d  Str %d  Armor %d  Depth %d  Gold %ld", player.currentHP,
+    snprintf(line, sizeof line, "HP %d/%d  Str %d  Armor %d  Depth %d  Gold %ld", player.currentHP,
              player.info.maxHP, rogue.strength - player.weaknessAmount, (int)displayedArmorValue(), rogue.depthLevel, (long)rogue.gold);
+    snprintf(screen.status[0], sizeof screen.status[0], "%s", tr(line));
     // the nearest visible enemy
     creature *nearest = NULL;
     int best = 1000;
@@ -126,10 +130,13 @@ static void fillStatus(void) {
             nearest = m;
         }
     }
-    if (nearest && nearest->info.maxHP > 0)
-        snprintf(screen.status[1], sizeof screen.status[1], "%s: %d%% health%s", nearest->info.monsterName,
+    if (nearest && nearest->info.maxHP > 0) {
+        snprintf(line, sizeof line, "%s: %d%% health%s", nearest->info.monsterName,
                  max(1, nearest->currentHP * 100 / nearest->info.maxHP),
                  nearest->creatureState == MONSTER_SLEEPING ? ", asleep" : "");
+        snprintf(screen.status[1], sizeof screen.status[1], "%s", tr(line));
+        langCapital(screen.status[1]);
+    }
 }
 
 // Lava and gas are told apart only by colour in the game, and what is remembered is all bluish there.
@@ -289,7 +296,7 @@ bool gameAsksText(char *question, int questionSize, char *entry, int entrySize, 
     pthread_mutex_lock(&lock);
     const bool asks = waiting && !finished && textRequest.active;
     if (asks) {
-        plainText(textRequest.prompt, 1000, question, questionSize);
+        plainText(tr(textRequest.prompt), 1000, question, questionSize);
         plainText(textRequest.entry, textRequest.entryLength, entry, entrySize);
         *maxLength = textRequest.maxLength;
         *numbersOnly = textRequest.numbersOnly;
@@ -317,7 +324,12 @@ void gameText(const char *text) {
 }
 
 bool gameFind(const char *text, int *px, int *py) {
-    const int n = (int)strlen(text);
+    uint32_t wanted[GRID_W];
+    int n = 0;
+    for (short i = 0; text[i] && n < GRID_W; i++) {
+        const uint32_t g = (uint32_t)textGlyph(text, &i);
+        wanted[n++] = g >= TEXT_GLYPH ? g - TEXT_GLYPH : g;
+    }
     bool found = false;
     pthread_mutex_lock(&lock);
     const Rect r = layout.shown;
@@ -326,7 +338,7 @@ bool gameFind(const char *text, int *px, int *py) {
             int i = 0;
             for (; i < n; i++) {
                 const Cell *c = &screen.cells[y][x + i];
-                if (c->window != layout.window || (c->blank ? ' ' : c->ch) != (unsigned char)text[i]) break;
+                if (c->window != layout.window || (c->blank ? ' ' : c->ch) != wanted[i]) break;
             }
             if (i < n) continue;
             found = true;
@@ -336,6 +348,53 @@ bool gameFind(const char *text, int *px, int *py) {
     }
     pthread_mutex_unlock(&lock);
     return found;
+}
+
+// --- language and updates, called by the engine ---
+
+static const char *const LANGUAGE_FILE = "language";  // in the directory with the saved games
+static char languages[512];
+static bool wantsUpdate;
+
+void upperCaseUtf8(char *c) { langCapital(c); }
+
+const char *languageName(void) {
+    char next[16];
+    langNext(languages, next, sizeof next);
+    return strcmp(next, langCode()) ? langName() : NULL;
+}
+
+void nextLanguage(void) {
+    char next[16];
+    langNext(languages, next, sizeof next);
+    if (!langLoad(languages, next)) return;
+    FILE *f = fopen(LANGUAGE_FILE, "w");
+    if (f) { fprintf(f, "%s\n", next); fclose(f); }
+    say("language %s", next);
+}
+
+static void chooseLanguage(void) {
+    char chosen[16] = "";
+    snprintf(languages, sizeof languages, "%s/lang", opt.assets);
+    FILE *f = fopen(LANGUAGE_FILE, "r");
+    if (f) {
+        if (fscanf(f, "%15s", chosen) != 1) chosen[0] = 0;
+        fclose(f);
+    }
+    if (!chosen[0] && opt.language) snprintf(chosen, sizeof chosen, "%s", opt.language);
+    if (!chosen[0] || !langLoad(languages, chosen)) langLoad(languages, "en");
+    say("language %s", langCode());
+}
+
+boolean canUpdate(void) { return opt.updates; }
+void askForUpdate(void) { wantsUpdate = true; }
+
+bool gameWantsUpdate(void) {
+    pthread_mutex_lock(&lock);
+    const bool wants = waiting && wantsUpdate;
+    if (wants) wantsUpdate = false;
+    pthread_mutex_unlock(&lock);
+    return wants;
 }
 
 bool gameInSync(void) { return !rogue.playbackOOS; }
@@ -498,6 +557,7 @@ bool gameStart(const GameOptions *options) {
     opt = *options;
     if (!loadFonts(opt.assets)) { say("fonts missing in %s", opt.assets); return false; }
     if (chdir(opt.saves)) { say("cannot open %s", opt.saves); return false; }
+    chooseLanguage();
     const size_t bytes = (size_t)opt.width * (size_t)opt.height;
     frame = calloc(1, bytes);
     work = calloc(1, bytes);

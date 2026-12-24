@@ -8,11 +8,17 @@
 #include <sys/stat.h>
 #include <time.h>
 
+#include "lang.h"
+#include "net.h"
 #include "platform.h"
+#include "update.h"
 
+#define ROOT      "/mnt/ext1"
 #define APP_DIR   "/mnt/ext1/applications/brogue"
 #define SAVES_DIR "/mnt/ext1/system/brogue"
 #define TEST_DIR  "/mnt/ext1/system/brogue-test"
+#define ZIP_PATH  APP_DIR "/update.zip"
+#define CA_PATH   APP_DIR "/cacert.pem"
 #define LOG_PATH  "/mnt/ext1/system/brogue.log"
 
 enum { POLL_MS = 20, FULL_EVERY = 15, STOP_MS = 8000, LOG_LIMIT = 512 * 1024 };
@@ -75,6 +81,64 @@ static void offerKeyboard(void) {
     OpenKeyboard(question, typed, maxLength, numbers ? KBD_NUMERIC : KBD_ENTEXT, keyboardClosed);
 }
 
+// --- updates; only when the player asks for them in the menu ---
+
+static Release release;
+
+static void tell(int icon, const char *text) { Message(icon, "Brogue", text, 10000); }
+
+static void failed(const char *what, const char *why) {
+    logf_("update: %s: %s", what, why);
+    tell(ICON_WARNING, tr(what));
+}
+
+static void updateAnswer(int button) {
+    if (button != 1 || !running) return;
+    char error[200] = "", sha[65];
+    ShowHourglass();
+    const bool loaded = netFile(release.url, ZIP_PATH, CA_PATH, error, sizeof error);
+    const bool right = loaded && sha256File(ZIP_PATH, sha) && !strcasecmp(sha, release.sha256);
+    const bool installed = right && installPackage(ZIP_PATH, ROOT, error, sizeof error);
+    remove(ZIP_PATH);
+    HideHourglass();
+    if (!loaded) failed("The new version could not be downloaded.", error);
+    else if (!right) failed("The downloaded file is damaged. Try it again later, please.", sha);
+    else if (!installed) failed("The new version could not be installed.", error);
+    else {
+        logf_("update: %s installed", release.version);
+        Dialog(ICON_INFORMATION, "Brogue", tr("The new version is installed. The game will be saved and closed, then start it again."), "OK", NULL, (iv_dialoghandler)CloseApp);
+    }
+}
+
+static void lookForUpdate(void) {
+    static char text[300];
+    char error[200] = "";
+    if (!(QueryNetwork() & NET_CONNECTED) && NetConnect(NULL) != NET_OK) {
+        failed("There is no connection to the internet.", "NetConnect");
+        return;
+    }
+    ShowHourglass();
+    char *json = netText(UPDATE_API, CA_PATH, error, sizeof error);
+    HideHourglass();
+    const bool found = json && newestRelease(json, &release);
+    free(json);
+    if (!found) {
+        failed("The list of versions could not be loaded.", error[0] ? error : "no release in the answer");
+        return;
+    }
+    logf_("update: newest %s, installed %s", release.version, BP_VERSION);
+    if (compareVersions(release.version, BP_VERSION) <= 0) {
+        snprintf(text, sizeof text, "%s %s", tr("You have the newest version."), BP_VERSION);
+        tell(ICON_INFORMATION, text);
+        return;
+    }
+    snprintf(text, sizeof text, "%s %s\n%s %s", tr("There is a new version:"), release.version, tr("You have:"), BP_VERSION);
+    static char yes[40], no[40];
+    snprintf(yes, sizeof yes, "%s", tr("Install"));
+    snprintf(no, sizeof no, "%s", tr("Later"));
+    Dialog(ICON_QUESTION, "Brogue", text, yes, no, updateAnswer);
+}
+
 static void startPolling(void) {
     if (polling) return;
     polling = true;
@@ -100,6 +164,7 @@ static void poll(void) {
         const long done = nowMs();
         if (waiting && !firstShown) {
             firstShown = true;
+            confirmUpdate(APP_DIR);
             logf_("ready after %ld ms", done - startedAt);
         } else if (waiting && inputAt) {
             logf_("touch: game %ld ms, drawing %ld ms, area %dx%d", computed - inputAt, done - computed, r.w, r.h);
@@ -113,6 +178,7 @@ static void poll(void) {
     if (waiting) {
         inputAt = 0;
         offerKeyboard();
+        if (gameWantsUpdate()) lookForUpdate();
     } else {
         startPolling();
     }
@@ -149,7 +215,9 @@ static void start(void) {
         file = "test.broguesave";
         if (!copyFile(APP_DIR "/test.broguesave", TEST_DIR "/test.broguesave")) logLine("test game missing");
     }
-    const GameOptions options = {width, height, APP_DIR, saves, file, 0, logLine};
+    static char language[3];
+    snprintf(language, sizeof language, "%.2s", currentLang() ? currentLang() : "en");
+    const GameOptions options = {width, height, APP_DIR, saves, file, language, !testRun, 0, logLine};
     running = pixels && gameStart(&options);
     if (!running) {
         Message(ICON_ERROR, "Brogue", "The game could not start. Unpack the whole zip again, please.\n" LOG_PATH, 10000);

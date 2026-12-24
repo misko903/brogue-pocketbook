@@ -12,6 +12,8 @@ typedef struct {
     const char *assets;     // fonts
     const char *saves;      // the game writes its files here
     const char *openFile;   // a saved game to open; NULL = the newest one, or a new game
+    const char *language;   // when the player has not chosen one yet; NULL = English
+    bool updates;           // the menu offers to look for a new version
     uint64_t seed;          // of a new game; 0 = random
     void (*log)(const char *line);
 } GameOptions;
@@ -22,6 +24,7 @@ bool gameStart(const GameOptions *options);  // false: a file is missing
 void gameInput(InputKind kind, int px, int py);
 // The game wants a text: true with its question and the present entry. Answer with gameText.
 bool gameAsksText(char *question, int questionSize, char *entry, int entrySize, int *maxLength, bool *numbersOnly);
+bool gameWantsUpdate(void);  // the player has chosen it in the menu; true once
 void gameText(const char *text);  // NULL = cancelled; only printable ASCII is passed on
 
 // For the tests:

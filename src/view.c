@@ -1,4 +1,5 @@
 #include "view.h"
+#include "lang.h"
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -376,12 +377,13 @@ static void drawButtons(const Screen *s, const Layout *l) {
     const int size = b.h / 6 < b.w / 34 ? b.h / 6 : b.w / 34;
     fill(b.x, b.y, b.w, 3, BLACK);
     if (l->window || l->more || l->question) {
-        const char *name = l->more ? "Continue" : l->window ? "Close" : "Cancel";
+        const char *name = tr(l->more ? "Continue" : l->window ? "Close" : "Cancel");
         drawLine(name, name + strlen(name), b.x + (b.w - textLength(name) * advance(size)) / 2, b.y + b.h / 2 + size / 3, size, 1, BLACK);
         return;
     }
     for (int i = 0; i < BUTTON_COUNT; i++) {
         const char *name = i == BUTTON_MAP && s->wholeMap ? "Zoom in" : names[i];
+        name = tr(name);
         const int w = b.w / BUTTON_COLUMNS, h = b.h / 2, x = b.x + i % BUTTON_COLUMNS * w, y = b.y + i / BUTTON_COLUMNS * h;
         if (i % BUTTON_COLUMNS) fill(x, y, 2, h, BLACK);
         if (i / BUTTON_COLUMNS) fill(x, y, w, 2, BLACK);
@@ -397,6 +399,8 @@ void drawScreen(const Screen *s, const Layout *l, uint8_t *pixels) {
 
     char text[1024];
     messageText(s, text, sizeof text);
+    char *more = strstr(text, "--MORE--");
+    if (more) *more = 0;  // the bar says it
     drawWrapped(text, l->messages, l->messages.h * 100 / 400, 0);
     fill(l->map.x, l->map.y - 3, l->map.w, 3, BLACK);
 
