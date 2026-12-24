@@ -21,12 +21,17 @@ typedef struct {
 
 typedef struct { int x, y, w, h; } Rect;
 
+enum { GRID_BUTTONS_MAX = 64 };
+typedef struct { int x, y, w; } GridButton;  // one row of cells
+
 typedef struct {
     Cell cells[GRID_H][GRID_W];
     int playerX, playerY;   // map coordinates
     bool question;          // the game waits for a place on the map, not for the next move
     bool wholeMap;          // the whole level instead of the cut-out around the player
     char status[2][160];
+    GridButton gridButtons[GRID_BUTTONS_MAX];  // of the game, that can be touched now
+    int gridButtonCount;
 } Screen;
 
 enum { BUTTON_COLUMNS = 4 };
@@ -38,7 +43,11 @@ typedef struct {
     Rect messages, map, status, buttons;
     Rect shown;             // the part of the grid drawn in `map`, in grid cells
     int cellW, cellH, originX, originY;
+    int rowTop[GRID_H + 1]; // of the rows of `shown`, from originY; in a list of buttons they are not equal
+    bool list;              // the buttons of the window stand one under another
     bool window;            // `shown` is a window of the game
+    GridButton gridButtons[GRID_BUTTONS_MAX];  // those inside the window
+    int gridButtonCount;
     bool question;          // a place on the map is chosen; the bar cancels it
     bool more;              // the game waits until its message is read; any touch confirms it
 } Layout;
@@ -48,6 +57,8 @@ typedef struct { TapKind kind; int x, y; Button button; } Tap;
 
 // Bounding box of the window over the map; false when there is none.
 bool windowBounds(const Screen *s, Rect *out);
+// Where a button of the game is drawn; a touch anywhere in it presses the button.
+Rect buttonFrame(const Layout *l, int i);
 void layoutScreen(const Screen *s, int width, int height, Layout *out);
 Tap tapAt(const Layout *l, int px, int py);
 uint8_t paperShade(const uint8_t back[3]);

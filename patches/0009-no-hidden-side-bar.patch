@@ -1,0 +1,60 @@
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -3785,7 +3785,7 @@
+ // FocusedEntityMustGoFirst should usually be false when called externally. This is because
+ // we won't know if it will fit on the screen in normal order until we try.
+ // So if we try and fail, this function will call itself again, but with this set to true.
+-void refreshSideBar(short focusX, short focusY, boolean focusedEntityMustGoFirst) {
++void listSideBar(short focusX, short focusY, boolean focusedEntityMustGoFirst) {
+     short printY, oldPrintY, shortestDistance, i, j, k, px, py, x = 0, y = 0, displayEntityCount, indirectVision;
+     creature *closestMonst = NULL;
+     item *theItem, *closestItem = NULL;
+@@ -3998,12 +3998,18 @@
+         printString(buf, 0, ROWS - 1, &white, &black, 0);
+     } else if (!focusedEntityMustGoFirst) {
+         // Failed to get the focusMonst printed on the screen. Try again, this time with the focus first.
+-        refreshSideBar(focusX, focusY, true);
++        listSideBar(focusX, focusY, true);
+     }
+ 
+     restoreRNG;
+ }
+ 
++// The side bar is never shown on the reader and listing it took a fifth of the time of every step. Only choosing
++// a target needs its list, and makes it then.
++void refreshSideBar(short focusX, short focusY, boolean focusedEntityMustGoFirst) {
++    (void)focusX; (void)focusY; (void)focusedEntityMustGoFirst;
++}
++
+ void printString(const char *theString, short x, short y, const color *foreColor, const color *backColor, screenDisplayBuffer *dbuf) {
+     short i;
+ 
+--- a/src/brogue/Items.c
++++ b/src/brogue/Items.c
+@@ -4170,7 +4170,7 @@
+ }
+ 
+ static void crystalize(short radius) {
+-    extern color forceFieldColor;
++    extern const color forceFieldColor;
+     short i, j;
+     creature *monst;
+ 
+@@ -5335,6 +5335,7 @@
+     pos deduplicatedTargetList[ROWS];
+ 
+     int targetCount = 0;
++    listSideBar(-1, -1, false);
+     for (int i=0; i<ROWS; i++) {
+         if (isPosInMap(rogue.sidebarLocationList[i])) {
+             if (targetCount == 0 || !posEq(deduplicatedTargetList[targetCount-1], rogue.sidebarLocationList[i])) {
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -2978,6 +2978,7 @@
+ 
+     char nextKeyPress(boolean textInput);
+     void refreshSideBar(short focusX, short focusY, boolean focusedEntityMustGoFirst);
++    void listSideBar(short focusX, short focusY, boolean focusedEntityMustGoFirst);
+     void printHelpScreen(void);
+     void displayFeatsScreen(void);
+     void printDiscoveriesScreen(void);

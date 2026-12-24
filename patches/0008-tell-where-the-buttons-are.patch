@@ -1,0 +1,75 @@
+--- a/src/brogue/Buttons.c
++++ b/src/brogue/Buttons.c
+@@ -174,6 +174,22 @@
+     }
+ }
+ 
++touchButton touchButtons[TOUCH_BUTTONS_MAX];
++short touchButtonCount = 0;
++
++void forgetTouchButtons(void) {
++    touchButtonCount = 0;
++}
++
++void addTouchButtons(const buttonState *state) {
++    for (int i = 0; i < state->buttonCount && touchButtonCount < TOUCH_BUTTONS_MAX; i++) {
++        const brogueButton *b = &state->buttons[i];
++        if ((b->flags & B_DRAW) && (b->flags & B_ENABLED) && (b->flags & B_HOVER_ENABLED)) {
++            touchButtons[touchButtonCount++] = (touchButton){ b->x, b->y, strLenWithoutEscapes(b->text) };
++        }
++    }
++}
++
+ void initializeButtonState(buttonState *state,
+                            brogueButton *buttons,
+                            short buttonCount,
+@@ -350,7 +366,10 @@
+         overlayDisplayBuffer(&dbuf);
+ 
+         // Get input.
++        forgetTouchButtons();
++        addTouchButtons(&state);
+         nextBrogueEvent(&theEvent, true, false, false);
++        forgetTouchButtons();
+ 
+         // Process the input.
+         button = processButtonInput(&state, &canceled, &theEvent);
+--- a/src/brogue/MainMenu.c
++++ b/src/brogue/MainMenu.c
+@@ -577,6 +577,11 @@
+                     mainMenu.buttonDepressed = -1;
+                     mainMenu.buttonFocused = -1;
+                 }
++                forgetTouchButtons();
++                addTouchButtons(&mainMenu);
++                if (isFlyoutActive()) {
++                    addTouchButtons(&flyoutMenu);
++                }
+                 // Pause briefly.
+                 if (pauseBrogue(MENU_FLAME_UPDATE_DELAY, (PauseBehavior){.interuptForMouseMove = true})) {
+                     // There was input during the pause! Get the input.
+@@ -618,6 +623,7 @@
+             }
+         } while (theEvent.eventType != MOUSE_UP && theEvent.eventType != KEYSTROKE && (isFlyoutActive() || rogue.nextGame == NG_NOTHING));
+     } while (isFlyoutActive() || rogue.nextGame == NG_NOTHING);
++    forgetTouchButtons();
+     drawMenuFlames(flames, mask);
+ }
+ 
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -3134,6 +3134,14 @@
+     void hideCursor(void);
+     void showCursor(void);
+     extern boolean waitingForTurn;
++
++    // The buttons that can be pressed now, so that the platform can draw them as buttons.
++    #define TOUCH_BUTTONS_MAX 64
++    typedef struct touchButton { short x, y, width; } touchButton;
++    extern touchButton touchButtons[TOUCH_BUTTONS_MAX];
++    extern short touchButtonCount;
++    void forgetTouchButtons(void);
++    void addTouchButtons(const buttonState *state);
+     void mainInputLoop(void);
+     boolean isDisturbed(short x, short y);
+     void discover(short x, short y);

@@ -180,6 +180,12 @@ static void present(void) {
     screen.playerY = player.loc.y;
     screen.wholeMap = wholeMap;
     screen.question = rogue.gameInProgress && !rogue.playbackMode && !waitingForTurn;
+    screen.gridButtonCount = 0;
+    for (int i = 0; i < touchButtonCount && i < GRID_BUTTONS_MAX; i++) {
+        const touchButton *b = &touchButtons[i];
+        const int x0 = max(b->x, 0), x1 = min(b->x + b->width, GRID_W);
+        if (x1 > x0 && b->y >= 0 && b->y < GRID_H) screen.gridButtons[screen.gridButtonCount++] = (GridButton){x0, b->y, x1 - x0};
+    }
     markDangers();
     fillStatus();
     Layout l;
@@ -343,7 +349,7 @@ bool gameFind(const char *text, int *px, int *py) {
             if (i < n) continue;
             found = true;
             *px = layout.originX + (x + n / 2 - r.x) * layout.cellW + layout.cellW / 2;
-            *py = layout.originY + (y - r.y) * layout.cellH + layout.cellH / 2;
+            *py = layout.originY + (layout.rowTop[y - r.y] + layout.rowTop[y - r.y + 1]) / 2;
         }
     }
     pthread_mutex_unlock(&lock);

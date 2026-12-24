@@ -42,6 +42,45 @@ static bool asksToContinue(const Screen *s) {
     return strstr(text, "--MORE--") != NULL;
 }
 
+static bool buttonAt(const Layout *l, const GridButton *b, int dy) {
+    for (int i = 0; i < l->gridButtonCount; i++) {
+        const GridButton *o = &l->gridButtons[i];
+        if (o->y == b->y + dy && o->x < b->x + b->w && b->x < o->x + o->w) return true;
+    }
+    return false;
+}
+
+// The rows of a list: buttons are the highest, lines without letters are only gaps.
+static int rowWeight(const Screen *s, const Layout *l, int y) {
+    for (int i = 0; i < l->gridButtonCount; i++) if (l->gridButtons[i].y == y) return 10;
+    for (int x = l->shown.x; x < l->shown.x + l->shown.w; x++) {
+        const Cell *c = &s->cells[y][x];
+        if (c->window && !c->blank && c->ch > ' ' && c->ch != '-') return 9;
+    }
+    return 4;
+}
+
+static void placeRows(const Screen *s, Layout *l) {
+    int sum = 0;
+    for (int j = 0; j < l->shown.h; j++) {
+        l->rowTop[j] = sum;
+        sum += l->list ? l->cellH * rowWeight(s, l, l->shown.y + j) / 10 : l->cellH;
+    }
+    l->rowTop[l->shown.h] = sum;
+}
+
+Rect buttonFrame(const Layout *l, int i) {
+    const GridButton *b = &l->gridButtons[i];
+    const int row = b->y - l->shown.y, top = l->originY + l->rowTop[row], bottom = l->originY + l->rowTop[row + 1];
+    const int gap = l->width / 350 + 1, grow = l->list ? -gap : l->cellH / 4;
+    int x0 = l->originX + (b->x - l->shown.x) * l->cellW - l->cellW / 4, x1 = x0 + b->w * l->cellW + l->cellW / 2;
+    x0 = clampInt(x0, l->originX + 2 * gap, x1);
+    x1 = clampInt(x1, x0, l->originX + l->shown.w * l->cellW - 2 * gap);
+    const int y0 = clampInt(top - grow, l->originY + gap, bottom);
+    const int y1 = clampInt(bottom + grow, y0, l->originY + l->rowTop[l->shown.h] - gap);
+    return (Rect){x0, y0, x1 - x0, y1 - y0};
+}
+
 void layoutScreen(const Screen *s, int width, int height, Layout *l) {
     memset(l, 0, sizeof *l);
     l->width = width;
@@ -60,7 +99,21 @@ void layoutScreen(const Screen *s, int width, int height, Layout *l) {
         l->window = true;
         l->shown = win;
         l->cellW = clampInt(width / win.w, 1, width / 40);
-        l->cellH = clampInt(l->cellW * 21 / 10, 1, l->map.h / win.h);
+        for (int i = 0; i < s->gridButtonCount; i++) {
+            const GridButton *b = &s->gridButtons[i];
+            if (b->y < win.y || b->y >= win.y + win.h || b->x < win.x || b->x >= win.x + win.w) continue;
+            if (!s->cells[b->y][b->x + b->w / 2].window) continue;  // of a window below
+            GridButton *to = &l->gridButtons[l->gridButtonCount++];
+            *to = *b;
+            if (to->x + to->w > win.x + win.w) to->w = win.x + win.w - to->x;
+            l->list = l->list || buttonAt(l, to, -1) || buttonAt(l, to, 1);
+        }
+        int weights = win.h * 10;
+        if (l->list) {
+            weights = 0;
+            for (int y = win.y; y < win.y + win.h; y++) weights += rowWeight(s, l, y);
+        }
+        l->cellH = clampInt(l->cellW * (l->list ? 27 : 21) / 10, 1, l->map.h * 10 / weights);  // a list gets room for its frames
     } else if (s->wholeMap) {
         l->shown = (Rect){MAP_X, MAP_Y, MAP_W, MAP_H};
         l->cellW = width / MAP_W;
@@ -73,7 +126,8 @@ void layoutScreen(const Screen *s, int width, int height, Layout *l) {
                           MAP_Y + clampInt(s->playerY - h / 2, 0, MAP_H - h), w, h};
     }
     l->originX = l->map.x + (l->map.w - l->shown.w * l->cellW) / 2;
-    l->originY = l->map.y + (l->map.h - l->shown.h * l->cellH) / 2;
+    placeRows(s, l);
+    l->originY = l->map.y + (l->map.h - l->rowTop[l->shown.h]) / 2;
 }
 
 Tap tapAt(const Layout *l, int px, int py) {
@@ -90,11 +144,21 @@ Tap tapAt(const Layout *l, int px, int py) {
         t.button = single ? BUTTON_NONE : (Button)(row * BUTTON_COLUMNS + col);
         return t;
     }
+    for (int i = 0; i < l->gridButtonCount; i++) {
+        const Rect r = buttonFrame(l, i);
+        if (px < r.x || py < r.y || px >= r.x + r.w || py >= r.y + r.h) continue;
+        t.kind = TAP_CELL;
+        t.x = l->gridButtons[i].x + l->gridButtons[i].w / 2;
+        t.y = l->gridButtons[i].y;
+        return t;
+    }
     const int dx = px - l->originX, dy = py - l->originY;
-    if (dx >= 0 && dy >= 0 && dx < l->shown.w * l->cellW && dy < l->shown.h * l->cellH) {
+    if (dx >= 0 && dy >= 0 && dx < l->shown.w * l->cellW && dy < l->rowTop[l->shown.h]) {
+        int row = 0;
+        while (dy >= l->rowTop[row + 1]) row++;
         t.kind = TAP_CELL;
         t.x = l->shown.x + dx / l->cellW;
-        t.y = l->shown.y + dy / l->cellH;
+        t.y = l->shown.y + row;
     } else if (l->window) {
         t.kind = TAP_OUTSIDE;
     }
@@ -231,6 +295,22 @@ static void fill(int x, int y, int w, int h, int shade) {
         if (x1 > x) memset(canvas + y * canvasW + x, shade, (size_t)(x1 - x));
 }
 
+static void roundBox(int x, int y, int w, int h, int radius, int shade) {
+    for (int j = 0; j < h; j++) {
+        const int d = j < radius ? radius - j : j >= h - radius ? j - (h - 1 - radius) : 0;
+        int in = 0;
+        while (d && in < radius && (radius - in) * (radius - in) + d * d > radius * radius + radius) in++;
+        fill(x + in, y + j, w - 2 * in, 1, shade);
+    }
+}
+
+// Everything that can be pressed looks like this and nothing else does: a round frame with a thick lower edge.
+static void drawFrame(Rect r, int shade) {
+    const int line = canvasW / 400 + 1, radius = r.h / 4 < canvasW / 70 ? r.h / 4 : canvasW / 70;
+    roundBox(r.x, r.y, r.w, r.h, radius, BLACK);
+    roundBox(r.x + line, r.y + line, r.w - 2 * line, r.h - 3 * line, radius > line ? radius - line : 0, shade);
+}
+
 static int advance(int size) { return size * 602 / 1000; }
 
 static void drawGlyph(uint32_t ch, int x, int baseline, int size, int bold, int ink) {
@@ -354,19 +434,26 @@ static void drawGas(int x, int y, int w, int h) {
 
 static void drawWindow(const Screen *s, const Layout *l) {
     const int size = l->cellW * 166 / 100 < l->cellH * 80 / 100 ? l->cellW * 166 / 100 : l->cellH * 80 / 100;
-    const int w = l->shown.w * l->cellW, h = l->shown.h * l->cellH;
+    const int w = l->shown.w * l->cellW, h = l->rowTop[l->shown.h];
     fill(l->originX - 4, l->originY - 4, w + 8, h + 8, BLACK);
     fill(l->originX, l->originY, w, h, WHITE);
+    for (int i = 0; i < l->gridButtonCount; i++) drawFrame(buttonFrame(l, i), WHITE);
     for (int j = 0; j < l->shown.h; j++) {
         for (int i = 0; i < l->shown.w; i++) {
             const Cell *c = &s->cells[l->shown.y + j][l->shown.x + i];
             if (!c->window) continue;
-            const int x = l->originX + i * l->cellW, y = l->originY + j * l->cellH;
-            // what can be touched; at the edge it would be only the light of the map
+            bool button = false;
+            for (int k = 0; !button && k < l->gridButtonCount; k++) {
+                const GridButton *b = &l->gridButtons[k];
+                button = b->y == l->shown.y + j && l->shown.x + i >= b->x && l->shown.x + i < b->x + b->w;
+            }
+            const int x = l->originX + i * l->cellW, y = l->originY + l->rowTop[j], rowH = l->rowTop[j + 1] - l->rowTop[j];
+            if (l->list && rowH * 2 < l->cellH) continue;  // only a gap
+            // a highlighted line; at the edge it would be only the light of the map
             const bool edge = !i || !j || i == l->shown.w - 1 || j == l->shown.h - 1;
-            if (!edge && brightness(c->back) > 12) fill(x, y, l->cellW, l->cellH, 215);
+            if (!edge && !button && brightness(c->back) > 12) fill(x, y, l->cellW, rowH, 215);
             if (!c->blank && c->ch && c->ch != ' ')
-                drawInCell(c->ch, x, y, l->cellW, l->cellH, size, 0, brightness(c->fore) < 30 ? 110 : BLACK);
+                drawInCell(c->ch, x, y, l->cellW, rowH, size, button, !button && brightness(c->fore) < 30 ? 110 : BLACK);
         }
     }
 }
@@ -375,19 +462,21 @@ static void drawButtons(const Screen *s, const Layout *l) {
     static const char *const names[BUTTON_COUNT] = {"Explore", "Rest", "Search", "Stairs", "Pack", "Throw", "Map", "Menu"};
     const Rect b = l->buttons;
     const int size = b.h / 6 < b.w / 34 ? b.h / 6 : b.w / 34;
+    const int gap = b.w / 130;
     fill(b.x, b.y, b.w, 3, BLACK);
     if (l->window || l->more || l->question) {
         const char *name = tr(l->more ? "Continue" : l->window ? "Close" : "Cancel");
+        drawFrame((Rect){b.x + b.w / 5, b.y + b.h / 5, b.w * 3 / 5, b.h * 3 / 5}, WHITE);
         drawLine(name, name + strlen(name), b.x + (b.w - textLength(name) * advance(size)) / 2, b.y + b.h / 2 + size / 3, size, 1, BLACK);
         return;
     }
     for (int i = 0; i < BUTTON_COUNT; i++) {
         const char *name = i == BUTTON_MAP && s->wholeMap ? "Zoom in" : names[i];
         name = tr(name);
-        const int w = b.w / BUTTON_COLUMNS, h = b.h / 2, x = b.x + i % BUTTON_COLUMNS * w, y = b.y + i / BUTTON_COLUMNS * h;
-        if (i % BUTTON_COLUMNS) fill(x, y, 2, h, BLACK);
-        if (i / BUTTON_COLUMNS) fill(x, y, w, 2, BLACK);
-        drawLine(name, name + strlen(name), x + (w - textLength(name) * advance(size)) / 2, y + h / 2 + size / 3, size, 1, BLACK);
+        const int w = b.w / BUTTON_COLUMNS, h = (b.h - gap) / 2, x = b.x + i % BUTTON_COLUMNS * w, y = b.y + gap + i / BUTTON_COLUMNS * h;
+        drawFrame((Rect){x + gap / 2, y + gap / 2, w - gap, h - gap}, WHITE);
+        const int fits = (w - 2 * gap) / textLength(name) * 1000 / 602, letters = size < fits ? size : fits;
+        drawLine(name, name + strlen(name), x + (w - textLength(name) * advance(letters)) / 2, y + h / 2 + letters / 3, letters, 1, BLACK);
     }
 }
 
