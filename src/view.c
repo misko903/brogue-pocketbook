@@ -433,7 +433,9 @@ static void drawGas(int x, int y, int w, int h) {
 }
 
 static void drawWindow(const Screen *s, const Layout *l) {
-    const int size = l->cellW * 166 / 100 < l->cellH * 80 / 100 ? l->cellW * 166 / 100 : l->cellH * 80 / 100;
+    const int highest = l->cellH * (l->list ? 64 : 80) / 100;  // a frame needs its room too
+    const int size = l->cellW * 166 / 100 < highest ? l->cellW * 166 / 100 : highest;
+    const int left = l->list ? l->cellW * 6 / 10 : 0;          // texts of a list begin with spaces, but reach the right edge
     const int w = l->shown.w * l->cellW, h = l->rowTop[l->shown.h];
     fill(l->originX - 4, l->originY - 4, w + 8, h + 8, BLACK);
     fill(l->originX, l->originY, w, h, WHITE);
@@ -453,7 +455,7 @@ static void drawWindow(const Screen *s, const Layout *l) {
             const bool edge = !i || !j || i == l->shown.w - 1 || j == l->shown.h - 1;
             if (!edge && !button && brightness(c->back) > 12) fill(x, y, l->cellW, rowH, 215);
             if (!c->blank && c->ch && c->ch != ' ')
-                drawInCell(c->ch, x, y, l->cellW, rowH, size, button, !button && brightness(c->fore) < 30 ? 110 : BLACK);
+                drawInCell(c->ch, x - left, y, l->cellW, rowH, size, button, !button && brightness(c->fore) < 30 ? 110 : BLACK);
         }
     }
 }
