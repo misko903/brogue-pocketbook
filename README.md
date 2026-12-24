@@ -47,8 +47,6 @@ with the signed catalogue.
 2. Connect the reader by USB and unpack the zip to its root, so that the folder `applications` joins the one there.
 3. Disconnect the reader and open `brogue` in Applications.
 
-`brogue-test` next to it loads a long sample game and measures its speed. You do not need it for playing.
-
 ## Updating
 
 Your saved game stays in all three cases.

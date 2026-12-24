@@ -7,8 +7,10 @@
 #include <string.h>
 #include <sys/stat.h>
 #include <time.h>
+#include <unistd.h>
 
 #include "lang.h"
+#include "menu.h"
 #include "net.h"
 #include "platform.h"
 #include "update.h"
@@ -20,12 +22,13 @@
 #define ZIP_PATH  APP_DIR "/update.zip"
 #define CA_PATH   APP_DIR "/cacert.pem"
 #define LOG_PATH  "/mnt/ext1/system/brogue.log"
+#define VIEW_PATH "/mnt/ext1/system/config/desktop/view.json"
 
 enum { POLL_MS = 20, FULL_EVERY = 15, STOP_MS = 8000, LOG_LIMIT = 512 * 1024 };
 
 static uint8_t *pixels;
 static int width, height, partials;
-static bool running, held, keyboardOpen, polling, testRun, firstShown;
+static bool running, held, keyboardOpen, polling, firstShown;
 static long inputAt, startedAt;
 
 static long nowMs(void) {
@@ -145,6 +148,13 @@ static void startPolling(void) {
     SetHardTimer("brogue_poll", poll, POLL_MS);
 }
 
+// Packages up to 0.3.0 had a second application, which measured the speed with a sample game.
+static void removeTestApplication(void) {
+    static const char *const files[] = {ROOT "/applications/brogue-test.app", APP_DIR "/test.broguesave", TEST_DIR "/test.broguesave"};
+    for (int i = 0; i < 3; i++) remove(files[i]);
+    rmdir(TEST_DIR);  // only when nothing else is there
+}
+
 // Only while the game works; a waiting game costs no battery.
 static void poll(void) {
     polling = false;
@@ -165,6 +175,8 @@ static void poll(void) {
         if (waiting && !firstShown) {
             firstShown = true;
             confirmUpdate(APP_DIR);
+            removeTestApplication();
+            if (fixMenu(VIEW_PATH)) logLine("menu: changed");
             logf_("ready after %ld ms", done - startedAt);
         } else if (waiting && inputAt) {
             logf_("touch: game %ld ms, drawing %ld ms, area %dx%d", computed - inputAt, done - computed, r.w, r.h);
@@ -191,33 +203,17 @@ static void input(InputKind kind, int x, int y) {
     startPolling();
 }
 
-static bool copyFile(const char *from, const char *to) {
-    FILE *in = fopen(from, "rb"), *out = in ? fopen(to, "wb") : NULL;
-    char buffer[4096];
-    bool ok = in && out;
-    for (size_t n; ok && (n = fread(buffer, 1, sizeof buffer, in)) > 0;) ok = fwrite(buffer, 1, n, out) == n;
-    if (out && fclose(out)) ok = false;
-    if (in) fclose(in);
-    return ok;
-}
-
 static void start(void) {
     width = ScreenWidth();
     height = ScreenHeight();
     pixels = malloc((size_t)width * (size_t)height);
     startedAt = nowMs();
-    logf_("start %s%s, reader %s, firmware %s, display %dx%d", BP_VERSION, testRun ? " (loading test)" : "",
+    logf_("start %s, reader %s, firmware %s, display %dx%d", BP_VERSION,
           GetDeviceModel() ? GetDeviceModel() : "?", GetSoftwareVersion() ? GetSoftwareVersion() : "?", width, height);
-    const char *saves = testRun ? TEST_DIR : SAVES_DIR;
-    mkdir(saves, 0755);
-    const char *file = NULL;
-    if (testRun) {  // the long sample game, from its beginning every time and away from the real saves
-        file = "test.broguesave";
-        if (!copyFile(APP_DIR "/test.broguesave", TEST_DIR "/test.broguesave")) logLine("test game missing");
-    }
+    mkdir(SAVES_DIR, 0755);
     static char language[3];
     snprintf(language, sizeof language, "%.2s", currentLang() ? currentLang() : "en");
-    const GameOptions options = {width, height, APP_DIR, saves, file, language, !testRun, !testRun, 0, logLine};
+    const GameOptions options = {width, height, APP_DIR, SAVES_DIR, NULL, language, true, true, 0, logLine};
     running = pixels && gameStart(&options);
     if (!running) {
         Message(ICON_ERROR, "Brogue", "The game could not start. Unpack the whole zip again, please.\n" LOG_PATH, 10000);
@@ -271,8 +267,7 @@ static int handler(int type, int par1, int par2) {
     return 0;
 }
 
-int main(int argc, char **argv) {
-    testRun = argc > 1 && !strcmp(argv[1], "--test-load");
+int main(void) {
     InkViewMain(handler);
     return 0;
 }
