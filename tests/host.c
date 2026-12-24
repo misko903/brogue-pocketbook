@@ -243,9 +243,13 @@ static void playInSlovak(const char *assets, const char *dir) {
     for (int i = 0; i < 30; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); confirmMessages(); }
     CHECK(!gameWantsUpdate());
     button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Aktualizácie")); CHECK(gameWantsUpdate()); CHECK(!gameWantsUpdate());
-    // English and back, from the menu; the choice is kept
-    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Jazyk")); CHECK(shown("Language: English")); CHECK(shown("Save and exit"));
-    CHECK(touch("Language")); CHECK(shown("Uložiť a skončiť")); CHECK(touch("Jazyk"));
+    // through all languages and back, from the menu; the choice is kept
+    button(BUTTON_MENU); CHECK(settle(20));
+    CHECK(touch("Jazyk")); CHECK(shown("Čeština")); CHECK(shown("Uložit a skončit"));
+    CHECK(touch("Jazyk")); CHECK(shown("Sprache: Deutsch")); CHECK(touch("Sprache")); CHECK(shown("Language: English"));
+    CHECK(touch("Language")); CHECK(shown("Idioma: Español")); CHECK(touch("Idioma")); CHECK(shown("Langue: Français"));
+    CHECK(touch("Langue")); CHECK(shown("Uložiť a skončiť"));
+    for (int i = 0; i < 3; i++) CHECK(touch(i == 2 ? "Sprache" : "Jazyk"));
     CHECK(touch("Save and exit")); CHECK(touch(" Yes ")); CHECK(gameFinished());
     CHECK(gameStop(10000));
 }

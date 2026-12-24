@@ -29,7 +29,24 @@ int main(int argc, char **argv) {
     is("qwerty asdf", "qwerty asdf");
     char next[16];
     langNext(argv[1], next, sizeof next);
-    if (strcmp(next, "en")) { printf("FAIL next %s\n", next); failures++; }
+    if (strcmp(next, "cs")) { printf("FAIL next %s\n", next); failures++; }
+    // articles, their forms, the place of adjectives and wood as an adjective
+    if (!langLoad(argv[1], "de")) { puts("FAIL de"); failures++; }
+    is("you see the ogre shaman", "du bemerkst den Ogerschamanen");
+    is("you now have 3 scarlet potions (d).", "du hast jetzt 3 scharlachrote Tränke.");
+    is("you now have a teak staff (e).", "du hast jetzt einen Stab aus Teak.");
+    if (!langLoad(argv[1], "cs")) { puts("FAIL cs"); failures++; }
+    is("you now have 5 pink potions (c).", "máš 5 růžových lektvarů.");
+    is("the monkey bites you", "opice tě kouše");
+    if (!langLoad(argv[1], "fr")) { puts("FAIL fr"); failures++; }
+    is("you see an eel.", "vous voyez une anguille.");
+    is("the eel bites you", "l'anguille vous mord");
+    is("you now have 3 brown potions (d).", "vous avez 3 potions brunes (d).");
+    is("you now have a maple staff (e).", "vous avez un bâton d'érable (e).");
+    if (!langLoad(argv[1], "es")) { puts("FAIL es"); failures++; }
+    is("you see a downward staircase.", "ves unas escaleras de bajada.");
+    is("you now have 3 black potions (d).", "tienes 3 pociones negras (d).");
+    is("the monkey stole your scroll of teleportation!", "¡el mono te roba tu pergamino de teletransporte!");
     char s[] = "ťah";
     langCapital(s);
     if (strcmp(s, "Ťah")) { puts("FAIL capital"); failures++; }

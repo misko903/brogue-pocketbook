@@ -17,7 +17,7 @@ enum {
 enum { S_TEXT, S_PATTERNS, S_NOUNS, S_ADJ, S_KINDS, S_VERBS, S_WORDS, S_PHRASES, S_TAILS, S_CLAUSES, S_ARTICLES, S_RULES, S_JOINS, S_COUNT };
 static const char *const sectionNames[S_COUNT] = {"text", "patterns", "nouns", "adj", "kinds", "verbs", "words", "phrases", "tails", "clauses", "articles", "rules", "joins"};
 
-enum { ANIMATE, MASCULINE, FEMININE, NEUTER, PLURAL, GENDERS };  // letters a m f n p in the file
+enum { ANIMATE, MASCULINE, FEMININE, NEUTER, PLURAL, FEMININE_PLURAL };  // letters a m f n p in the file, the last one pf
 enum { NOMINATIVE, GENITIVE, ACCUSATIVE, CASES };
 
 typedef struct Entry { struct Entry *next; int section; const char *key, *value; } Entry;
@@ -237,6 +237,8 @@ static void join(char *out, int size) {
         const Pattern *p = &lists[S_JOINS].items[i];
         const int n = (int)strlen(p->en), m = (int)strlen(p->out);
         for (char *at = out; (at = strstr(at, p->en)); at += m) {
+            const unsigned char next = (unsigned char)at[n];
+            if (isalnum(next) || next >= 0x80) { at += n - m; continue; }  // whole words only: not "de leur"
             const int rest = (int)strlen(at + n) + 1;
             if (at - out + m + rest > size) return;
             memmove(at + m, at + n, (size_t)rest);
@@ -310,13 +312,15 @@ static const char *adjForm(const char *forms, int article, int gender, int gramm
     static char set[256];
     if (*forms == '<' || *forms == '>') forms++;  // its place
     if (strchr(forms, '/')) {
-        const char *one = part(forms, '/', article == THE || (article == YOUR && gender == PLURAL) ? 0 : article == NONE ? 2 : article == ARTICLES ? 3 : 1, &n);
+        const char *one = part(forms, '/', article == THE || (article == YOUR && gender >= PLURAL) ? 0 : article == NONE ? 2 : article == ARTICLES ? 3 : 1, &n);
         if (!one) return NULL;
         snprintf(set, sizeof set, "%.*s", n, one);
         forms = set;
     }
     const char *g = part(forms, '|', gender, &n);
+    if (!g && gender == FEMININE_PLURAL) g = part(forms, '|', PLURAL, &n);
     if (!g) g = part(forms, '|', MASCULINE, &n);
+    if (!g) g = part(forms, '|', 0, &n);  // one form for all, "de teck"
     if (!g) return NULL;
     static char copy[256];
     snprintf(copy, sizeof copy, "%.*s", n, g);
@@ -345,7 +349,7 @@ static bool parseNoun(const char *s, int len, Phrase *p, int depth) {
         if (!startsWith(s, len, articles[i])) continue;
         yours = !strcmp(articles[i], "your ") && !find(S_NOUNS, s, len);
         const int n = find(S_NOUNS, s, len) ? 0 : (int)strlen(articles[i]);
-        if (n) article = i == 0 || i == 4 || i == 5 ? THE : i == 6 ? YOUR : i == 3 ? NONE : A;
+        if (n) article = i == 0 || i == 4 || i == 5 ? THE : i == 6 ? YOUR : A;
         s += n;
         len -= n;
         break;
@@ -432,12 +436,14 @@ static bool parseNoun(const char *s, int len, Phrase *p, int depth) {
     if (elided && !count) articleForms = find(S_ARTICLES, key, (int)strlen(key));
     if (!articleForms) articleForms = find(S_ARTICLES, key, (int)strlen(key) - 1);
     p->gender = plural ? PLURAL : gender;
+    const int agreement = p->gender == PLURAL && (gender == FEMININE || noun->value[1] == 'f') ? FEMININE_PLURAL : p->gender;
     for (int c = 0; c < CASES; c++) {
         const int shape = count > 1 && !two && pluralOf(count) == 2 && c != GENITIVE ? GENITIVE : c;
         char *out = p->form[c];
         out[0] = 0;
         int n;
-        const char *l = articleForms ? part(articleForms->value, '|', p->gender, &n) : NULL;
+        const char *l = articleForms ? part(articleForms->value, '|', agreement, &n) : NULL;
+        if (!l && articleForms) l = part(articleForms->value, '|', p->gender, &n);
         if (l) {
             char forms[128];
             snprintf(forms, sizeof forms, "%.*s", n, l);
@@ -449,7 +455,7 @@ static bool parseNoun(const char *s, int len, Phrase *p, int depth) {
         appendText(out, MAX_PHRASE, bonus);
         char behind[MAX_PHRASE] = "";
         for (int i = 0; i < adjCount; i++) {
-            const char *a = adjForm(adjectives[i], article, p->gender, shape, &n);
+            const char *a = adjForm(adjectives[i], article, agreement, shape, &n);
             if (!a) continue;
             const bool last = *adjectives[i] == '>' || (after && *adjectives[i] != '<');
             if (last) appendText(behind, sizeof behind, " ");
@@ -601,8 +607,9 @@ static void compose(const char *t, const Match *m, char *out, int size) {
         } else if (c->kind == 'j') {
             const char *forms = find(S_ADJ, s, len)->value;
             const char *a = adjForm(forms, how == 'b' ? ARTICLES : A, how == 'f' ? FEMININE : MASCULINE, NOMINATIVE, &n);
-            if (a && *forms == '>' && how == 'b') {  // "aus Teak": only the wood
-                const char *space = memchr(a, ' ', (size_t)n);
+            if (a && *forms == '>' && how == 'b') {  // "aus Teak", "d'or": only the wood or the metal
+                const char *space = memchr(a, '\'', (size_t)n);
+                if (!space) space = memchr(a, ' ', (size_t)n);
                 if (space) { n -= (int)(space + 1 - a); a = space + 1; }
             }
             if (a) append(text, sizeof text, a, n);

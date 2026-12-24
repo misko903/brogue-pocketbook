@@ -1,0 +1,1895 @@
+# Čeština
+# See docs/translating.md. A tab stands between the English text and its translation.
+
+[text]
+Pure Mage	Čistý mág
+Ascend without using a weapon.	Vystup nahoru bez použití zbraně.
+Pure Warrior	Čistý válečník
+Ascend without using a staff, wand or charm.	Vystup nahoru bez použití hole, hůlky nebo talismanu.
+Companion	Společník
+Explore 13 new depths with an ally.	Prozkoumej 13 nových hloubek se spojencem.
+Specialist	Specialista
+Enchant an item to +16.	Vylepši předmět na +16.
+Jellymancer	Rosolomant
+Obtain 90 jelly allies simultaneously.	Měj 90 spojeneckých rosolů najednou.
+Dragonslayer	Drakobijec
+Slay a dragon with a melee attack.	Zabij draka zblízka.
+Paladin	Paladin
+Ascend without attacking an unaware or fleeing creature.	Vystup nahoru bez útoku na nic netušící nebo prchající tvory.
+Untempted	Neúplatný
+Ascend without picking up gold.	Vystup nahoru, aniž bys sebral zlato.
+Mirror Image	Zrcadlový obraz
+Clone yourself.	Naklonuj sám sebe.
+Esoteric	Esoterik
+Teach an allied kraken to fly.	Nauč spojeneckého krakena létat.
+An alien energy permeates the area. The Amulet of Yendor must be nearby!	Místem prostupuje cizí energie. Amulet Yendoru musí být blízko!
+An overwhelming sense of peace and tranquility settles upon you.	Zmocní se tě ohromující pocit klidu a míru.
+A swirling elixir that will instantly heal you, cure you of ailments, and permanently increase your maximum health.	Vířící elixír, který tě ihned vyléčí, zbaví neduhů a trvale zvýší nejvyšší zdraví.
+This powerful medicine will course through your muscles, permanently increasing your strength by one point.	Tento silný lék ti proudí svaly a trvale zvýší sílu o jeden bod.
+This mysterious liquid will attune your mind to the psychic signature of distant creatures. Its effects will not reveal inanimate objects, such as totems, turrets and traps.	Tato záhadná tekutina naladí tvou mysl na myšlenky vzdálených tvorů. Neživé věci, například totemy, věže a pasti, neodhalí.
+This curious liquid will cause you to hover in the air, able to drift effortlessly over lava, water, chasms and traps. Flames, gases and spiderwebs fill the air, and cannot be bypassed while airborne. Creatures that dwell in water or mud will be unable to attack you while you levitate.	Tato zvláštní tekutina tě vznese do vzduchu, takže snadno přepluješ lávu, vodu, propasti i pasti. Plameny, plyny a pavučiny vyplňují vzduch a obletět se nedají. Tvorové žijící ve vodě či bahně na tebe při vznášení nedosáhnou.
+This mysterious brew will sensitize your mind to the radiance of magic. Items imbued with helpful enchantments will be marked with a full sigil; items corrupted by curses or designed to bring misfortune upon the bearer will be marked with a hollow sigil. The Amulet of Yendor will be revealed by its unique aura.	Tento záhadný lektvar zcitliví tvou mysl na záři magie. Předměty s dobrým kouzlem označí plnou značkou, prokleté a škodlivé prázdnou. Amulet Yendoru prozradí jeho jedinečná aura.
+Quaffing the contents of this flask will enable you to move at blinding speed for several minutes.	Po vypití této lahvičky se budeš několik minut pohybovat závratnou rychlostí.
+This potion will render you impervious to heat and permit you to wander through fire and lava and ignore otherwise deadly bolts of flame. It will not guard against the concussive impact of an explosion, however.	Tento lektvar tě ochrání před žárem. Můžeš chodit ohněm i lávou a nevšímat si smrtících plamenů. Před tlakovou vlnou výbuchu však nechrání.
+Drinking this potion will render you temporarily invisible. Enemies more than two spaces away will be unable to track you.	Po vypití se dočasně zneviditelníš. Nepřátelé vzdálení víc než dvě políčka tě nedokážou sledovat.
+Uncorking or shattering this pressurized glass will cause its contents to explode into a deadly cloud of caustic purple gas. You might choose to fling this potion at distant enemies instead of uncorking it by hand.	Po odzátkování nebo rozbití se obsah této natlakované lahvičky rozprskne do smrtícího oblaku žíravého fialového plynu. Lepší je hodit ji po vzdálených nepřátelích než ji otevřít v ruce.
+Upon exposure to open air, the liquid in this flask will vaporize into a numbing pink haze. Anyone who inhales the cloud will be paralyzed instantly, unable to move for some time after the cloud dissipates. This item can be thrown at distant enemies to catch them within the effect of the gas.	Na vzduchu se tekutina odpaří v omamný růžový opar. Kdo ho vdechne, ihned ochrne a nepohne se ještě chvíli poté, co se oblak rozplyne. Lahvičku lze hodit po vzdálených nepřátelích.
+This flask contains a vicious and long-lasting hallucinogen. Under its dazzling effect, you will wander through a rainbow wonderland, unable to discern the form of any creatures or items you see.	Lahvička obsahuje silný a dlouho působící halucinogen. Budeš bloudit duhovou krajinou a nerozeznáš tvory ani předměty.
+This unstable chemical will quickly vaporize into a glittering cloud upon contact with open air, causing any creature that inhales it to lose control of the direction of its movements until the effect wears off (although its ability to aim projectile attacks will not be affected). Its vertiginous intoxication can cause creatures and adventurers to careen into one another or into chasms or lava pits, so extreme care should be taken when under its effect. Its contents can be weaponized by throwing the flask at distant enemies.	Tato nestálá látka se na vzduchu rychle odpaří ve třpytivý oblak. Kdo ho vdechne, ztratí kontrolu nad směrem svých kroků, dokud účinek nepomine (mířit na dálku dokáže dál). Opojení může tvory i dobrodruhy zavést jednoho do druhého, do propasti nebo do lávy, proto buď velmi opatrný. Hozená na vzdálené nepřátele poslouží jako zbraň.
+This flask contains an unstable compound which will burst violently into flame upon exposure to open air. You might throw the flask at distant enemies -- or into a deep lake, to cleanse the cavern with scalding steam.	Lahvička obsahuje nestálou látku, která na vzduchu prudce vzplane. Můžeš ji hodit po vzdálených nepřátelích, nebo do hlubokého jezera a pročistit jeskyni vroucí párou.
+Drinking this potion will plunge you into darkness. At first, you will be completely blind to anything not illuminated by an independent light source, but over time your vision will regain its former strength. Throwing the potion will create a cloud of supernatural darkness, and enemies will have difficulty seeing or following you if you take refuge under its cover.	Tento lektvar tě ponoří do tmy. Nejprve uvidíš jen to, co osvětluje vlastní zdroj světla, časem se zrak vrátí. Hozený lektvar vytvoří oblak nadpřirozené tmy, v němž tě nepřátelé jen těžko uvidí a sledují.
+When this flask is uncorked by hand or shattered by being thrown, the fog that seeps out will temporarily cause the ground in the vicinity to vanish.	Po odzátkování nebo rozbití této lahvičky vytéká mlha, po níž okolní zem na čas zmizí.
+When the cork is popped or the flask is thrown, tiny spores will spill across the ground and begin to grow a deadly lichen. Anything that touches the lichen will be poisoned by its clinging tendrils, and the lichen will slowly grow to fill the area. Fire will purge the infestation.	Po odzátkování nebo hození se rozsypou drobné výtrusy a vyroste z nich smrtící lišejník. Kdo se ho dotkne, toho otráví jeho přilnavá vlákna, a lišejník pomalu zaroste celé okolí. Oheň ho zničí.
+This ancient enchanting sorcery will imbue a single item with a powerful and permanent magical charge. A staff will increase in power and in number of charges; a weapon will inflict more damage and find its mark more easily; a suit of armor will deflect attacks more often; the magic of a ring will intensify; and a wand will gain expendable charges in the least amount that such a wand can be found with. Weapons and armor will also require less strength to use, and any curses on the item will be lifted.	Toto prastaré kouzlo dodá jednomu předmětu silnou a trvalou magii. Hůl zesílí a získá víc nábojů, zbraň zraňuje víc a snáz zasáhne, zbroj odrazí víc útoků, magie prstenu zesílí a hůlka získá další náboje. Zbraně a zbroje navíc vyžadují méně síly a každá kletba na předmětu zmizí.
+This scrying magic will permanently reveal all of the secrets of a single item.	Toto věštecké kouzlo trvale odhalí všechna tajemství jednoho předmětu.
+This escape spell will instantly relocate you to a random location on the dungeon level. It can be used to escape a dangerous situation with luck. The unlucky reader might find himself in an even more dangerous place.	Toto únikové kouzlo tě ihned přemístí na náhodné místo úrovně. S trochou štěstí tak unikneš nebezpečí, se smůlou se ocitneš na ještě horším místě.
+This redemption spell will instantly strip from the reader's weapon, armor, rings and carried items any evil enchantments that might prevent the wearer from removing them.	Toto vykupující kouzlo ihned zbaví zbraň, zbroj, prsteny i nesené předměty všech zlých kouzel, která by mohla bránit jejich odložení.
+The power bound up in this parchment will instantly recharge all of your staffs and charms.	Síla vázaná v tomto pergamenu ihned nabije všechny tvé hole a talismany.
+This ceremonial shielding magic will permanently proof your equipped armor against degradation by acid and remove any curses on it.	Toto obřadní kouzlo trvale ochrání oblečenou zbroj před kyselinou a sejme z ní každou kletbu.
+This ceremonial shielding magic will permanently proof your equipped weapon against degradation by acid and remove any curses on it.	Toto obřadní kouzlo trvale ochrání zbraň v ruce před kyselinou a sejme z ní každou kletbu.
+This protection rite will imbue the area with powerful warding glyphs, when released over plain ground. Monsters will not willingly set foot on the affected area.	Tento ochranný obřad pokryje rovnou zem v okolí mocnými ochrannými znaky. Příšery na ně dobrovolně nevstoupí.
+This powerful scouting magic will etch a purple-hued image of crystal clarity into your memory, alerting you to the precise layout of the level and revealing all traps, secret doors and hidden levers.	Toto mocné průzkumné kouzlo ti vypálí do paměti křišťálově jasný fialový obraz. Ukáže přesný plán úrovně a odhalí všechny pasti, tajné dveře a skryté páky.
+When this powerful anti-magic is released, all creatures (including yourself) and all items lying on the ground within your field of view will be exposed to its blast and stripped of magic. Creatures animated purely by magic will die. Potions, scrolls, items being held by other creatures and items in your inventory will not be affected.	Když se tato mocná antimagie uvolní, přijdou o magii všichni tvorové (i ty) a všechny předměty na zemi v dohledu. Čistě magičtí tvorové zemřou. Lektvary, svitky, předměty jiných tvorů a věci v batohu zůstanou nedotčené.
+This strange incantation will alter the physical structure of nearby stone, causing it to evaporate into the air over the ensuing minutes.	Toto zvláštní zaříkání změní stavbu okolního kamene, který se během následujících minut vypaří.
+This scroll will unleash a powerful blast of mind magic. Any creatures within line of sight will turn against their companions and attack indiscriminately for 30 turns.	Tento svitek vypustí silný úder myšlenkové magie. Všichni tvorové v dohledu se 30 tahů budou bít mezi sebou bez rozdílu.
+This scroll will unleash a piercing shriek that will awaken all monsters and alert them to the reader's location.	Tento svitek pronikavě zaječí, probudí všechny příšery a prozradí jim, kde stojíš.
+This summoning incantation will call out to creatures in other planes of existence, drawing them through the fabric of reality to confront the reader.	Toto vyvolávací zaříkání zavolá tvory z jiných sfér a protáhne je tkaninou skutečnosti proti čtenáři.
+This wand will teleport a creature to a random place on the level. Aquatic or mud-bound creatures will be rendered helpless on dry land.	Tato hůlka přemístí tvora na náhodné místo úrovně. Tvorové z vody a bahna jsou na suchu bezmocní.
+This wand will cause a creature to move at half its ordinary speed for 30 turns.	Tato hůlka na 30 tahů zpomalí tvora na polovinu.
+This mischievous magic will transform a creature into another creature at random. Beware: the tamest of creatures might turn into the most fearsome. The horror of the transformation will turn an allied victim against you.	Tato šibalská magie promění tvora v jiného, náhodného. Pozor: i z nejkrotšího se může stát nejděsivější. Hrůza z proměny obrátí spojence proti tobě.
+This powerful anti-magic will strip a creature of a host of magical traits, including flight, invisibility, acidic corrosiveness, telepathy, magical speed or slowness, hypnosis, magical fear, immunity to physical attack, fire resistance and the ability to blink. Spellcasters will lose their magical abilities and magical totems will be rendered inert. Creatures animated purely by magic will die.	Tato mocná antimagie zbaví tvora mnoha magických vlastností, třeba létání, neviditelnosti, žíravosti, telepatie, zrychlení či zpomalení, hypnózy, magického strachu, nezranitelnosti, ohnivzdornosti a přeskoku. Čarodějové přijdou o kouzla a magické totemy přestanou působit. Čistě magičtí tvorové zemřou.
+This wand can forever bind an enemy to the caster's will, turning it into a steadfast ally. However, the magic only works effectively against enemies that are near death.	Tato hůlka dokáže navždy podřídit nepřítele tvé vůli a udělat z něj věrného spojence. Spolehlivě však působí jen na nepřátele blízko smrti.
+The force of this wand will draw the targeted creature into direct proximity.	Síla této hůlky přitáhne zasaženého tvora až k tobě.
+The creature at the other end of this mischievous bit of cloning magic, friend or foe, will be beside itself -- literally!	Tvor na druhém konci tohoto šibalského klonovacího kouzla, přítel či nepřítel, bude celý bez sebe, a to doslova vedle sebe!
+This wand will render a creature temporarily invisible to the naked eye. Only with telepathy or in the silhouette of a thick gas will an observer discern the creature's hazy outline.	Tato hůlka tvora dočasně zneviditelní. Jeho mlhavý obrys prozradí jen telepatie nebo hustý plyn.
+This sacred magic will permanently improve the mind and body of any monster it hits. A wise adventurer will use it on allies, making them stronger in combat and able to learn a new talent from a fallen foe. If the bolt is reflected back at you, it will have no effect.	Tato posvátná magie trvale posílí mysl i tělo zasažené příšery. Moudrý dobrodruh ji použije na spojence: lépe bojují a dokážou se od padlého nepřítele naučit novou schopnost. Odrazí-li se paprsek na tebe, nemá účinek.
+A handful of dried bloodwort and mandrake root has been bound together with leather cord and imbued with a powerful healing magic.	Hrst sušeného krvavce a kořene mandragory, svázaná koženou šňůrkou a nabitá silnou léčivou magií.
+Four copper rings have been joined into a tetrahedron. The construct is oddly warm to the touch.	Čtyři měděné kroužky spojené do čtyřstěnu. Na dotek jsou zvláštně teplé.
+Various animals have been etched into the surface of this brass bangle. It emits a barely audible hum.	Do tohoto mosazného náramku jsou vyleptána různá zvířata. Tiše, sotva slyšitelně bzučí.
+Eldritch flames flicker within this polished crystal bauble.	V tomto leštěném křišťálu se mihotají přízračné plameny.
+A jade figurine depicts a strange humanoid creature. It has a face on both sides of its head, but all four eyes are closed.	Nefritová soška zobrazuje podivnou postavu. Má tvář na obou stranách hlavy, ale všechny čtyři oči jsou zavřené.
+Seven tiny glass eyes roll freely within this glass sphere. Somehow, they always come to rest facing outward.	V této skleněné kouli se volně kutálí sedm drobných skleněných očí. Nějak se vždy zastaví pohledem ven.
+Sparkling dust and fragments of feather waft and swirl endlessly inside this small glass sphere.	V této malé skleněné kouli bez konce víří třpytivý prach a kousky peří.
+This turquoise crystal, fixed to a leather lanyard, hums with an arcane energy that sets your teeth on edge.	Tento tyrkysový krystal na kožené šňůrce bzučí tajemnou energií, až z toho trnou zuby.
+When you touch this tiny granite statue, a rhythmic booming echoes in your mind.	Když se dotkneš této drobné žulové sošky, ozývá se ti v mysli rytmické dunění.
+The surface of this nickel sphere has been etched with a perfect grid pattern. Somehow, the squares of the grid are all exactly the same size.	Do povrchu této niklové koule je vyleptána dokonalá mřížka. Všechny čtverce jsou jaksi naprosto stejné.
+A strip of bronze has been wound around a rough wooden sphere. Each time you touch it, you feel a tiny electric shock.	Kolem hrubé dřevěné koule je omotán bronzový pásek. Při každém doteku cítíš slabé elektrické mravenčení.
+A featureless gray disc hangs from a lanyard. When you touch it, your hand and arm go numb.	Hladký šedý kotouč na šňůrce. Když se ho dotkneš, znecitliví ti ruka i paže.
+The granite is split open with splinters of rock jutting out at odd angles.	Žula je rozlomená a úlomky skály trčí do všech stran.
+Ornate carpeting fills this room, a relic of ages past.	Místnost pokrývají zdobné koberce, památka dávných časů.
+Light from the nearby crystals catches the grain of the lavish marble floor.	Světlo blízkých krystalů hraje na kresbě přepychové mramorové podlahy.
+The rough stone wall is firm and unyielding.	Hrubá kamenná stěna je pevná a neústupná.
+you pass through the doorway.	procházíš dveřmi.
+you search your pack but do not have a matching key.	prohledáváš batoh, ale správný klíč v něm není.
+stairs spiral downward into the depths.	schody se točí dolů do hlubin.
+stairs spiral upward.	schody se točí nahoru.
+the gilded doors leading out of the dungeon are sealed by an invisible force.	pozlacené dveře ven z podzemí pečetí neviditelná síla.
+dancing lights play across the plane of this sparkling crystal portal.	po ploše tohoto třpytivého křišťálového portálu tančí světla.
+The torch is anchored firmly to the wall and sputters quietly in the gloom.	Pochodeň je pevně ukotvená ve stěně a tiše prská v šeru.
+a crystal formation	krystalický útvar
+You feel the crystal's glossy surface and admire the dancing lights beneath.	Cítíš hladký povrch krystalu a obdivuješ světla, která v něm tančí.
+The iron bars rattle but will not budge; they are firmly locked in place.	Železné mříže řinčí, ale nepovolí. Jsou pevně zamčené.
+The wooden barricade is firmly set but has dried over the years. Might it burn?	Dřevěná zábrana drží pevně, ale za ta léta vyschla. Nehořela by?
+The torch is anchored firmly to the wall, and sputters quietly in the gloom.	Pochodeň je pevně ukotvená ve stěně a tiše prská v šeru.
+The torch lies at the foot of the wall, spouting gouts of flame haphazardly.	Pochodeň leží u paty stěny a divoce chrlí plameny.
+A dim purple flame sputters and spits atop this wall-mounted torch.	Na této nástěnné pochodni prská matný fialový plamen.
+The lever moves.	Páka se pohnula.
+The lever won't budge.	Páka se ani nehne.
+The cold marble statue has weathered the years with grace.	Studená mramorová socha přečkala léta s půvabem.
+Deep cracks ramble down the side of the statue even as you watch.	Sochou se ti před očima šíří hluboké praskliny.
+This ancient moss-covered stone archway radiates a strange, alien energy.	Tento prastarý kamenný oblouk porostlý mechem vyzařuje podivnou, cizí energii.
+a gilded altar is adorned with candles that flicker in the breeze.	pozlacený oltář zdobí svíčky mihotající se ve vánku.
+ornate gilding spirals around a spherical depression in the top of the altar.	kolem kulaté prohlubně v oltáři se vine zdobné zlacení.
+a cage, open on the bottom, hangs over this altar on a retractable chain.	nad tímto oltářem visí na řetězu klec bez dna.
+the missing item must be replaced before you can access the remaining items.	nejdřív je třeba vrátit chybějící předmět.
+a weathered stone altar is adorned with candles that flicker in the breeze.	zvětralý kamenný oltář zdobí svíčky mihotající se ve vánku.
+the cage won't budge. Perhaps there is a way to raise it nearby...	klec se ani nehne. Snad ji lze někde poblíž zvednout...
+elaborate carvings wind around this ancient pedestal.	kolem tohoto prastarého podstavce se vinou jemné řezby.
+the interior of the cage is filthy and reeks of decay.	vnitřek klece je špinavý a páchne rozkladem.
+the bars of the cage are firmly set and will not budge.	mříže klece drží pevně a ani se nehnou.
+a coffin made from thick wooden planks rests in a bed of moss.	rakev ze silných prken spočívá na loži z mechu.
+an open wooden coffin rests in a bed of moss.	otevřená dřevěná rakev spočívá na loži z mechu.
+there is a hidden pressure plate in the floor above a reserve of caustic gas.	v podlaze je skrytá nášlapná deska nad zásobou žíravého plynu.
+you plunge through a hidden trap door!	propadáš se skrytým propadlem!
+you plunge through a hole in the ground!	propadáš se dírou v zemi!
+there is a hidden pressure plate in the floor.	v podlaze je skrytá nášlapná deska.
+A dormant gas vent is connected to a reserve of paralytic gas.	Nečinný průduch je napojený na zásobu ochromujícího plynu.
+A hidden pressure plate accompanies a reserve of psychotropic gas.	Skrytá nášlapná deska patří k zásobě omamného plynu.
+A hidden pressure plate is connected to a crude flamethrower mechanism.	Skrytá nášlapná deska je napojená na jednoduchý plamenomet.
+A hidden pressure plate is connected to floodgates in the walls and ceiling.	Skrytá nášlapná deska je napojená na stavidla ve stěnách a stropě.
+you see netting subtly concealed in the ceiling over a hidden pressure plate.	nad skrytou nášlapnou deskou vidíš síť nenápadně ukrytou ve stropě.
+a hidden pressure plate is connected to a loud alarm mechanism.	skrytá nášlapná deska je napojená na hlasitý poplach.
+An inactive gas vent is hidden in a crevice in the ground.	V puklině v zemi se skrývá nečinný průduch.
+Clouds of caustic gas are wafting out of a hidden vent in the floor.	Ze skrytého průduchu v podlaze se valí oblaka žíravého plynu.
+Clouds of explosive gas are wafting out of a hidden vent in the floor.	Ze skrytého průduchu v podlaze se valí oblaka výbušného plynu.
+A natural crevice in the floor periodically vents scalding gouts of steam.	Přírodní puklina v podlaze občas chrlí vroucí páru.
+There is an exposed pressure plate here. A thrown item might trigger it.	Je tu odkrytá nášlapná deska. Mohl by ji spustit hozený předmět.
+This pressure plate has already been depressed.	Tato nášlapná deska už je stlačená.
+A strange glyph, engraved into the floor, flickers with magical light.	V podlaze je vyrytý podivný znak a mihotá se magickým světlem.
+A strange glyph, engraved into the floor, radiates magical light.	V podlaze je vyrytý podivný znak a vyzařuje magické světlo.
+the current tugs you in all directions.	proud tebou smýká na všechny strany.
+the water is cold and reaches your knees.	voda je studená a sahá ti po kolena.
+you are knee-deep in thick, foul-smelling mud.	vězíš po kolena v hustém páchnoucím bahně.
+you plunge downward into the chasm!	padáš do propasti!
+chilly winds blow upward from the stygian depths.	z temných hlubin vanou mrazivé větry.
+cracks are appearing in the ground beneath your feet!	země pod nohama ti praská!
+searing heat rises from the lava.	z lávy stoupá spalující žár.
+sunlight streams through cracks in the ceiling.	puklinami ve stropě proudí sluneční světlo.
+this area happens to be cloaked in shadows -- perhaps a safe place to hide.	toto místo se halí do stínů, snad se tu dá bezpečně skrýt.
+the jagged brimstone hisses and spits ominously as it crunches under your feet.	rozeklaná síra ti pod nohama zlověstně syčí a prská.
+the ground has fused into obsidian.	země se spekla v obsidián.
+the rickety rope bridge creaks underfoot.	vratký provazový most ti skřípe pod nohama.
+the bridge is plunging into the chasm before your eyes!	most se ti před očima řítí do propasti!
+the rickety rope bridge is staked to the edge of the chasm.	vratký provazový most je přikolíkovaný na okraji propasti.
+the narrow stone bridge winds precariously across the chasm.	úzký kamenný most se nebezpečně vine nad propastí.
+you plunge downward into the hole!	padáš do díry!
+chilly gusts of air blow upward through the translucent floor.	průsvitnou zemí vanou vzhůru mrazivé poryvy.
+roiling water floods the room.	místnost zaplavuje zpěněná voda.
+knee-deep water drains slowly into holes in the floor.	voda po kolena pomalu odtéká dírami v podlaze.
+grass-like fungus crunches underfoot.	pod nohama křupe houba podobná trávě.
+dead fungus covers the ground.	zem pokrývá odumřelá houba.
+groping tendrils of pale fungus rise from the muck.	z bahna trčí tápající vlákna bledé houby.
+luminescent fungus casts a pale, eerie glow.	svítící houba vydává bledou, tajemnou zář.
+venomous barbs cover the quivering tendrils of this fast-growing lichen.	chvějící se vlákna tohoto rychle rostoucího lišejníku pokrývají jedovaté ostny.
+a pile of hay, matted with filth, has been arranged here as a makeshift bed.	hromada špinavého sena slouží jako provizorní postel.
+the floor is splattered with blood.	podlaha je potřísněná krví.
+the floor is splattered with green blood.	podlaha je potřísněná zelenou krví.
+the floor is splattered with purple blood.	podlaha je potřísněná fialovou krví.
+the floor is splattered with acid.	podlaha je potřísněná kyselinou.
+the floor is caked with vomit.	na podlaze zaschly zvratky.
+a puddle of urine covers the ground.	na zemi je louže moči.
+a pile of lavender-scented unicorn poop sparkles with rainbow light.	hromádka jednorožčího trusu voní po levanduli a třpytí se duhou.
+worm viscera cover the ground.	zem pokrývají vnitřnosti červa.
+charcoal and ash crunch underfoot.	pod nohama křupe uhlí a popel.
+the carpet has been scorched by an ancient fire.	koberec ožehl dávný požár.
+a puddle of water covers the ground.	na zemi je louže vody.
+unidentifiable bones, yellowed with age, litter the ground.	po zemi se válejí neurčitelné, stářím zažloutlé kosti.
+rocky rubble covers the ground.	zem pokrývá kamenná suť.
+primitive tools, carvings and trinkets are strewn about the area.	kolem se válejí primitivní nástroje, řezby a cetky.
+jagged chunks of glass from the broken dewar litter the ground.	po zemi leží ostré střepy z rozbité nádoby.
+a thick, glowing substance has congealed on the ground.	na zemi zaschla hustá svítící hmota.
+sputtering embers cover the ground.	zem pokrývají prskající uhlíky.
+thick, sticky spiderwebs fill the area.	místo vyplňují husté lepkavé pavučiny.
+a dense tangle of netting fills the area.	místo vyplňuje hustá změť sítí.
+dense foliage fills the area, thriving on what sunlight trickles in.	roste tu hustá zeleň, živená trochou slunce, která sem pronikne.
+the decaying husk of a fungal growth fills the area.	místo vyplňují tlející zbytky houby.
+luminescent fungal growth fills the area, groping upward from the rich soil.	z bohaté půdy tu vyrůstají svítící houby.
+The translucent green crystal is melting away in front of your eyes.	Průsvitný zelený krystal ti taje před očima.
+a sacred glyph adorns the floor, glowing with a powerful warding enchantment.	podlahu zdobí posvátný znak zářící mocným ochranným kouzlem.
+a thick iron manacle is anchored to the ceiling.	ke stropu je ukotvené silné železné pouto.
+a thick iron manacle is anchored to the floor.	k podlaze je ukotvené silné železné pouto.
+a thick iron manacle is anchored to the wall.	ke stěně je ukotvené silné železné pouto.
+blinding light streams out of the archway.	z oblouku proudí oslepující světlo.
+a red glow fills the area.	místo zaplňuje červená záře.
+flames billow upward.	plameny šlehají vzhůru.
+sulfurous flames leap from the unstable bed of brimstone.	z nestálé síry vyskakují sirné plameny.
+billowing infernal flames eat at the floor.	šlehající pekelné plameny požírají podlahu.
+burning gas fills the air with flame.	hořící plyn plní vzduch plameny.
+the force of the explosion slams into you.	síla výbuchu do tebe naráží.
+flames burst out of the incendiary dart.	ze zápalné šipky vyšlehly plameny.
+crackling flames rise from the blackened item.	ze zčernalého předmětu stoupají praskající plameny.
+greasy flames rise from the corpse.	z mrtvoly stoupají mastné plameny.
+you can feel the purple gas eating at your flesh.	cítíš, jak ti fialový plyn leptá maso.
+the rainbow-colored gas tickles your brain.	duhový plyn tě lechtá na mozku.
+the stench of rotting flesh is overpowering.	zápach hnijícího masa je nesnesitelný.
+you retch violently at the smell of the greasy smoke.	z pachu mastného kouře se prudce dávíš.
+the pale gas causes your muscles to stiffen.	bledý plyn ti tuhne ve svalech.
+the smell of explosive swamp gas fills the air.	vzduch plní pach výbušného bahenního plynu.
+scalding steam fills the air!	vzduch plní vroucí pára!
+everything is obscured by an aura of supernatural darkness.	vše halí aura nadpřirozené tmy.
+bloodwort spores, renowned for their healing properties, fill the air.	vzduch plní výtrusy krvavce, proslulé léčivými účinky.
+this spindly plant grows seed pods famous for their healing properties.	na této vytáhlé rostlině rostou tobolky proslulé léčivými účinky.
+the bloodwort seed pod bursts, releasing a cloud of healing spores.	tobolka krvavce praská a vypouští oblak léčivých výtrusů.
+a bedroll lies in the corner, disintegrating with age.	v koutě leží lože, které se rozpadá stářím.
+blooming algae fills the waters with a swirling luminescence.	kvetoucí řasy plní vodu vířícím světélkováním.
+thorned vines make a rustling noise as they quiver restlessly.	trnité úponky se neklidně chvějí a šustí.
+tufts of lush grass have improbably pushed upward through the stone ground.	kamennou zemí jakýmsi zázrakem prorostly trsy svěží trávy.
+crude diagrams on this altar and its twin invite you to place items upon them.	hrubé kresby na tomto oltáři a jeho dvojčeti tě vybízejí, abys na ně položil předměty.
+scorch marks cover the surface of the altar, but it is cold to the touch.	oltář pokrývají stopy ohně, ale na dotek je studený.
+glass pipes are set into the floor and emit a soft glow of shifting color.	v podlaze jsou zasazené skleněné trubice a vydávají měkkou měňavou zář.
+the inside of the glass pipes are charred.	skleněné trubice jsou uvnitř ohořelé.
+the souls of the dead surround you. A deceased ally might be called back.	obklopují tě duše mrtvých. Padlého spojence by šlo povolat zpět.
+demonological symbols decorate this altar.	tento oltář zdobí démonické symboly.
+the smell of burnt flesh lingers over this pit of lava.	nad touto jámou s lávou se drží pach spáleného masa.
+An obsidian statue of a leering demon looms over the room.	Nad místností se tyčí obsidiánová socha šklebícího se démona.
+Once magnificent, the statue has crumbled beyond recognition.	Kdysi nádherná socha se rozpadla k nepoznání.
+the narrow stone bridge is extending across the chasm.	úzký kamenný most se vysouvá přes propast.
+Cracks are running ominously across the base of this rough stone wall.	Po patě této hrubé kamenné stěny se zlověstně táhnou praskliny.
+A slight electric shock startles you when you touch the inert crystal globe.	Při doteku nečinné křišťálové koule tě vyleká slabá elektrická rána.
+Crackling light streams out of the crystal globe.	Z křišťálové koule proudí praskající světlo.
+The ancient brazier smolders with a deep crimson flame.	Prastaré ohniště doutná temně rudým plamenem.
+Rotting animal matter has been ground into the mud floor; the stench is awful.	Do hliněné podlahy jsou zadupané hnijící zbytky zvířat, zápach je strašný.
+A malodorous layer of clay and fecal matter coats the wall.	Stěnu pokrývá páchnoucí vrstva hlíny a výkalů.
+you push through the animal skins that hang across the threshold.	prodíráš se zvířecími kůžemi zavěšenými ve vchodu.
+The corpse detonates with terrifying force!	Mrtvola vybuchuje s děsivou silou!
+Poisonous spores burst from the corpse!	Z mrtvoly tryskají jedovaté výtrusy!
+the dewar shatters and pressurized caustic gas explodes outward!	nádoba se rozbije a vytryskne z ní žíravý plyn!
+the dewar shatters and pressurized confusion gas explodes outward!	nádoba se rozbije a vytryskne z ní matoucí plyn!
+the dewar shatters and pressurized paralytic gas explodes outward!	nádoba se rozbije a vytryskne z ní ochromující plyn!
+the dewar shatters and pressurized methane gas explodes outward!	nádoba se rozbije a vytryskne z ní metan!
+the cages lift off of the altars as you approach.	když se přiblížíš, klece se zvedají z oltářů.
+the cages lower to cover the altars.	klece se spouštějí na oltáře.
+the altar retracts into the ground with a grinding sound.	oltář se se skřípěním zasouvá do země.
+the archway flashes, and you catch a glimpse of another world!	oblouk se zableskne a na okamžik zahlédneš jiný svět!
+the glyph beneath you glows, and the guardians take a step!	znak pod tebou září a strážci dělají krok!
+the mirrored totem flashes, reflecting the red glow of the glyph beneath you.	zrcadlový totem se zableskne a odráží rudou zář znaku pod tebou.
+you notice a lever hidden behind a loose stone in the wall.	za uvolněným kamenem ve stěně si všímáš páky.
+the rope bridge snaps from the heat and plunges into the chasm!	provazový most v žáru praská a řítí se do propasti!
+the area is flooded as water rises through imperceptible holes in the ground.	nepatrnými dírkami v zemi stoupá voda a zaplavuje okolí.
+a cloud of caustic gas sprays upward from the floor!	z podlahy tryská oblak žíravého plynu!
+a sparkling cloud of confusion gas sprays upward from the floor!	z podlahy tryská třpytivý oblak matoucího plynu!
+a net falls from the ceiling!	ze stropu padá síť!
+a piercing shriek echoes through the nearby rooms!	blízkými místnostmi se rozléhá pronikavý jekot!
+the items on the two altars flash with a brilliant light!	předměty na obou oltářích zazářily oslnivým světlem!
+An old friend emerges from a bloom of sacred light!	Z květu posvátného světla vystupuje starý přítel!
+a demonic presence whispers its demand: "Bring to me the marked sacrifice!"	démonická bytost šeptá svůj požadavek: „Přiveď mi označenou oběť!“
+demonic cackling echoes through the room as the altar plunges downward!	místností se rozléhá démonický chechot a oltář se propadá dolů!
+the coffin opens and a dark figure rises!	rakev se otevírá a vstává z ní temná postava!
+as flames begin to lick the coffin, its tenant bursts forth!	plameny olizují rakev a její obyvatel vyráží ven!
+the cage lifts off of the altar.	klec se zvedá z oltáře.
+a scratching sound emanates from the nearby walls!	z blízkých stěn se ozývá škrábání!
+flames quickly consume the wooden barricade.	plameny rychle stravují dřevěnou zábranu.
+you hear a heavy click, and the nearby water begins flooding the area!	slyšíš těžké cvaknutí a blízká voda začíná zaplavovat okolí!
+you hear a deep rumbling noise as the floor begins to collapse!	slyšíš hluboké dunění, podlaha se začíná propadat!
+a stone bridge extends from the floor with a grinding sound.	z podlahy se se skřípěním vysouvá kamenný most.
+hissing fills the air as the lava begins to cool.	vzduch se plní syčením, láva začíná chladnout.
+you notice an inactive gas vent hidden in a crevice of the floor.	v puklině v podlaze si všímáš nečinného průduchu.
+deadly purple gas starts wafting out of hidden vents in the floor!	ze skrytých průduchů v podlaze se začíná valit smrtící fialový plyn!
+with a heavy mechanical sound, an iron portcullis falls from the ceiling!	s těžkým rachotem padá ze stropu železná mříž!
+the portcullis slowly rises from the ground into a slot in the ceiling.	mříž se pomalu zvedá do štěrbiny ve stropě.
+explosive methane gas starts wafting out of hidden vents in the floor!	ze skrytých průduchů v podlaze se začíná valit výbušný metan!
+a torch falls from its mount and lies sputtering on the floor.	pochodeň vypadla z držáku a prská na podlaze.
+paralytic gas sprays upward from hidden vents in the floor!	ze skrytých průduchů v podlaze tryská ochromující plyn!
+cracks begin snaking across the marble surface of the statue!	po mramorové soše se začínají plazit praskliny!
+the statue shatters!	socha se rozpadá!
+you hear a click, and the stones in the wall shift to reveal turrets!	slyšíš cvaknutí, kameny ve stěně se posouvají a odhalují věže!
+the light in the room flickers and you feel a chill in the air.	světlo v místnosti se zamihotalo a cítíš mráz.
+across the bog, bubbles rise ominously from the mud.	po celém močálu zlověstně stoupají bubliny.
+the crystal absorbs the electricity and begins to glow.	krystal pohlcuje elektřinu a začíná zářit.
+the wall above the lever shifts to reveal a spark turret!	stěna nad pákou se posouvá a odhaluje jiskřivou věž!
+the nearby wall explodes in a shower of stone fragments!	blízká stěna vybuchuje ve spršce kamenných úlomků!
+A naked adventurer in an unforgiving place, bereft of equipment and confused about the circumstances.	Nahý dobrodruh na nehostinném místě, bez výstroje a zmatený okolnostmi.
+The rat is a scavenger of the shallows, perpetually in search of decaying animal matter.	Krysa je mrchožrout z horních pater, věčně hledá hnijící zbytky zvířat.
+The kobold is a lizardlike humanoid of the upper dungeon.	Kobold je ještěrovitý humanoid z horních pater podzemí.
+A filthy little primate, the tribalistic goblin often travels in packs and carries a makeshift stone spear.	Goblin je špinavý malý primát, který často putuje v tlupách a nosí po domácku vyrobené kamenné kopí.
+This mass of caustic pink goo slips across the ground in search of a warm meal.	Tato hmota žíravého růžového slizu klouže po zemi a hledá teplé jídlo.
+A mechanical contraption embedded in the wall, the spring-loaded arrow turret will fire volley after volley of arrows at intruders.	Šípová věž je pružinový stroj zapuštěný ve stěně a pálí na vetřelce salvu za salvou.
+An ethereal blue flame dances through the air, flickering and pulsing in time to an otherworldly rhythm.	Vzduchem tančí éterický modrý plamen, mihotá se a pulzuje v nadpozemském rytmu.
+The serpentine naga live beneath the subterranean waters and emerge to attack unsuspecting adventurers.	Hadovité nágy žijí pod podzemními vodami a vynořují se, aby napadly nic netušící dobrodruhy.
+A serpent wreathed in flames and carrying a burning lash, salamanders dwell in lakes of fire and emerge when they sense a nearby victim, leaving behind a trail of glowing embers.	Mloci jsou hadi zahalení plameny a s hořícím bičem. Žijí v ohnivých jezerech, vynoří se, když ucítí oběť, a nechávají za sebou stopu žhavých uhlíků.
+Half man and half horse, the centaur is an expert with the bow and arrow -- hunter and steed fused into a single creature.	Napůl člověk, napůl kůň: kentaur je mistr luku, lovec i oř v jediném tvoru.
+An ancient statue of an unrecognizable humanoid figure, the sentinel holds aloft a crystal that gleams with ancient warding magic. Sentinels are always found in groups, and each will attempt to repair any damage done to the others.	Hlídač je prastará socha neurčité postavy, která drží nad hlavou krystal zářící ochrannou magií. Hlídači stojí vždy ve skupinách a navzájem se opravují.
+This spring-loaded contraption fires darts that are imbued with a strength-sapping poison.	Toto pružinové zařízení střílí šipky s jedem, který bere sílu.
+This gem was the fulcrum of a dark rite, performed centuries ago, that bound the soul of an ancient and terrible sorcerer. Hurry and destroy the gem, before the lich can gather its power and regenerate its corporeal form!	Tento drahokam byl středem temného obřadu, který před staletími spoutal duši strašlivého čaroděje. Rychle ho znič, než lich nabere sílu a obnoví své tělo!
+This infernal contraption spits blasts of flame at intruders.	Toto pekelné zařízení chrlí na vetřelce plameny.
+A creature of inchoate rage made flesh, the fury's moist wings beat loudly in the darkness.	Fúrie je vtělený vztek. Její vlhká křídla hlasitě tlučou ve tmě.
+This unholy specter stalks the deep places of the earth without fear, impervious to conventional attacks.	Tento bezbožný přízrak bez bojácnosti obchází hlubiny země, běžné útoky mu neublíží.
+Eldritch forces have coalesced to form this flickering, ethereal weapon.	Tajemné síly se srazily do této mihotavé, éterické zbraně.
+Eldritch energies bound up in your equipment have leapt forth to project this spectral image.	Tajemné energie vázané v tvé výstroji vyskočily a vytvořily tento přízračný obraz.
+Guarding the room is a weathered stone statue of a knight carrying a battleaxe, connected to the glowing glyphs on the floor by invisible strands of enchantment.	Místnost střeží zvětralá kamenná socha rytíře s bojovou sekerou, spojená neviditelnými vlákny kouzla se zářícími znaky na podlaze.
+A statue of a sword-wielding angel surveys the room, connected to the glowing glyphs on the floor by invisible strands of enchantment.	Místnost sleduje socha anděla s mečem, spojená neviditelnými vlákny kouzla se zářícími znaky na podlaze.
+An immortal presence stalks through the dungeon, implacably hunting that which was taken... and the one who took it.	Podzemím kráčí nesmrtelná bytost a neúprosně loví to, co bylo odneseno... i toho, kdo to vzal.
+A prism of shoulder-high mirrored surfaces gleams in the darkness.	Ve tmě se leskne hranol ze zrcadel, vysoký po ramena.
+Cradled in a nest of cooling ashes, the translucent membrane of the phoenix egg reveals a yolk that glows brighter by the second.	Vejce fénixe leží v hnízdě z chladnoucího popela. Průsvitnou blanou prosvítá žloutek, který každou vteřinou září jasněji.
+The notches on this ancient iron key are well worn; its leather lanyard is battered by age. What door might it open?	Zuby tohoto prastarého železného klíče jsou ohlazené a kožená šňůrka zpuchřelá věkem. Které dveře asi otevírá?
+The rust accreted on this iron key has been stained with flecks of blood; it must have been used recently. What cage might it open?	Rez na tomto železném klíči nese kapky krve, někdo ho musel použít nedávno. Kterou klec asi otevírá?
+A faceted orb, seemingly cut from a single crystal, sparkling and perpetually warm to the touch. What manner of device might such an object activate?	Broušená koule jakoby z jediného krystalu, třpytivá a stále teplá na dotek. Jaké zařízení asi spouští?
+A ration of food. Was it left by former adventurers? Is it a curious byproduct of the subterranean ecosystem?	Příděl jídla. Nechali ho tu dřívější dobrodruzi? Nebo je to podivný plod podzemního světa?
+An odd fruit to be found so deep beneath the surface of the earth, but only slightly less filling than a ration of food.	Zvláštní ovoce tak hluboko pod zemí, ale zasytí skoro stejně jako příděl jídla.
+A simple iron dagger with a well-worn wooden handle. Daggers will deal quintuple damage upon a successful sneak attack instead of triple damage.	Prostá železná dýka s ohmatanou dřevěnou rukojetí. Při úspěšném útoku ze zálohy zraní dýka pětinásobně místo trojnásobně.
+The razor-sharp length of steel blade shines reassuringly.	Ostrá ocelová čepel se konejšivě leskne.
+This towering blade inflicts heavy damage by investing its heft into every cut.	Tato obří čepel vkládá do každého seku svou váhu a těžce zraňuje.
+The lash from this coil of braided leather can tear bark from trees, and it will reach opponents up to five spaces away.	Šleh tohoto splétaného koženého biče strhává kůru ze stromů a dosáhne na soupeře až pět políček daleko.
+This blade is thin and flexible, designed for deft and rapid maneuvers. It inflicts less damage than comparable weapons, but permits you to attack twice as quickly. If there is one space between you and an enemy and you step directly toward it, you will perform a devastating lunge attack, which deals triple damage and never misses.	Tenká a pružná čepel pro obratné a rychlé pohyby. Zraňuje méně, ale útočí dvakrát rychleji. Je-li mezi tebou a nepřítelem jedno volné políčko a vykročíš přímo k němu, provedeš výpad, který zraní trojnásobně a nikdy nemine.
+This spiked iron ball can be whirled at the end of its chain in synchronicity with your movement, allowing you a free attack whenever moving between two spaces that are adjacent to an enemy.	Ostnatou kouli lze na řetězu roztočit v souladu s pohybem. Když přecházíš mezi dvěma políčky vedle nepřítele, útočíš na něj zadarmo.
+The iron flanges at the head of this weapon inflict substantial damage with every weighty blow. Because of its heft, it takes an extra turn to recover when it hits, and will push your opponent backward if there is room.	Železná žebra na hlavici této zbraně každou těžkou ranou vážně zraní. Kvůli váze potřebuješ po zásahu tah navíc. Soupeře odstrčí dozadu, je-li tam místo.
+Few creatures can withstand the crushing blow of this towering mass of lead and steel, but only the strongest of adventurers can effectively wield it. Because of its heft, it takes an extra turn to recover when it hits, and will push your opponent backward if there is room.	Drtivý úder této hromady olova a oceli vydrží málokdo, ale ovládnou ji jen ti nejsilnější. Kvůli váze potřebuješ po zásahu tah navíc. Soupeře odstrčí dozadu, je-li tam místo.
+A slender wooden rod tipped with sharpened iron. The reach of the spear permits you to simultaneously attack an adjacent enemy and the enemy directly behind it.	Štíhlá dřevěná tyč s ostrým železným hrotem. Dosah kopí zasáhne sousedního nepřítele a zároveň toho přímo za ním.
+A long steel pole ending in a razor-sharp point. The reach of the pike permits you to simultaneously attack an adjacent enemy and the enemy directly behind it.	Dlouhá ocelová tyč s hrotem ostrým jako břitva. Dosah píky zasáhne sousedního nepřítele a zároveň toho přímo za ním.
+The blunt iron edge on this axe glints in the darkness. The arc of its swing permits you to attack all adjacent enemies simultaneously.	Tupé železné ostří této sekery se blýská ve tmě. Její rozmach zasáhne všechny sousední nepřátele najednou.
+The enormous steel head of this war axe puts considerable heft behind each stroke. The arc of its swing permits you to attack all adjacent enemies simultaneously.	Obrovská ocelová hlava této válečné sekery dodává každé ráně pořádnou váhu. Její rozmach zasáhne všechny sousední nepřátele najednou.
+These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.	Prosté kovové hroty jsou vyvážené tak, aby letěly přesně a švihem zápěstí bodly kořist.
+The barbed spike on each of these darts is designed to stick to its target while the compounds strapped to its length explode into flame.	Ostnatý hrot těchto šipek uvázne v cíli a látky připevněné po jejich délce vzplanou.
+This length of metal is weighted to keep the spike at its tip foremost as it sails through the air.	Tato kovová tyč je vyvážená tak, aby v letu mířila hrotem dopředu.
+This lightweight armor offers basic protection.	Tato lehká zbroj poskytuje základní ochranu.
+Bronze scales cover the surface of treated leather, offering greater protection than plain leather with minimal additional weight.	Vydělanou kůži pokrývají bronzové šupiny, chrání lépe než samotná kůže a váží jen o trochu víc.
+Interlocking metal links make for a tough but flexible suit of armor.	Propletené kovové kroužky tvoří pevnou, ale ohebnou zbroj.
+Overlapping strips of metal horizontally encircle a chain mail base, offering an additional layer of protection at the cost of greater weight.	Kroužkový základ obepínají překrývající se kovové pásy, které přidávají ochranu za cenu větší váhy.
+Thick plates of metal are embedded into a chain mail base, providing the wearer with substantial protection.	V kroužkovém základu jsou zasazené silné kovové pláty, které nositele dobře chrání.
+Enormous plates of metal are joined together into a suit that provides unmatched protection to any adventurer strong enough to bear its staggering weight.	Obrovské kovové pláty tvoří zbroj s nepřekonatelnou ochranou pro každého, kdo unese její ohromnou váhu.
+This staff conjures forth deadly arcs of electricity to damage to any number of creatures in a straight line.	Tato hůl vyvolává smrtící elektrické oblouky, které zraní libovolný počet tvorů v přímce.
+This staff unleashes bursts of magical fire. It will ignite flammable terrain and burn any creature that it hits. Creatures with an immunity to fire will be unaffected by the bolt.	Tato hůl vypouští dávky magického ohně. Zapálí hořlavý terén a popálí každého zasaženého tvora. Ohnivzdorným tvorům neublíží.
+The vile blast of this twisted staff will imbue its target with a deadly venom. Each turn, a creature that is poisoned will suffer one point of damage per dose of poison it has received, and poisoned creatures will not regenerate lost health until the poison clears.	Odporný výboj této pokroucené hole nakazí cíl smrtícím jedem. Otrávený tvor ztrácí každý tah bod zdraví za každou dávku jedu a neuzdravuje se, dokud jed nevyprchá.
+Bursts of magic from this staff will pass harmlessly through creatures but will reduce most obstructions to rubble.	Magie této hole projde tvory neškodně, ale většinu překážek promění v suť.
+This staff will allow you to teleport in the chosen direction. Creatures and inanimate obstructions will block the teleportation.	Tato hůl tě přemístí zvoleným směrem. Tvorové a překážky přemístění zastaví.
+This staff will send creatures into a temporary trance, causing them to mindlessly mirror your movements. You can use the effect to cause one creature to attack another or to step into hazardous terrain, but the spell will be broken if you attack the creature under the effect.	Tato hůl uvede tvory na čas do tranzu, v němž bezmyšlenkovitě napodobují tvé pohyby. Můžeš je tak poslat na jiného tvora nebo do nebezpečí, ale když na tvora zaútočíš, kouzlo se zruší.
+This staff will conjure a mass of impenetrable green crystal, preventing anything from moving through the affected area and temporarily entombing anything that is already there. The crystal will dissolve into the air as time passes. Higher level staffs will create larger obstructions.	Tato hůl vyčaruje masu neproniknutelného zeleného krystalu, která zahradí cestu a na čas uvězní vše, co tam je. Časem se rozplyne. Silnější hole tvoří větší překážky.
+This staff will alter the perception of a creature and cause it to lash out indiscriminately. Strangers and allies alike will turn on the victim.	Tato hůl změní tvorovi vnímání, takže útočí bez rozdílu. Cizí i spojenci se obrátí proti němu.
+A flick of this staff will summon a number of phantom blades to fight on your behalf.	Švihnutím této hole přivoláš přízračné čepele, které budou bojovat za tebe.
+This staff will heal any creature, friend or foe. Unfortunately, you cannot use this or any staff on yourself except by reflecting the bolt.	Tato hůl vyléčí každého tvora, přítele i nepřítele. Na sebe ji jako žádnou hůl nepoužiješ, ledaže se paprsek odrazí.
+This staff will temporarily double the speed of any creature, friend or foe. Unfortunately, you cannot use this or any staff on yourself except by reflecting the bolt.	Tato hůl na čas zdvojnásobí rychlost každého tvora, přítele i nepřítele. Na sebe ji jako žádnou hůl nepoužiješ, ledaže se paprsek odrazí.
+This staff will bathe a creature in a protective light that will absorb all damage until it is depleted. Unfortunately, you cannot use this or any staff on yourself except by reflecting the bolt.	Tato hůl zahalí tvora ochranným světlem, které pohlcuje všechna zranění, dokud se nevyčerpá. Na sebe ji jako žádnou hůl nepoužiješ, ledaže se paprsek odrazí.
+This ring of eldritch scrying will permit you to see through nearby walls and doors, within a radius determined by the level of the ring. A cursed ring of clairvoyance will blind you to your immediate surroundings.	S tímto prstenem uvidíš skrz blízké stěny a dveře tak daleko, jak je silný. Prokletý prsten jasnozření tě oslepí vůči nejbližšímu okolí.
+This ring of silent passage will reduce your stealth range, making enemies less likely to notice you and more likely to lose your trail. Staying motionless and lurking in the shadows will make you even harder to spot. Cursed rings of stealth will increase your stealth range, making you easier to spot and to track.	Prsten tiché chůze zmenšuje dosah, na který jsi slyšet. Nepřátelé si tě méně všimnou a snáz ztratí tvou stopu. Ještě hůř tě zahlédnou, když stojíš a kryješ se ve stínech. Prokleté prsteny dosah zvětšují.
+This ring of sacred life will allow you to recover lost health at an accelerated rate. Cursed rings will decrease or even halt your natural regeneration.	Prsten posvátného života zrychluje uzdravování. Prokleté prsteny ho zpomalí nebo i zastaví.
+This ring of blood magic will heal you in proportion to the damage you inflict on others. Cursed rings will cause you to lose health when inflicting damage.	Prsten krvavé magie tě léčí podle toho, kolik zranění způsobíš. Prokleté prsteny ti naopak zdraví berou.
+This ring of preternatural vision will allow you to see farther in the dimming light of the deeper dungeon levels. It will not make you more noticeable to enemies.	Prsten nadpřirozeného zraku ti v hlubších, temnějších patrech dovolí vidět dál. Nepřátelé tě kvůli němu lépe neuvidí.
+This ring of effortless vigilance will enable you to notice traps, secret doors and hidden levers more often and from a greater distance. Cursed rings of awareness will dull your senses, making it harder to notice secrets without actively searching for them.	S prstenem ostražitosti si častěji a z větší dálky všimneš pastí, tajných dveří a skrytých pák. Prokleté prsteny otupují smysly.
+This ring of arcane power will cause your staffs to recharge at an accelerated rate. Cursed rings of wisdom will cause your staffs to recharge more slowly.	Prsten tajemné moci zrychluje nabíjení holí. Prokleté prsteny moudrosti ho zpomalují.
+This ring of blood magic will recharge your staffs and charms every time you hit an enemy. Cursed rings of reaping will drain your staffs and charms with every hit.	Prsten krvavé magie nabije hole a talismany při každém zásahu nepřítele. Prokleté prsteny žně je každým zásahem vybíjejí.
+something has gone terribly wrong!	něco se strašně pokazilo!
+you already have the Amulet of Yendor.	Amulet Yendoru už máš.
+A strange force rejects your loot.	Podivná síla odmítá tvou kořist.
+Call what?	Co pojmenovat?
+you already know what that is.	už víš, co to je.
+Inscribe this particular item instead of all similar items?	Popsat jen tento předmět, ne všechny stejné?
+call them: "	pojmenovat: "
+What a perplexing charm!	Jaký záhadný talisman!
+Legends are told about this mysterious golden amulet, and legions of adventurers have perished in its pursuit. Unfathomable riches await anyone with the skill and ambition to carry it into the light of day.	O tomto tajemném zlatém amuletu se vyprávějí legendy a při jeho hledání zahynuly zástupy dobrodruhů. Nepředstavitelné bohatství čeká každého, kdo ho dokáže vynést na denní světlo.
+When worn, the damage that you incur from physical attacks will be split evenly among yourself and all other adjacent enemies.	Zranění z fyzických útoků se rozdělí rovným dílem mezi tebe a všechny ostatní sousední nepřátele.
+It will reduce the damage of inbound attacks by a random amount determined by its enchantment level.	Zmenší zranění z útoků o náhodnou hodnotu podle síly vylepšení.
+Any enemy that attacks you will itself be wounded by a percentage (determined by enchantment level) of the damage that it inflicts.	Nepřítel, který na tebe zaútočí, utrží část způsobeného zranění podle síly vylepšení.
+When worn, you will deflect some percentage of incoming spells, determined by enchantment level.	Odrazíš část přicházejících kouzel podle síly vylepšení.
+When worn, it will maintain a pocket of fresh air around you, rendering you immune to the effects of steam and all toxic gases.	Udržuje kolem tebe bublinu čerstvého vzduchu a chrání tě před párou i všemi jedovatými plyny.
+When worn, it will safely absorb the concussive impact of any explosions (though you may still be burned).	Bezpečně pohltí tlakovou vlnu každého výbuchu (popálit se ale můžeš).
+10% of the time it absorbs a blow, its strength requirement will permanently increase.	U 10 % pohlcených úderů trvale stoupne potřebná síla.
+While it is worn, inbound attacks will inflict twice as much damage.	Dokud ji nosíš, útoky zraňují dvojnásobně.
+10% of the time it absorbs a blow, it will explode in flames.	U 10 % pohlcených úderů vzplane.
+This staff will completely heal its target.	Tato hůl cíl úplně vyléčí.
+No one knows what this staff does.	Nikdo neví, co tato hůl dělá.
+You have not yet used this wand.	Tuto hůlku jsi ještě nepoužil.
+Your pack is empty!	Tvůj batoh je prázdný!
+Nothing of that type!	Nic takového nemáš!
+You have nothing suitable.	Nemáš nic vhodného.
+Equip what?	Co nasadit?
+you are already wearing that ring.	tento prsten už nosíš.
+You are already wearing two rings; remove which first?	Už nosíš dva prsteny. Který sundat jako první?
+Invalid entry.	Neplatný údaj.
+already equipped.	to už máš nasazené.
+You can't equip that.	To se nedá nasadit.
+You hear a piercing shriek; something must have triggered a nearby alarm.	Slyšíš pronikavý jekot, poblíž se spustil poplach.
+your muscles weaken as an enervating toxin fills your veins.	žíly ti plní vysilující jed a svaly slábnou.
+you feel yourself slow down.	cítíš, že zpomaluješ.
+you feel yourself speed up.	cítíš, že zrychluješ.
+you can somehow tell that you are alone on this depth at the moment.	nějak poznáš, že jsi teď v této hloubce sám.
+you can somehow feel the presence of other creatures' minds!	nějak cítíš přítomnost mysli jiných tvorů!
+a surge of energy courses through your pack, but nothing happens.	batohem proběhne vlna energie, ale nic se neděje.
+the bolt hits you and you suddenly feel disoriented.	zasáhne tě výboj a náhle ztrácíš orientaci.
+the flask shatters and a deadly purple cloud billows out!	lahvička se rozbije a valí se z ní smrtící fialový oblak!
+the flask shatters and a multi-hued cloud billows out!	lahvička se rozbije a valí se z ní pestrobarevný oblak!
+the flask shatters and a cloud of pink gas billows out!	lahvička se rozbije a valí se z ní oblak růžového plynu!
+the flask shatters and its contents burst violently into flame!	lahvička se rozbije a její obsah prudce vzplane!
+the flask shatters and the lights in the area start fading.	lahvička se rozbije a světla v okolí slábnou.
+as the flask shatters, the ground vanishes!	lahvička se rozbije a země mizí!
+the flask shatters and deadly spores spill out!	lahvička se rozbije a sypou se z ní smrtící výtrusy!
+Throw what?	Co hodit?
+Relabel what?	Co přeznačit?
+New letter? (a-z)	Nové písmeno? (a-z)
+You have nothing to swap.	Nemáš co vyměnit.
+that would be certain death!	to by byla jistá smrt!
+Blink across lava with unknown range?	Přeskočit lávu s neznámým dosahem?
+Direction? (touch a place)	Kterým směrem? (ťukni na místo)
+That food tasted delicious!	To jídlo bylo výborné!
+My, what a yummy mango!	To je ale lahodné mango!
+You feel much healthier.	Cítíš se mnohem zdravěji.
+A shimmering shield coalesces around you.	Kolem tebe se tvoří třpytivý štít.
+you no longer fear fire.	oheň už ti nenahání strach.
+You shiver as a chill runs up your spine.	Po zádech ti přejel mráz.
+you float into the air!	vznášíš se do vzduchu!
+your charm emits a wave of turquoise light that pierces the nearby walls!	talisman vysílá vlnu tyrkysového světla, která proniká blízkými stěnami!
+your charm flashes and the form of a mythical guardian coalesces!	talisman se zableskne a zjevuje se bájný strážce!
+Apply what?	Co použít?
+Really read a cursed scroll?	Opravdu přečíst prokletý svitek?
+this is a scroll of identify.	to je svitek rozpoznání.
+everything in your pack is already identified.	všechno v batohu už je rozpoznané.
+Identify what?	Co rozpoznat?
+your pack glows with a cleansing light, and a malevolent energy disperses.	batoh září očistným světlem a zlá energie se rozptýlila.
+your pack glows with a cleansing light, but nothing happens.	batoh září očistným světlem, ale nic se neděje.
+this is a scroll of enchanting.	to je svitek očarování.
+you have nothing that can be enchanted.	nemáš nic, co by se dalo vylepšit.
+Enchant what?	Co vylepšit?
+Can't enchant that.	To se nedá vylepšit.
+a protective golden light surrounds you, but it quickly disperses.	obklopí tě ochranné zlaté světlo, ale rychle se rozplyne.
+a protective golden light covers your empty hands, but it quickly disperses.	prázdné ruce ti zahalí ochranné zlaté světlo, ale rychle se rozplyne.
+sprays of color arc to the ground, forming glyphs where they alight.	k zemi prskají barvy a kde dopadnou, vznikají znaky.
+this scroll has a map on it!	na tomto svitku je mapa!
+the scroll emits a piercing shriek that echoes throughout the dungeon!	svitek pronikavě zaječí, až se to rozléhá celým podzemím!
+the fabric of space ripples, and monsters appear!	tkanina prostoru se čeří a zjevují se příšery!
+the fabric of space ripples, and a monster appears!	tkanina prostoru se čeří a zjevuje se příšera!
+the fabric of space boils violently around you, but nothing happens.	prostor kolem tebe divoce vře, ale nic se neděje.
+the scroll emits a wave of turquoise light that pierces the nearby walls!	svitek vysílá vlnu tyrkysového světla, která proniká blízkými stěnami!
+Really drink a cursed potion?	Opravdu vypít prokletý lektvar?
+colors are everywhere! The walls are singing!	všude samé barvy! Stěny zpívají!
+as you uncork the flask, it explodes in flame!	odzátkuješ lahvičku a vybuchne plamenem!
+your vision flickers as a cloak of darkness settles around you!	zrak se ti zatmívá, halí tě plášť tmy!
+vapor pours out of the flask and causes the floor to disappear!	z lahvičky se valí pára a podlaha mizí!
+newfound strength surges through your body.	tělem ti proudí nová síla.
+caustic gas billows out of the open flask!	z otevřené lahvičky se valí žíravý plyn!
+your muscles stiffen as a cloud of pink gas bursts from the open flask!	z otevřené lahvičky vytryskl růžový plyn a svaly ti tuhnou!
+a shimmering cloud of rainbow-colored gas billows out of the open flask!	z otevřené lahvičky se valí třpytivý oblak duhového plynu!
+a handful of tiny spores burst out of the open flask!	z otevřené lahvičky vyletěla hrst drobných výtrusů!
+you can somehow feel the presence of magic on the level and in your pack.	nějak cítíš přítomnost magie na této úrovni i v batohu.
+you can somehow feel the presence of magic on the level.	nějak cítíš přítomnost magie na této úrovni.
+you can somehow feel the presence of magic in your pack.	nějak cítíš přítomnost magie v batohu.
+you can somehow feel the absence of magic on the level and in your pack.	nějak cítíš, že na této úrovni ani v batohu magie není.
+a comforting breeze envelops you, and you no longer fear fire.	obklopuje tě příjemný vánek a oheň už ti nenahání strach.
+you shiver as a chill runs up your spine.	po zádech ti přejel mráz.
+you feel very strange, as though your body doesn't know how to react!	cítíš se velmi zvláštně, jako by tvé tělo nevědělo, jak reagovat!
+Remove (unequip) what?	Co sundat?
+Drop what?	Co odložit?
+There is already something there.	Tady už něco leží.
+No such item.	Takový předmět nemáš.
+you break free!	vytrháváš se!
+You deal no direct damage.	Přímo nezraňuješ.
+you begin to hallucinate	začínáš mít halucinace
+you are now familiar enough with your weapon to identify it.	zbraň už znáš natolik, že ji dokážeš rozpoznat.
+you hear something get destroyed in combat	slyšíš, jak se v boji něco rozbilo
+you hear something die in combat	slyšíš, jak v boji něco umírá
+you hear combat in the distance	v dálce slyšíš boj
+Drained by a cursed ring	Smrt: prokletý prsten
+scalding poison fills your veins	žíly ti plní palčivý jed
+you feel a sense of loss.	cítíš ztrátu.
+Risk stumbling into lava?	Riskovat, že klopýtneš do lávy?
+Dive into the depths?	Skočit do hlubin?
+Venture into flame?	Vstoupit do plamenů?
+Venture into dangerous gas?	Vstoupit do nebezpečného plynu?
+Step onto the pressure plate?	Stoupnout na nášlapnou desku?
+you struggle but cannot free yourself.	zmítáš se, ale nevyprostíš se.
+You have not explored that location.	Toto místo ještě není prozkoumané.
+No path is available.	Cesta tam nevede.
+Not while you're confused.	Teď ne, jsi zmatený.
+Not while you're trapped.	Teď ne, vězíš v pasti.
+Exploring... touch anywhere to stop.	Průzkum... ťuknutím ho zastavíš.
+Playing... touch anywhere to stop.	Autopilot... ťuknutím ho zastavíš.
+you are already there.	už tam stojíš.
+You descend.	Sestupuješ.
+the crystal archway repels you with a mysterious force!	křišťálový oblouk tě odpuzuje záhadnou silou!
+(Only the bearer of the Amulet of Yendor may pass.)	(Projde jen ten, kdo nese Amulet Yendoru.)
+You ascend.	Vystupuješ.
+The dungeon exit is magically sealed!	Východ z podzemí je magicky zapečetěný!
+you catch fire	chytáš plamenem
+A pocket of cool, clean air swirls around you.	Kolem tebe víří bublina chladného čistého vzduchu.
+A strange force seizes The Warden of Yendor as it falls.	Padajícího Strážce Yendoru se zmocňuje podivná síla.
+a pressure plate clicks!	cvakla nášlapná deska!
+Your armor trembles and a pocket of clean air swirls around you.	Zbroj se chvěje a kolem tebe víří bublina čistého vzduchu.
+you feel much better.	cítíš se mnohem lépe.
+you are starving to death!	umíráš hlady!
+Fatally poisoned	Smrtelná otrava
+You plunge downward!	Padáš dolů!
+You fall into deep water, unharmed.	Padáš do hluboké vody, bez zranění.
+You are injured by the fall.	Pád tě zranil.
+Killed by a fall	Smrt pádem
+A strange force seizes you as you fall.	Při pádu se tě zmocňuje podivná síla.
+you are no longer on fire.	už nehoříš.
+your preternatural mental sensitivity fades.	nadpřirozená citlivost mysli slábne.
+the cloak of darkness lifts from your vision.	plášť tmy ti spadá z očí.
+your hallucinations fade.	halucinace mizí.
+you are no longer levitating.	už se nevznášíš.
+you no longer feel confused.	zmatek pominul.
+you feel less nauseous.	už ti není tak zle.
+you can move again.	zase se můžeš hýbat.
+your supernatural speed fades.	nadpřirozená rychlost vyprchává.
+your normal speed resumes.	vrací se ti obvyklá rychlost.
+strength returns to your muscles as the weakening toxin wears off.	oslabující jed vyprchal a do svalů se vrací síla.
+you no longer feel immune to fire.	už nejsi ohnivzdorný.
+you are no longer invisible.	už nejsi neviditelný.
+you finish your detailed search of the area.	okolí je důkladně prohledané.
+Starved to death	Smrt hladem
+Burned to death	Smrt v plamenech
+Died from poison	Smrt otravou
+better head back to solid ground!	raději se vrať na pevnou zem!
+you're past the point of no return!	cesta zpátky už není!
+Previous Level	Předchozí patro
+Next Level	Další patro
+Rest until better	Odpočívat do uzdravení
+Autopilot	Autopilot
+Re-throw at last monster	Znovu hodit po poslední příšeře
+Easy mode	Lehký režim
+Feats	Úspěchy
+Discovered items	Objevené předměty
+View dungeon seed	Zobrazit číslo podzemí
+Open saved game	Otevřít uloženou hru
+View saved recording	Přehrát záznam
+Save and exit	Uložit a skončit
+Unpause	Pokračovat
+Next Turn	Další tah
+Menu	Menu
+Rest	Odpočinek
+Search	Hledat
+Examine what? (touch a place)	Co prozkoumat? (ťukni na místo)
+It's too dark to explore!	Na průzkum je tu moc tma!
+I see no path for further exploration.	Nevidím cestu k dalšímu průzkumu.
+I see no way down.	Nevidím cestu dolů.
+I see no way up.	Nevidím cestu nahoru.
+Color effects disabled.	Barevné efekty jsou vypnuté.
+Color effects enabled.	Barevné efekty jsou zapnuté.
+Stealth range displayed.	Dosah hluku se zobrazuje.
+Stealth range hidden.	Dosah hluku je skrytý.
+Turn on autopilot?	Zapnout autopilota?
+Save this game and exit?	Uložit hru a skončit?
+End this game and begin a new game?	Ukončit tuto hru a začít novou?
+Quit and abandon this game? (The save will be deleted.)	Skončit a zahodit tuto hru? (Uložená pozice se smaže.)
+Quit	Skončit
+-- FEATS --	-- ÚSPĚCHY --
+-- LEGEND --	-- VYSVĚTLIVKY --
+-- touch anywhere to continue --	-- ťukni kamkoli --
+-- SCROLLS --	-- SVITKY --
+-- RINGS --	-- PRSTENY --
+-- POTIONS --	-- LEKTVARY --
+-- STAFFS --	-- HOLE --
+-- WANDS --	-- HŮLKY --
+-- HIGH SCORES --	-- NEJLEPŠÍ VÝSLEDKY --
+Touch anywhere to continue.	Ťukni kamkoli.
+Hello and welcome, adventurer, to the Dungeons of Doom!	Vítej, dobrodruhu, v Podzemí zkázy!
+The doors to the dungeon slam shut behind you.	Brána podzemí se za tebou zabouchla.
+You die...	Umíráš...
+...but then you get better.	...ale pak je ti zase líp.
+Light streams through the portal, and you are teleported out of the dungeon.	Portálem proudí světlo a přenáší tě ven z podzemí.
+Congratulations; you have transcended the Dungeons of Doom!	Gratulujeme, Podzemí zkázy je zdolané!
+You retire in splendor, forever renowned for your remarkable triumph.	Odcházíš na odpočinek v nádheře, navždy proslulý svým vítězstvím.
+You are bathed in sunlight as you throw open the heavy doors.	Otevíráš těžká vrata a zalévá tě slunce.
+Congratulations; you have escaped from the Dungeons of Doom!	Gratulujeme, unikl jsi z Podzemí zkázy!
+You sell your treasures and live out your days in fame and glory.	Prodáváš poklady a dožíváš své dny ve slávě.
+Gold	Zlato
+The Birthright of Yendor	Dědictví Yendoru
+TOTAL:	SPOLU:
+Achievements	Úspěchy
+Alas, all hope of salvation is lost. You shed scalding tears at your plight.	Běda, veškerá naděje na spásu je ztracena. Nad svým osudem roníš horké slzy.
+A dark presence surrounds you, whispering promises of stolen power.	Obklopuje tě temná přítomnost a šeptá sliby ukradené moci.
+Succumb to demonic temptation (i.e. enable Easy Mode)?	Podlehnout démonickému pokušení (lehký režim)?
+An ancient and terrible evil burrows into your willing flesh!	Do tvého svolného těla se zavrtává prastaré a strašné zlo!
+Wracked by spasms, your body contorts into an ALL-POWERFUL AMPERSAND!!!	Křeče ti zkroutí tělo ve VŠEMOCNÝ AMPERSAND!!!
+You have a feeling that you will take 20% as much damage from now on.	Máš pocit, že odteď utržíš jen 20 % zranění.
+But great power comes at a great price -- specifically, a 90% income tax rate.	Velká moc však má velkou cenu, konkrétně devadesátiprocentní daň z příjmu.
+The evil dissipates, hissing, from the air around you.	Zlo se se syčením rozplývá ze vzduchu kolem tebe.
+Wizard Mode	Čarodějský režim
+Easy Mode	Lehký režim
+Classic Brogue. The endlessly captivating masterpiece of dungeon adventuring.\n\n	Klasický Brogue. Nekonečně strhující mistrovské dílo mezi podzemními dobrodružstvími.\n\n
+Die faster and more often in this quarter-length version of the classic game!\n\n	Umírej rychleji a častěji v této čtyřikrát kratší verzi klasické hry!\n\n
+No time? Death wish? Bullet Brogue is for you. Not best for new players!\n\n	Nemáš čas? Toužíš po smrti? Bullet Brogue je pro tebe. Pro nováčky se nehodí!\n\n
+Punishingly difficult. Maliciously alluring. Perfectly normal.\n\n	Trestuhodně těžké. Zákeřně lákavé. Úplně normální.\n\n
+Succumb to temptation and transform into a powerful demon, taking 20% as much damage. But great power comes at a great price -- you keep only 10% of your score.\n\n	Podlehni pokušení a proměň se v mocného démona, který utrží jen 20 % zranění. Velká moc však má velkou cenu: zůstane ti jen 10 % skóre.\n\n
+Play as an invincible wizard that starts with legendary items and is magically reborn after every death. Summon monsters and make them friend or foe. Conjure any item out of thin air. (Your score is not saved.)	Hraj za neporazitelného čaroděje, který začíná s legendárními předměty a po každé smrti se magicky znovu zrodí. Přivolávej příšery jako přátele i nepřátele a vyčaruj jakýkoli předmět. (Skóre se neukládá.)
+No applicable files found.	Žádné vhodné soubory.
+-- GAME STATS --	-- STATISTIKA --
+All Time	Celkem
+Recent	Nedávno
+Games Played	Odehrané hry
+Won	Výhry
+Win Rate (%)	Úspěšnost (%)
+High Score	Nejlepší skóre
+Most Gold	Nejvíc zlata
+Most Lumenstones	Nejvíc světlokamenů
+Deepest Level	Nejhlubší patro
+Average Depth	Průměrná hloubka
+Shortest Win (Turns)	Nejkratší výhra (tahy)
+Longest Win Streak	Nejdelší série výher
+Longest Mastery Streak	Nejdelší série zdolání
+Current Win Streak	Současná série výher
+Current Mastery Streak	Současná série zdolání
+Reset	Vynulovat
+Reset recent stats?	Vynulovat nedávnou statistiku?
+Generate dungeon with seed number:	Vytvořit podzemí s číslem:
+Open saved game:	Otevřít uloženou hru:
+View recording:	Přehrát záznam:
+Playback is out of sync.	Přehrávání nesouhlasí se záznamem.
+Recording ended prematurely.	Záznam skončil předčasně.
+Yes	Ano
+No	Ne
+Close	Zavřít
+Continue	Pokračovat
+Cancel	Zrušit
+Explore	Zkoumat
+Stairs	Schody
+Pack	Batoh
+Throw	Hodit
+Map	Mapa
+Zoom in	Přiblížit
+New Game	Nová hra
+New Seeded Game	Nová hra podle čísla
+Seeded Game	Hra podle čísla
+Load Game	Načíst hru
+Play	Hrát
+View	Prohlížet
+Change Variant	Změnit variantu
+Change Mode	Změnit režim
+View Recording	Přehrát záznam
+High Scores	Nejlepší výsledky
+Game Stats	Statistika
+Normal Mode	Normální režim
+Normal	Normální
+Easy	Lehký
+Wizard	Čaroděj
+apply	použít
+remove	sundat
+equip	nasadit
+drop	odložit
+throw	hodit
+call	pojmenovat
+relabel	přeznačit
+Health	Zdraví
+Nutrition	Sytost
+food	jídlo
+weapon	zbraň
+armor	zbroj
+potion	lektvar
+scroll	svitek
+staff	hůl
+wand	hůlka
+ring	prsten
+charm	talisman
+gold	zlato
+amulet	amulet
+key	klíč
+abomination	zrůda
+dar	dar
+animal	zvíře
+goblin	goblin
+ogre	obr
+undead	nemrtvý
+jelly	rosol
+turret	věž
+infernal	pekelník
+mage	mág
+waterborne	vodní tvor
+airborne	létavec
+fireborne	ohnivý tvor
+dragon	drak
+Overwrite?	Přepsat?
+File of that name already exists. Overwrite?	Soubor s tímto názvem už existuje. Přepsat ho?
+easy mode	lehký režim
+Your pack is full.	Batoh je plný.
+-- touch an item for more info --	-- ťukni na předmět --
+Inventory	Batoh
+-- Press space or click to continue --	-- ťukni kamkoli --
+""	„|“
+Language	Jazyk
+life	život
+strength	síla
+telepathy	telepatie
+levitation	vznášení
+detect magic	odhalení magie
+speed	rychlost
+fire immunity	ohnivzdornost
+invisibility	neviditelnost
+caustic gas	žíravý plyn
+paralysis	ochromení
+hallucination	halucinace
+confusion	zmatení
+incineration	spálení
+darkness	tma
+descent	sestup
+creeping death	plíživá smrt
+enchanting	očarování
+identify	rozpoznání
+teleportation	přemístění
+remove curse	zrušení kletby
+recharging	nabití
+protect armor	ochrana zbroje
+protect weapon	ochrana zbraně
+sanctuary	útočiště
+sanctity	posvátnost
+magic mapping	magická mapa
+negation	antimagie
+shattering	rozbití
+discord	svár
+aggravate monsters	rozzuření příšer
+summon monsters	přivolání příšer
+slowness	zpomalení
+polymorphism	proměna
+domination	ovládnutí
+beckoning	přitažení
+plenty	hojnost
+empowerment	posílení
+health	zdraví
+protection	ochrana
+haste	zrychlení
+guardian	strážce
+fear immunity	nebojácnost
+lightning	blesk
+firebolt	oheň
+poison	jed
+tunneling	tunelování
+blinking	přeskok
+entrancement	tranz
+obstruction	překážka
+conjuration	vyvolávání
+healing	léčení
+clairvoyance	jasnozření
+stealth	nenápadnost
+regeneration	regenerace
+transference	přenos
+light	světlo
+awareness	ostražitost
+wisdom	moudrost
+reaping	žeň
+If the enemy hits an obstruction, it (and any monster it hits) will take damage in proportion to the distance it flew.	Narazí-li nepřítel do překážky, zraní se (a příšera, do které narazí, také) podle délky letu.
+the other adjacent enemies	ostatní sousední nepřátelé
+Travel this route?	Jít touto cestou?
+Travel this route? (y/n)	Jít touto cestou?
+Play from here	Hrát odsud
+Faster playback	Rychlejší přehrávání
+Slower playback	Pomalejší přehrávání
+Fast forward to turn	Přetočit na tah
+Pause	Pozastavit
+Omniscience	Vševědoucnost
+(The player quit at this point.)	(Zde hráč skončil.)
+recording ended	záznam skončil
+Go to turn number:	Přejít na tah číslo:
+recording paused.	záznam pozastaven.
+recording unpaused.	záznam pokračuje.
+Faster	Rychleji
+Slower	Pomaleji
+Omniscience enabled.	Vševědoucnost je zapnutá.
+Omniscience disabled.	Vševědoucnost je vypnutá.
+Already reached deepest depth explored	Nejhlubší prozkoumané patro je dosaženo
+Already at end of recording	Záznam je na konci
+Rewind?	Přetočit zpět?
+File not found.	Soubor nenalezen.
+Close recording and begin a new game?	Zavřít záznam a začít novou hru?
+Brogue	Brogue
+The new version could not be downloaded.	Novou verzi se nepodařilo stáhnout.
+The downloaded file is damaged. Try it again later, please.	Stažený soubor je poškozený. Zkus to prosím později.
+The new version could not be installed.	Novou verzi se nepodařilo nainstalovat.
+The new version is installed. The game will be saved and closed, then start it again.	Nová verze je nainstalovaná. Hra se uloží a zavře, potom ji znovu spusť.
+There is no connection to the internet.	Není připojení k internetu.
+The list of versions could not be loaded.	Seznam verzí se nepodařilo načíst.
+You have the newest version.	Máš nejnovější verzi:
+There is a new version:	Nová verze:
+You have:	Máš:
+Install	Instalovat
+Later	Později
+
+[patterns]
+A strange and horrifying creature of the earth's deepest places, larger than an ogre but capable of squeezing through tiny openings. When hungry, the underworm will burrow behind the walls of a cavern and lurk dormant and motionless -- often for months -- until <he|she|it> can feel the telltale vibrations of nearby prey.	Podivný a děsivý tvor z nejhlubších míst země, větší než obr, a přece schopný protáhnout se drobnými otvory. Hladový podzemní červ se zavrtá za stěny jeskyně a nehybně tam číhá, často celé měsíce, dokud neucítí chvění blízké kořisti.
+An ancient serpent of the world's deepest places, the dragon's immense form belies its lightning-quick speed and testifies to <his|her|its> breathtaking strength. An undying furnace of white-hot flames burns within <his|her|its> scaly hide, and few could withstand a single moment under <his|her|its> infernal lash.	Drak je prastarý plaz z nejhlubších míst světa. Jeho obrovské tělo klame, je bleskově rychlý a úžasně silný. V šupinatém těle mu hoří věčná výheň bílých plamenů a málokdo by pod jejich šlehem vydržel byť jen okamžik.
+When used, the charm will emit a wave of anti-magic up to {d} spaces away, negating all magical effects on you and on creatures and dropped items in your field of view. It will recharge in {d} turns. (If the charm is enchanted, it will reach up to {d} spaces and recharge in {d} turns.)	Talisman vyšle do {1} políček vlnu antimagie, která zruší magické účinky na tobě, na tvorech i na předmětech na zemi v dohledu. Nabije se za {2} tahů. (Po vylepšení do {3} políček a nabití za {4}.)
+The desiccated form of an ancient sorcerer, animated by dark arts and lust for power, commands the obedience of the infernal planes. <his|her|its> essence is anchored to reality by a phylactery that is always in <his|her|its> possession, and the lich cannot die unless <his|her|its> phylactery is destroyed.	Vyschlé tělo dávného čaroděje, oživené temným uměním a touhou po moci, poroučí pekelným sférám. Ke skutečnosti ho poutá fylaktérium, které má vždy u sebe. Dokud se nezničí, lich nemůže zemřít.
+The unicorn's flowing mane and tail shine with rainbow light, <his|her|its> horn glows with healing and protective magic, and <his|her|its> eyes implore you to always chase your dreams. Unicorns are rumored to be attracted to virgins -- is there a hint of accusation in <his|her|its> gaze?	Hříva a ohon jednorožce září duhovým světlem, roh mu svítí léčivou a ochrannou magií a oči tě prosí, abys vždy šel za svými sny. Jednorožce prý přitahují panny. Není v tom pohledu náznak výčitky?
+When used, the charm will turn you invisible for {d} turns and recharge in {d} turns. While invisible, monsters more than two spaces away cannot track you. (If the charm is enchanted, the invisibility will last {d} turns and it will recharge in {d} turns.)	Talisman tě zneviditelní na {1} tahů a nabije se za {2}. Příšery vzdálené víc než dvě políčka tě nedokážou sledovat. (Po vylepšení na {3} a nabití za {4}.)
+A tiny humanoid sparkles in the gloom, the hum of <his|her|its> beating wings punctuated by intermittent peals of high-pitched laughter. What <he|she|it> lacks in physical endurance, <he|she|it> makes up for with <his|her|its> wealth of mischievous magical abilities.	V šeru se třpytí drobná postavička. Bzukot jejích křídel občas přeruší výbuch pisklavého smíchu. Co jí chybí na odolnosti, to víla nahrazuje spoustou šibalských kouzel.
+This staff deals damage to any creature that it hits, unless the creature is immune to fire. (If the staff is enchanted, its average damage will increase by {d}%.) It also sets creatures and flammable terrain on fire.	Hůl zraní každého zasaženého tvora, není-li ohnivzdorný, a zapálí tvory i hořlavý terén. (Po vylepšení stoupne průměrné zranění o {1} %.)
+This seething, towering nightmare of fleshy tentacles slinks through the bowels of the world. The tentacle horror's incredible strength and regeneration make <him|her|it> one of the most fearsome creatures of the dungeon.	Kypící, tyčící se noční můra z masitých chapadel se plíží útrobami světa. Díky neuvěřitelné síle a uzdravování patří chapadlová hrůza k nejobávanějším tvorům podzemí.
+When used, the charm will shield you for up to 20 turns for up to {d}% of your total health and recharge in {d} turns. (If the charm is enchanted, it will shield up to {d}% of your total health and recharge in {d} turns.)	Talisman tě až 20 tahů chrání do {1} % celkového zdraví a nabije se za {2} tahů. (Po vylepšení {3} % a {4} tahů.)
+The horrifying bog monster dwells beneath the surface of mud-filled swamps. When <his|her|its> prey ventures into the mud, the bog monster will ensnare the unsuspecting victim in <his|her|its> pale tentacles and squeeze its life away.	Děsivá bahenní příšera žije pod hladinou močálů. Když kořist vkročí do bahna, chytí ji bledými chapadly a vymačká z ní život.
+This legendary bird shines with a brilliant light, and <his|her|its> wings crackle and pop like embers as they beat the air. When <he|she|it> dies, legend has it that an egg will form and a newborn phoenix will rise from its ashes.	Legendární pták oslnivě září a jeho křídla v letu praskají jako uhlíky. Když zemře, podle legendy vznikne vejce a z popela povstane nový fénix.
+A silhouette of mournful rage against an empty backdrop, the phantom slips through the dungeon invisibly in clear air, leaving behind glowing droplets of ectoplasm and the cries of <his|her|its> unsuspecting victims.	Fantom je obrys žalostného hněvu na prázdném pozadí. V čistém vzduchu klouže podzemím neviditelně a nechává za sebou zářící kapky ektoplazmy a výkřiky nic netušících obětí.
+A statue animated by an ancient and tireless magic, the golem does not regenerate and attacks with only moderate strength, but <his|her|its> stone form can withstand incredible damage before collapsing into rubble.	Golem je socha oživená prastarou neúnavnou magií. Neuzdravuje se a útočí jen středně silně, ale jeho kamenné tělo snese obrovské poškození, než se rozpadne v suť.
+The zombie is the accursed product of a long-forgotten ritual. Perpetually decaying flesh hangs from <his|her|its> bones in shreds and releases a flammable stench that will induce violent nausea with one whiff.	Zombie je prokletý výtvor dávno zapomenutého obřadu. Věčně hnijící maso visí z jejích kostí v cárech a uvolňuje hořlavý zápach, ze kterého se jediným nádechem zvedne žaludek.
+This rare subspecies of bloat is little more than a thin membrane surrounding a bladder of highly explosive gases. The slightest stress will cause <him|her|it> to rupture in spectacular and deadly fashion.	Vzácný druh nadýmače je jen tenká blána kolem měchýře vysoce výbušných plynů. Při nejmenším tlaku efektně a smrtelně vybuchne.
+When used, a guardian will materialize for {d} turns, and the charm will recharge in {d} turns. (If the charm is enchanted, the guardian will last for {d} turns and the charm will recharge in {d} turns.)	Talisman přivolá strážce na {1} tahů a nabije se za {2}. (Po vylepšení na {3} a nabití za {4}.)
+An enormous, disfigured creature covered in phlegm and warts, the troll regenerates very quickly and attacks with astonishing strength. Many adventures have ended at <his|her|its> misshapen hands.	Trol je obrovský znetvořený tvor pokrytý hlenem a bradavicemi. Velmi rychle se uzdravuje a útočí úžasnou silou. V jeho zkroucených rukách skončilo mnoho dobrodružství.
+Each blow that you land with a weapon will recharge your staffs and charms by {d} turns per point of damage dealt. (If the ring is enchanted, this will {r} to {d} turns per point of damage.)	Každý bod zranění zbraní nabije hole a talismany o {1} tahů. (Po vylepšení o {3}.)
+Faint golden lights swirl and fluoresce beneath the stone<'s|s'> surface. Lumenstones are said to contain mysterious properties of untold power, but for you, they mean one thing: riches.	Pod povrchem kamene víří slabá zlatá světla. Světlokameny prý skrývají nesmírnou moc, ale pro tebe znamenají jediné: bohatství.
+Each blow that you land with a weapon will drain your staffs and charms by {d} turns per point of damage dealt. (If the ring is enchanted, this will {r} to {d} turns per point of damage.)	Každý bod zranění zbraní vybije hole a talismany o {1} tahů. (Po vylepšení o {3}.)
+When used, the charm will grant you immunity to fire for {d} turns and recharge in {d} turns. (If the charm is enchanted, the immunity will last {d} turns and it will recharge in {d} turns.)	Talisman ti dá ohnivzdornost na {1} tahů a nabije se za {2}. (Po vylepšení na {3} a nabití za {4}.)
+When used, the charm will recharge your staffs (though not your wands or charms), after which it will recharge in {d} turns. (If the charm is enchanted, it will recharge in {d} turns.)	Talisman nabije hole (ne hůlky a talismany) a sám se nabije za {1} tahů. (Po vylepšení za {2}.)
+This mangrove dryad is as old as the earth, and <his|her|its> gnarled figure houses an ancient power. When angered, <he|she|it> can call upon the forces of nature to bind <his|her|its> foes and tear them to shreds.	Mangrovová dryáda je stará jako země a v její sukovité postavě dřímá prastará síla. Když se rozhněvá, přivolá síly přírody, které nepřátele spoutají a roztrhají.
+When used, the charm will lift you off the ground for {d} turns and recharge in {d} turns. (If the charm is enchanted, the levitation will last {d} turns and it will recharge in {d} turns.)	Talisman tě vznese na {1} tahů a nabije se za {2}. (Po vylepšení na {3} a nabití za {4}.)
+When used, the charm will dissolve the nearby walls up to {d} spaces away, and recharge in {d} turns. (If the charm is enchanted, it will reach up to {d} spaces and recharge in {d} turns.)	Talisman rozpustí stěny do {1} políček a nabije se za {2} tahů. (Po vylepšení do {3} políček a nabití za {4}.)
+It will reduce the damage of inbound attacks by a random amount between 1 and {d}, which is {d}% of your current maximum health. (If the {n} is enchanted, this maximum amount will <remain at|increase to> {d}.)	Zmenší zranění z útoků o náhodnou hodnotu od 1 do {1}, což je {2} % nejvyššího zdraví. (Po vylepšení do {4}.)
+When used, the charm will grant you telepathy for {d} turns and recharge in {d} turns. (If the charm is enchanted, the telepathy will last {d} turns and it will recharge in {d} turns.)	Talisman ti dá telepatii na {1} tahů a nabije se za {2}. (Po vylepšení na {3} a nabití za {4}.)
+When worn, {d}% of your own spells will deflect from their target -- including directly back at you {d}% of the time. (If the armor is enchanted, these will decrease to {d}% and {d}%.)	{1} % tvých kouzel se odrazí od cíle, z toho {2} % přímo na tebe. (Po vylepšení {3} % a {4} %.)
+A jelly subsisting on a diet of acid mounds will eventually express the characteristics of <his|her|its> prey, corroding any unprotected weapons or armor that come in contact with <him|her|it>.	Rosol, který se živí kyselinovými kupami, časem převezme vlastnosti kořisti a rozleptá každou nechráněnou zbraň či zbroj, která se ho dotkne.
+When worn, you will deflect {d}% of incoming spells -- including directly back at their source {d}% of the time. (If the armor is enchanted, these will increase to {d}% and {d}%.)	Odrazíš {1} % přicházejících kouzel, z toho {2} % přímo na původce. (Po vylepšení {3} % a {4} %.)
+The wraith's hollow eye sockets stare hungrily at the world from <his|her|its> emaciated frame, and <his|her|its> long, bloodstained nails grope ceaselessly at the air for a fresh victim.	Prázdné oční důlky přízraku hladově hledí z vyhublé tváře a jeho dlouhé zakrvácené nehty ustavičně hmatají po nové oběti.
+When used, the charm will haste you for {d} turns and recharge in {d} turns. (If the charm is enchanted, the haste will last {d} turns and it will recharge in {d} turns.)	Talisman tě zrychlí na {1} tahů a nabije se za {2}. (Po vylepšení na {3} a nabití za {4}.)
+When used, the charm will heal {d}% of your health and recharge in {d} turns. (If the charm is enchanted, it will heal {d}% of your health and recharge in {d} turns.)	Talisman vyléčí {1} % zdraví a nabije se za {2} tahů. (Po vylepšení {3} % a {4} tahů.)
+{d}% of the time that it hits an enemy, {d} spectral {r} will spring into being with accuracy and attack power equal to your own, and will dissipate {d} turns later.	U {1} % zásahů se zjeví přízračné zbraně (počet: {2}) stejně přesné a silné jako ty a po {4} tazích zmizí.
+Dealing direct damage to a creature (whether in melee or otherwise) will heal you by {d}% of the damage dealt. (If the ring is enchanted, this will {r} to {d}%.)	Přímé zranění tvora tě vyléčí o {1} % způsobeného zranění. (Po vylepšení o {3} %.)
+Dealing direct damage to a creature (whether in melee or otherwise) will harm you by {d}% of the damage dealt. (If the ring is enchanted, this will {r} to {d}%.)	Přímé zranění tvora ti ubere {1} % způsobeného zranění. (Po vylepšení {3} %.)
+This staff deals damage to every creature in its line of fire; nothing is immune. (If the staff is enchanted, its average damage will increase by {d}%.)	Hůl zraní každého tvora v linii výstřelu, nikdo není odolný. (Po vylepšení stoupne průměrné zranění o {1} %.)
+With this ring equipped, you will regenerate all of your health in {d} turns (instead of {d}). (If the ring is enchanted, this will decrease to {d} turns.)	S prstenem se celé zdraví obnoví za {1} tahů (místo {2}). (Po vylepšení za {3} tahů.)
+Any enemy that attacks you will itself be wounded by {d}% of the damage that it inflicts. (If the {n} is enchanted, this percentage will increase to {d}%.)	Nepřítel, který na tebe zaútočí, utrží {1} % ze způsobeného zranění. (Po vylepšení {3} %.)
+When used, the charm will teleport you elsewhere in the dungeon and recharge in {d} turns. (If the charm is enchanted, it will recharge in {d} turns.)	Talisman tě přemístí jinam v podzemí a nabije se za {1} tahů. (Po vylepšení za {2}.)
+This tentacled nightmare will emerge from the subterranean waters to ensnare and devour any creature foolish enough to set foot into <his|her|its> lake.	Chapadlová noční můra se vynořuje z podzemních vod, aby chytila a sežrala každého, kdo je tak pošetilý, že vkročí do jejího jezera.
+When worn, your staffs will recharge at {d}% of their normal rate. (If the ring is enchanted, the rate will increase to {d}% of the normal rate.)	Hole se nabíjejí rychlostí {1} % běžné. (Po vylepšení {2} %.)
+This goblin carries no weapon, and <his|her|its> eyes sparkle with golden light. <he|she|it> can invoke a powerful shielding magic to protect <his|her|its> escorts from harm.	Tento goblin nenosí zbraň a oči mu jiskří zlatým světlem. Dokáže přivolat mocnou ochrannou magii na obranu svých společníků.
+Sometimes, when it hits an enemy, spectral {r} will spring into being with accuracy and attack power equal to your own, and will dissipate {r}.	Při zásahu nepřítele se někdy zjeví přízračné zbraně stejně přesné a silné jako ty a zakrátko se rozplynou.
+This staff will shield a creature for up to 20 turns against up to {d} damage. (If the staff is enchanted, this will increase to {d} damage.)	Hůl ochrání tvora až na 20 tahů před zraněním do {1}. (Po vylepšení do {2}.)
+This rare subspecies of bloat is filled with a peculiar vapor that, if released, will cause the floor to vanish out from underneath <him|her|it>.	Vzácný druh nadýmače je naplněný zvláštní párou, po jejímž uvolnění pod ním zmizí podlaha.
+The enormous, warty toad secretes a powerful hallucinogenic slime to befuddle the senses of any creatures that come in contact with <him|her|it>.	Obrovská bradavičnatá ropucha vylučuje silný halucinogenní sliz, který omámí smysly každého, kdo se jí dotkne.
+An elemental creature from another plane of existence, the infernal flamedancer burns with such intensity that <he|she|it> is painful to behold.	Pekelný ohnivý tanečník je živel z jiné sféry bytí a hoří tak prudce, že bolí na něj pohledět.
+The bolt from this staff will poison any creature that it hits for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	Výboj hole otráví zasaženého tvora na {1} tahů. (Po vylepšení na {2} tahů.)
+A whirling desert storm given human shape, the ifrit's twin scimitars flicker in the darkness and <his|her|its> eyes burn with otherworldly zeal.	Ifrit je vířící pouštní bouře v lidské podobě. Ve tmě se míhají jeho dvě šavle a oči mu hoří nadpozemským zápalem.
+This vampire lives a solitary life deep underground, consuming any warm-blooded creature unfortunate enough to venture near <his|her|its> lair.	Tento upír žije osaměle hluboko pod zemí a sežere každého teplokrevného tvora, který má tu smůlu, že se přiblíží k jeho doupěti.
+This staff will compel its target to mirror your movements for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	Cíl bude {1} tahů napodobovat tvé pohyby. (Po vylepšení {2} tahů.)
+The spider's red eyes pierce the darkness in search of enemies to ensnare with <his|her|its> projectile webs and dissolve with deadly poison.	Rudé oči pavouka pronikají tmou a hledají nepřátele, které by omotal vystřelenou pavučinou a rozpustil smrtícím jedem.
+When worn, 33% of the time that an enemy's attack connects, {d} allied spectral duplicate<s|> of your attacker will appear for 3 turns.	U 33 % zásahů nepřítele se na 3 tahy zjeví přízračné kopie útočníka na tvé straně. Počet: {1}.
+This contraption hums with electrical charge that <his|her|its> embedded crystals and magical sigils can direct at intruders in deadly arcs.	Zařízení bzučí elektrickým nábojem, který jeho krystaly a magické znaky vysílají na vetřelce ve smrtících obloucích.
+This staff will cause its target to move twice as fast for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	Cíl bude {1} tahů dvakrát rychlejší. (Po vylepšení {2} tahů.)
+A rare mutation has caused suckered tentacles to sprout from <his|her|its> frame, increasing <his|her|its> health and allowing <him|her|it> to grapple with <his|her|its> prey.	Vzácná mutace dala tvorovi chapadla s přísavkami, zvýšila mu zdraví a umožnila držet kořist.
+Taller, stronger and smarter than other goblins, the warlord commands the loyalty of <his|her|its> kind and can summon them into battle.	Goblinský vojevůdce je vyšší, silnější a chytřejší než ostatní goblini. Těší se jejich věrnosti a dokáže je svolat do boje.
+This goblin is covered with glowing sigils that pulse with power. <he|she|it> can call into existence phantom blades to attack <his|her|its> foes.	Tohoto goblina pokrývají zářící znaky, které pulzují silou. Dokáže přivolat přízračné čepele, aby útočily na jeho nepřátele.
+The bolt from this staff will dissolve {d} layers of obstruction. (If the staff is enchanted, this will increase to {d} layers.)	Výboj hole odstraní tolik vrstev překážek: {1}. (Po vylepšení {2}.)
+A bladder of deadly gas buoys the bloat through the air, <his|her|its> thin veinous membrane ready to rupture at the slightest stress.	Nadýmač se vznáší díky měchýři smrtícího plynu. Jeho tenká žilkovaná blána je připravená prasknout při nejmenším tlaku.
+This blob of jet-black goo is as rare as <he|she|it> is deadly. Few creatures of the dungeon can withstand <his|her|its> caustic assault. Beware.	Kupa černého slizu je stejně vzácná jako smrtící. Jejímu žíravému útoku odolá jen málo tvorů podzemí. Pozor na ni.
+Its runic effect will almost never activate because of your inadequate strength, but sometimes, when it hits an enemy, {r}.	Pro nedostatek síly se runa téměř nikdy nespustí, ale někdy při zásahu: {1}.
+An elf of the deep, the dar blademaster leaps toward <his|her|its> enemies with frightening speed to engage in deadly swordplay.	Šermíř darů, elf z hlubin, skáče k nepřátelům děsivou rychlostí a pouští se do smrtícího šermu.
+<this|these> parchment<s|> <is|are> covered with indecipherable writing, and bear<s|> a title of "{r}." Who knows what <it|they> will do when read aloud?	Pergamen pokrývá nečitelné písmo a má název „{1}“. Kdoví, co udělá po přečtení nahlas?
+This staff will heal its target by {d}% of its maximum health. (If the staff is enchanted, this will increase to {d}%.)	Hůl vyléčí cíl o {1} % nejvyššího zdraví. (Po vylepšení o {2} %.)
+The eel slips silently through the subterranean lake, waiting for unsuspecting prey to set foot in <his|her|its> dark waters.	Úhoř tiše klouže podzemním jezerem a čeká, až nic netušící kořist vkročí do jeho temných vod.
+{n} has a {d}% chance to hit you, typically hits for {d}% of your current health, and at worst, could defeat you in {d} hit<s|>.	{1} tě trefí s pravděpodobností {2} %, obvykle ubere {3} % tvého nynějšího zdraví a v nejhorším případě tě porazí na {4} {4#zásah|zásahy|zásahů}.
+This metal band is adorned with a<n|> {j} gem that glitters in the darkness. Who knows what effect it has when worn?	Kovový kroužek zdobí {1} kámen, který se leskne ve tmě. Kdoví, jaký má účinek na prstě?
+This staff enables you to teleport up to {d} spaces. (If the staff is enchanted, this will increase to {d} spaces.)	Hůl tě přemístí až o {1} políček. (Po vylepšení až o {2}.)
+{n} {p} that hits for {d} damage, typically hits for {d}% of your current health, and at worst, could defeat you in {d} hit<s|>.	{1} {2}: zranění {3}, obvykle {4} % tvého nynějšího zdraví, v nejhorším případě tě porazí na {5} {5#zásah|zásahy|zásahů}.
+{n} has a {d}% chance to poison you, typically poisons for {d} turns, and at worst, could fatally poison you in {d} hit<s|>.	{1} tě otráví s pravděpodobností {2} %, obvykle na {3} tahů, v nejhorším případě smrtelně na {4} {4#zásah|zásahy|zásahů}.
+This ogre is bent with age, but what <he|she|it> has lost in physical strength, <he|she|it> has more than gained in occult power.	Tohoto obra ohnul věk, ale co ztratil na tělesné síle, to bohatě získal na okultní moci.
+This trickster demon moves with astonishing speed and delights in stealing from <his|her|its> enemies and blinking away.	Lstivý démon se pohybuje úžasnou rychlostí a s radostí okrádá nepřátele a mizí pryč.
+{d} phantom blades will be called into service. (If the staff is enchanted, this will increase to {d} blades.)	Počet přivolaných přízračných čepelí: {1}. (Po vylepšení {2}.)
+You have a {d}% chance to hit {n}, typically hit for {d}% of <his|her|its> current health, and at best, could defeat <him|her|it> in {d} hit<s|>.	Trefíš s pravděpodobností {1} %, obvykle ubereš {3} % nynějšího zdraví a v nejlepším případě stačí {4} {4#zásah|zásahy|zásahů}.
+This ring provides magical sight with a radius of {d}. (If the ring is enchanted, this will increase to {d}.)	Prsten poskytuje magický zrak do vzdálenosti {1}. (Po vylepšení do {2}.)
+The {n} has {d} charge<s|> remaining out of a maximum of {d} charge<s|>, and<, with your current rings,|> recovers a charge in approximately {d} turns.	Zbývá {2} z {3} nábojů, jeden se obnoví asi za {4} tahů.
+It is impervious to corrosion when attacking a<n|> {t}, and will never fail to slay one in a single stroke.	Jediným úderem vždy zabije tvora tohoto druhu: {1}. Kyselina jí přitom neublíží.
+This staff will cause discord for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	Hůl způsobí svár na {1} tahů. (Po vylepšení na {2} tahů.)
+It will reveal its secrets if worn for {d}< more|> turn<s|>, and until then it will function, at best, as a {d} ring.	Tajemství odhalí po {1} tazích nošení, do té doby bude účinkovat nanejvýš jako prsten {2}.
+Wielding the {n}<, assuming it has no hidden properties,|> will increase your current accuracy by {d}%, and will increase your current damage by {d}%.	S touto zbraní stoupne přesnost o {2} % a zranění o {3} %.
+This ring magically blinds you to a radius of {d}. (If the ring is enchanted, this will decrease to {d}.)	Prsten tě magicky oslepuje do vzdálenosti {1}. (Po vylepšení do {2}.)
+Mischievous trickster that <he|she|it> is, the monkey lives to steal shiny trinkets from passing adventurers.	Opice je prohnaná šibalka, která žije proto, aby kradla dobrodruhům třpytivé cetky.
+Ancient ogres versed in the eldritch arts have assembled this totem and imbued <him|her|it> with occult power.	Totem sestavili dávní obři znalí tajemných umění a vložili do něj okultní sílu.
+Often hunting in packs, leathery wings and keen senses guide the vampire bat unerringly to <his|her|its> prey.	Upíří netopýři často loví v hejnech. Kožovitá křídla a ostré smysly je neomylně vedou ke kořisti.
+This monstrous centipede's incisors are imbued with a horrible venom that will slowly kill <his|her|its> prey.	Kusadla obří stonožky jsou plná strašného jedu, který její kořist pomalu zabíjí.
+<he|she|it> has been infested by deadly lichen spores; poisonous fungus will spread from <his|her|its> corpse when <he|she|it> dies.	Napadly ho smrtící výtrusy lišejníku. Když zemře, z mrtvoly se rozšíří jedovatá houba.
+(If the {n} is enchanted, the chance will increase to {d}% and the duration will increase to {d} turns.)	(Po vylepšení stoupne pravděpodobnost na {2} % a trvání na {3} tahů.)
+A spectral outline of a knight carrying a battleaxe casts an ethereal light on <his|her|its> surroundings.	Přízračný obrys rytíře s bojovou sekerou vrhá na okolí éterické světlo.
+The acid mound squelches softly across the ground, leaving a trail of hissing goo in <his|her|its> path.	Kyselinová kupa mlaskavě leze po zemi a nechává za sebou stopu syčícího slizu.
+A rare mutation has hardened <his|her|its> flesh, increasing <his|her|its> health and power but compromising <his|her|its> speed.	Vzácná mutace zatvrdila tělo, přidala zdraví i sílu, ale ubrala z rychlosti.
+Wands of this type can be found with {d} to {d} charges. Enchanting this wand will add {d} charge<s|>.	Takové hůlky mívají {1} až {2} nábojů. Vylepšení přidá {3}.
+(If the {n} is enchanted, the chance will increase to {d}% and the distance will increase to {d}.)	(Po vylepšení stoupne pravděpodobnost na {2} % a vzdálenost na {3}.)
+This lumbering creature carries an enormous club that <he|she|it> can swing with incredible force.	Tento těžkopádný tvor nosí obrovský kyj a umí se jím rozmáchnout neuvěřitelnou silou.
+A rare mutation causes <him|her|it> to poison <his|her|its> victims and sap their strength with every attack.	Vzácná mutace způsobuje, že každý útok otráví oběť a oslabí ji.
+{d}% of the time that it hits an enemy, the enemy will be flung up to {d} spaces backward.	{1} % zásahů: nepřítel odletí až o {2} políček.
+The {n} bear<s|> no intrinsic enchantment, <and|but> <carries|carry> an additional <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Předmět nemá vlastní vylepšení, tvá síla však přidává {2}.
+Wielding the {n}<, assuming it has no hidden properties,|> will <increase|decrease> your current accuracy by {d}%, and will <increase|decrease> your current damage by {d}%.	Změna proti nynější zbrani: přesnost {2} %, zranění {3} %.
+You hold the {n} at the ready, and because it is cursed, you are powerless to let go.	Držíš to v ruce a kvůli kletbě to nedokážeš pustit.
+The {n} is on your finger, and because it is cursed, you are powerless to remove it.	Prsten máš na prstě a kvůli kletbě ho nedokážeš sundat.
+You have used this wand {d} time<s|>, but do not know how many charges, if any, remain.	Počet použití hůlky: {1}. Kolik nábojů zbývá, nevíš.
+Goblins have created this makeshift totem and imbued <him|her|it> with a shamanistic power.	Tento provizorní totem vytvořili goblini a vložili do něj šamanskou sílu.
+You are wearing the {n}, and because it is cursed, you are powerless to remove it.	Máš to na sobě a kvůli kletbě to nedokážeš sundat.
+This gnarled {j} staff is warm to the touch. Who knows what it will do when used?	Sukovitá {1f} hůl je na dotek teplá. Kdoví, co udělá po použití?
+A wand of domination will have a {d}% chance of success at {r} current health level.	Hůlka ovládnutí má při tomto zdraví šanci {1} %.
+The dar battlemage's eyes glow like embers and <his|her|its> hands radiate an occult heat.	Oči bitevního mága darů září jako uhlíky a z jeho rukou sálá okultní žár.
+The {n} has a maximum of {d} charge<s|>, and<, with your current rings,|> recovers a charge in approximately {d} turns.	Nejvyšší počet nábojů je {2}, jeden se obnoví asi za {3} tahů.
+The {n} bear<s|> an intrinsic <enchantment|penalty> of {d}, <and|but> <carries|carry> an additional <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Vlastní vylepšení předmětu je {2}, tvá síla přidává {3}.
+the missing item must be replaced before you can access the remaining items.	nejdřív je třeba vrátit chybějící předmět.
+The dar priestess carries a host of religious relics that jangle as <he|she|it> walks.	Kněžka darů nosí množství posvátných relikvií, které při chůzi řinčí.
+<this|these> <flask|flasks> contain<s|> a swirling {j} liquid. Who knows what <it|they> will do when drunk or thrown?	V lahvičce víří tekutina, barva: {1}. Kdoví, co udělá po vypití nebo hození?
+This thin {j} wand is warm to the touch. Who knows what it will do when used?	Tenká {1f} hůlka je na dotek teplá. Kdoví, co udělá po použití?
+The jackal prowls the caverns for intruders to rend with <his|her|its> powerful jaws.	Šakal slídí jeskyněmi po vetřelcích, které by roztrhal mocnými čelistmi.
+Glowing runes of an indecipherable language run down the length of the {n}.	Po celé délce zbraně se táhnou zářící runy v neznámém jazyce.
+The {n} bear<s|> no intrinsic enchantment, <and|but> <carries|carry> a< |n additional ><bonus|penalty> of {d} because of your <excess|inadequate> strength.	Předmět nemá vlastní vylepšení, tvá síla však přidává {2}.
+You stagger under the weight of the {n}; {d} more strength would be ideal.	Potácíš se pod vahou předmětu, chybí ti síla: {2}.
+{d}% of the time that it hits an enemy, {t} by 50% of its maximum health.	{1} % zásahů: {2} o 50 % nejvyššího zdraví.
+(If the {n} is enchanted, the number of duplicates will increase to {d}.)	(Po vylepšení bude kopií {2}.)
+A wand of domination will always succeed at {r} current health level.	Hůlka ovládnutí při tomto zdraví vždy uspěje.
+Bolts from your {r} that hit {n} will be reflected directly back at you.	Výboje holí a hůlek odráží přímo na tebe.
+Retrieve the Amulet of Yendor from the {r} floor and escape with it!	Získej Amulet Yendoru z 26. patra a unikni s ním!
+Glowing runes of an indecipherable language spiral around the {n}.	Kolem zbroje se vinou zářící runy v neznámém jazyce.
+{n} has a {d}% chance to poison you and typically poisons for {d} turns.	{1} tě otráví s pravděpodobností {2} %, obvykle na {3} tahů.
+The {n} bear<s|> an intrinsic <enchantment|penalty> of {d}, <and|but> <carries|carry> a< |n additional ><bonus|penalty> of {d} because of your <excess|inadequate> strength.	Vlastní vylepšení předmětu je {2}, tvá síla přidává {3}.
+a surge of energy courses through your pack, recharging your {r}.	batohem proběhne vlna energie a nabije hole i talismany.
+You can feel an aura of benevolent magic radiating from the {n}.	Cítíš, že z předmětu vyzařuje dobrá magie.
+A rare mutation will cause <him|her|it> to explode violently when <he|she|it> dies.	Vzácná mutace způsobí, že po smrti prudce vybuchne.
+You're not hungry enough to fully enjoy the {n}. Eat it anyway?	Nemáš takový hlad, aby ti {1} přišlo k chuti. Přesto sníst?
+Your {n} emits a flash of light, and {r}spectral duplicate<s|> appear<s|>!	{1} se zableskne a zjeví se přízračné kopie!
+you wince as your grip involuntarily tightens around your {n}.	ruka se ti proti tvé vůli bolestivě sevře, drží ji {1}.
+{n} swirls with dark sorcery as the lich regenerates its form!	Fylaktérium víří temnou magií a lich obnovuje své tělo!
+A wand of domination will have no effect on objects like {n}.	Hůlka ovládnutí na takové předměty neúčinkuje.
+Your {n} ({r}) will hit {n} for between {d}% and {d}% of <his|her|its> current health.	{1} ({2}) mu zásahem ubere {4} až {5} % zdraví.
+{n} bursts, leaving behind an expanding cloud of caustic gas!	{1} praská a nechává za sebou oblak žíravého plynu!
+A rare mutation has coated <his|her|its> flesh with reflective scales.	Vzácná mutace pokryla tělo zrcadlovými šupinami.
+No charges remain. Enchanting this wand will add {d} charge<s|>.	Nezbývá žádný náboj. Vylepšení přidá {1}.
+bursts, leaving behind an expanding cloud of caustic gas!	praská a nechává za sebou oblak žíravého plynu!
+You can barely lift the {n}; {d} more strength would be ideal.	Předmět sotva uneseš, chybí ti síla: {2}.
+A wand of domination will fail at {r} current health level.	Hůlka ovládnutí při tomto zdraví selže.
+{n} also has special traits that can be removed by a {r}: it {l}.	{1} má i vlastnosti, které odstraní antimagie: {3}.
+{d} charge<s|> remain<s|>. Enchanting this wand will add {d} charge<s|>.	Zbývá nábojů: {1}. Vylepšení přidá {2}.
+you choke and gag on the overpowering stench of decay.	dusíš se nesnesitelným zápachem rozkladu.
+you are now familiar enough with your {n} to identify it.	tento předmět už znáš: {1}.
+{n} plummets from above and splatters against the ground!	{1} padá shora a rozplácne se o zem!
+(If the {n} is enchanted, the chance will increase to {d}%.)	(Po vylepšení stoupne pravděpodobnost na {2} %.)
+(If the {n} is enchanted, the chance will increase to {d}%{r})	(Po vylepšení stoupne pravděpodobnost na {2} %.)
+you can detect the aura of the Amulet of Yendor here.	cítíš tu auru Amuletu Yendoru.
+{n} chokes and gags on the overpowering stench of decay.	{1} se dusí zápachem rozkladu.
+You can feel a malevolent magic lurking within the {n}.	Cítíš, že v předmětu číhá zlá magie.
+Equipping the {n} will increase your stealth range by {d}.	Nošení zvětší dosah hluku o {2}.
+Equipping the {n} will decrease your stealth range by {d}.	Nošení zmenší dosah hluku o {2}.
+the flask shatters and {j} liquid splashes harmlessly {r}.	lahvička se rozbije a tekutina se neškodně vylije. Její barva: {1}.
+{n} bursts, causing the floor underneath <him|her|it> to disappear!	{1} praská a mizí pod ním podlaha!
+A rare mutation allows <him|her|it> to heal <himself|herself|itself> with every attack.	Vzácná mutace umožňuje léčit se každým útokem.
+It will reveal its secrets if you defeat {d}< more|> <enemy|enemies> with it.	Tajemství odhalí, když s ním porazíš ještě tolik nepřátel: {1}.
+{n} has special traits that can be removed by a {r}: it {l}.	{1} má vlastnosti, které odstraní antimagie: {3}.
+{n} spreads his cloak and bursts into a cloud of bats!	{1} rozpíná plášť a mění se v hejno netopýrů!
+It offers complete protection from any attacking {t}.	Úplně chrání před útoky tvorů tohoto druhu: {1}.
+You cannot unequip your {n}; it appears to be cursed.	Nedá se sundat, zřejmě je na tom kletba: {1}.
+{n} bursts as a newborn phoenix rises from the ashes!	{1} praská a z popela vstává nový fénix!
+It will never fail to slay a<n|> {t} in a single stroke.	Jediným úderem vždy zabije tvora tohoto druhu: {1}.
+{d}% of the time that it hits an enemy, {t} for {d} turns.	{1} % zásahů: {2} (tahů: {3}).
+Your {n} fizzles; it must be out of charges for now.	Jen to zaprská, náboje zatím došly: {1}.
+you can detect the aura of benevolent magic here.	cítíš tu auru dobré magie.
+you can detect the aura of malevolent magic here.	cítíš tu auru zlé magie.
+you can detect the aura of mysterious magic here.	cítíš tu auru tajemné magie.
+You are not yet hungry enough to fully enjoy a {n}.	Ještě nemáš takový hlad, aby ti {1} pořádně přišlo k chuti.
+Wearing the {n}<, assuming it has no hidden properties,|> will result in an armor rating of {d}.	S touto zbrojí bude hodnota ochrany {2}.
+you launch {n} backward with the force of your blow	silou úderu odhazuješ {1a}
+you free the grateful {n} and gain a faithful ally.	osvobozený tvor je vděčný a máš věrného spojence: {1}.
+you have developed a telepathic bond with your {n}.	spojují vás myšlenky, tvůj spojenec: {1}.
+Your {n} ({r}) will poison {n} for {d}% of <his|her|its> current health.	{1} ({2}) mu otravou ubere {4} % zdraví.
+Your {n} flashes, and spectral images of {n} appear!	{1} se zableskne a zjeví se přízračné obrazy: {2}!
+It will reveal its secrets if worn for {d}< more|> turn<s|>.	Tajemství odhalí po {1} tazích nošení.
+<{n}|the scroll|your charm> emits a wave of unsettling purple radiation!	Šíří se vlna znepokojivého fialového záření!
+Your {n} pulses, and the damage is shared with {t}!	{1} pulzuje a zranění se rozdělí mezi sousedy!
+The {n} also <carries|carry> a <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Tvá síla k tomu předmětu přidává {2}.
+your {n} tightens around your finger painfully.	{1} ti bolestivě svírá prst.
+your {n} trembles and time freezes for a moment	{1} se chvěje a čas se na okamžik zastaví
+{n} falls from above and crashes to the ground!	{1} padá shora na zem!
+A rare mutation greatly enhances <his|her|its> mobility.	Vzácná mutace výrazně zlepšuje pohyblivost.
+time will stop while you take an extra turn	čas se zastaví a máš tah navíc
+your {n} pulses and you are wracked with pain!	{1} pulzuje a tělem ti projede bolest!
+you can perceive the faint outline of {n} in {n}.	rozeznáváš slabý obrys ({2}): {1}.
+unable to control your hunger, you eat a {n}.	neovládneš hlad a sníš {1a}.
+It will increase your maximum health by {d}%{r}.	Zvýší nejvyšší zdraví o {1} %.
+your {n} seizes you with a malevolent force.	{1} tě svírá zlou silou.
+you can sense a small psychic emanation {r}.	cítíš tu mysl malého tvora.
+you can sense a large psychic emanation {r}.	cítíš tu mysl velkého tvora.
+It will increase your maximum health by {d}{r}.	Zvýší nejvyšší zdraví o {1}.
+You are hungry enough to fully enjoy a {n}.	Máš takový hlad, že ti {1} přijde k chuti.
+<Escaped|Mastered> the Dungeons of Doom with a lumenstone!	Podzemí zkázy pokořeno, se světlokamenem!
+<Escaped|Mastered> the Dungeons of Doom with {d} lumenstones!	Podzemí zkázy pokořeno, světlokamenů: {1}!
+The {n} <carries|carry> a <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Tvá síla předmětu přidává {2}.
+<{n}|the scroll|your charm> emits a numbing torrent of anti-magic!	Šíří se omamující proud antimagie!
+a protective golden light covers your {n}.	ochranné zlaté světlo zahalí {1a}.
+you struggle but {n} is holding your legs!	zmítáš se, ale {1} ti drží nohy!
+you cannot move; {n} is holding your legs!	nepohneš se, {1} ti drží nohy!
+the lichen's grasping tendrils poison {n}.	přilnavá vlákna lišejníku otráví {1a}.
+The {n} bear<s|> an intrinsic enchantment of {d}	Vlastní vylepšení předmětu je {2}
+{d}% of the time that it hits an enemy, {t}.	{1} % zásahů: {2}.
+your {n} constricts around you painfully.	{1} tě bolestivě svírá.
+A wand of domination will not affect {n}.	Hůlka ovládnutí na tohoto tvora neúčinkuje.
+Are you sure you want to throw your {n}?	Opravdu hodit tento předmět: {1}?
+you can't; your {n} appear<s|> to be cursed.	nejde to, zřejmě je na tom kletba: {1}.
+flames suddenly explode out of your {n}!	ze zbroje náhle vyšlehnou plameny!
+the runes on your {n} glow protectively.	runy ochranně zasvítí: {1}.
+{t} on depth {d} with treasure worth {d} gold.	{1}, hloubka {2}, poklady za {3} zlatých.
+your {n} gleam<s|> briefly in the darkness.	{1} se krátce zaleskne ve tmě.
+<he|she|it> seems ready to learn something new.	Může se naučit něco nového.
+your {n} pulses and absorbs the damage.	{1} pulzuje a pohltí zranění.
+a pressure plate clicks underneath {n}!	cvakne nášlapná deska, stojí na ní {1}!
+{n} chants in a harsh, guttural tongue!	{1} zpívá drsným hrdelním jazykem!
+Sometimes, when it hits an enemy, {t}.	Někdy při zásahu: {1}.
+You last used it {d}, {d} and {d} turns ago.	Naposledy použito před {1}, {2} a {3} tahy.
+Your {n} fizzles; it must be depleted.	Jen to zaprská, náboje jsou pryč: {1}.
+<you heal completely and |>your maximum health increases by {d}%.	Nejvyšší zdraví stouplo o {1} %.
+<he|she|it> seems ready to learn {d} new talents.	Může se naučit nové schopnosti, počet: {1}.
+your {n} pulses and {n} shudders in pain!	{1} pulzuje a {2} se svíjí bolestí!
+{n} swoops into the cavern from above.	{1} přilétá shora do jeskyně.
+the runes on your {n} gleam balefully.	runy zlověstně zasvítí: {1}.
+Your pack is too full to pick up {n}.	Batoh je plný, nevejde se {1}.
+(You found <it|them|this> in a vault on depth {d}.)	(Nález z klenotnice v hloubce {1}.)
+The {n} bear<s|> an intrinsic penalty of {d}	Vlastní zhoršení předmětu je {2}
+The {n} bear<s|> no intrinsic enchantment	Předmět nemá vlastní vylepšení
+<you heal completely and |>your maximum health increases by {d}.	Nejvyšší zdraví stouplo o {1}.
+your {n} pulses and absorbs the blow!	{1} pulzuje a pohltí úder!
+your pack is lighter; {n} float<s|> away.	batoh je lehčí, proud odnáší {1a}.
+You last used it {d} and {d} turns ago.	Naposledy použito před {1} a {2} tahy.
+Your {n} hasn't finished recharging.	Ještě se nabíjí {1}.
+Are you sure you want to attack {n}?	Opravdu zaútočit na {1a}?
+HP {d}/{d}  Str {d}  Armor {d}  Depth {d}  Gold {d}	Život {1}/{2}  Síla {3}  Zbroj {4}  Hl. {5}  Zlato {6}
+{n} detonates with terrifying force!	{1} vybuchuje s hroznou silou!
+The {n} cannot be corroded by acid.	Kyselina tomuto předmětu neublíží.
+{n} is stripped of <his|her|its|your> special traits.	{1} přichází o zvláštní vlastnosti.
+{n} resists the bolt of domination.	{1} odolává výboji ovládnutí.
+a malevolent force leaves your {n}.	{1} se zbavuje zlé síly.
+{n} writhes helplessly on dry land.	{1} se bezmocně svíjí na suchu.
+Dungeon seed #{d}; turn #{d}; {r}version {r}	Podzemí č. {1}, tah {2}, verze {4}
+{n} rasps a terrifying incantation!	{1} chraplavě zaklíná!
+{n} lets loose a deafening war cry!	{1} vydává ohlušující bojový pokřik!
+{r} -- press any key to continue --	-- ťukni kamkoli --
+{n} is stripped of <his|her|its|your> special traits	{1} přichází o zvláštní vlastnosti
+Your {n} will slay {n} in one stroke.	{1} ho zabije jediným úderem.
+{n} is consumed by the {n} instantly!	{1} okamžitě zmizí ({2})!
+A pile of {d} shining gold coins.	Hromádka třpytivých zlatých mincí, celkem {1}.
+{n} falls to the ground, lifeless	{1} padá bez života na zem
+Throw <a|your> {n} where? (touch a place)	Kam hodíš {1a}? (ťukni na místo)
+Mastered the Dungeons of Doom!	Podzemí zkázy pokořeno!
+Glowing runes of {k} adorn the {n}.	Předmět zdobí zářící runy {1}.
+You have room for {d} more item<s|>.	Vejde se ještě předmětů: {1}.
+Your {n} renders you immune to {n}.	{2} ti neublíží, chrání tě {1}.
+your {n} pulses and {n} drops dead!	{1} pulzuje a {2} padá mrtvý na zem!
+your {n} suddenly feels heavier!	{1} najednou ztěžkne!
+Escaped the Dungeons of Doom!	Únik z Podzemí zkázy!
+Press <?> for help at any time.	Nápovědu najdeš v menu.
+the enemy will die instantly	nepřítel okamžitě zemře
+Degrade your {n} by attacking {n}?	Zaútočit a poškodit si zbraň? ({1})
+the enemy will be paralyzed	nepřítel ochrne
+You hold the {n} at the ready.	Máš to připravené v ruce.
+You last used it {d} turn<s|> ago.	Naposledy použito před {1} {1#tahem|tahy|tahy}.
+Your {n} ({r}) will <destroy|kill> {n} in one hit.	{1} ({2}) zabije tohoto tvora jedním zásahem.
+{n} is immune to your attacks.	{1} je {1:odolný|odolná|odolné|odolné} vůči tvým útokům.
+{n} float<s|> away in the current!	Proud odnáší {1a}!
+you feel faint with hunger< and have no food|>.	hlady málem omdléváš.
+you found {d} pieces of gold.	nacházíš {1} {1#zlatý|zlaté|zlatých}.
+the runes fade from your {n}.	runy mizí, je to jen {1}.
+the enemy will be confused	nepřítel se zmate
+{n} dissipates into thin air.	{1} se rozplývá ve vzduchu.
+{n} shatters into tiny pieces	{1} se rozpadá na kousky
+Really drink a potion of {k}?	Opravdu vypít lektvar {1}?
+Your {n} ({r}) will not affect {n}.	{1} ({2}) na tohoto tvora neúčinkuje.
+you remember seeing {n} here.	pamatuješ si tu: {1}.
+you feel weak with hunger< and have no food|>.	hlady slábneš.
+{t} with treasure worth {d} gold	{1}, poklady za {2} zlatých
+{n} shatter<s|> from the strain!	{1} se námahou rozpadá!
+The {n} plunge<s|> out of sight!	{1} mizí v hloubce!
+<It|If it has no hidden properties, it> has an armor rating of {d}.	Hodnota zbroje je {1}.
+{n} dissipates into thin air	{1} se rozplývá ve vzduchu
+the bolt reflects off of {n}	výboj se odráží, zasažený cíl: {1}
+Really read a scroll of {k}?	Opravdu přečíst svitek {1}?
+Quit on depth {d} with {d} gold	Předčasný konec, hloubka {1}, zlato {2}
+you found {d} piece<s|> of gold	nacházíš {1} {1#zlatý|zlaté|zlatých}
+the enemy will be slowed	nepřítel zpomalí
+the enemy will be healed	nepřítel se vyléčí
+the enemy will be cloned	nepřítel se zdvojí
+Your {n} ({r}) will not harm {n}.	{1} ({2}) tomuto tvorovi neublíží.
+{n} deals no direct damage.	{1} přímo nezraňuje.
+you are hovering above {n}.	vznášíš se, pod tebou je {1}.
+(You found <it|them|this> on depth {d}.)	(Nález z hloubky {1}.)
+the enemy will be flung	nepřítel odletí
+The {n} is on your finger.	Prsten máš na prstě.
+{n} is bound to your will!	{1} se podřizuje tvé vůli!
+Now <wielding|wearing> {n} instead of your {n}.	Teď máš {1a}, předtím: {2}.
+{n} is being held captive.	{1} je v zajetí.
+you expect {n} to be here.	má tu být {1}.
+you are stuck fast in {n}!	nemůžeš ven, drží tě {1}!
+you feel very confused!	cítíš velký zmatek!
+Killed by a<n|> {n} on depth {d}.	Příčina smrti: {1}, hloubka {2}.
+{n} plunges out of sight!	{1} mizí v hloubce!
+Failed(-)  Achieved(+)	Nesplněno(-)  Splněno(+)
+Killed by a<n|> {n} on depth {d}	Příčina smrti: {1}, hloubka {2}
+Killed by a reflected {n}	Příčina smrti: odražený {1}
+{t} on depth {d} with {d} gold.	{1}, hloubka {2}, zlato {3}.
+You are wearing the {n}.	Máš to na sobě.
+{n} <is|are> already labeled ({r}).	Toto písmeno už má {1} ({2}).
+Your {n} has no charges.	Vybité: {1}.
+{n} begins {r} the fallen {n}.	{1} se sklání, na zemi leží {3}.
+{n} looks very confused!	{1} vypadá velmi zmateně!
+[{r}] Hide color effects	[{1}] Bez barevných efektů
+[{r}] Show stealth range	[{1}] Zobrazit dosah hluku
+Quit and abandon game	Skončit a zahodit hru
+{t} on depth {d} with {d} gold	{1}, hloubka {2}, zlato {3}
+your {n} <was|were> not equipped.	toto nemáš nasazené: {1}.
+you are no longer <wielding|wearing> {n}.	už nemáš nasazené: {1}.
+{n} looks very confused	{1} vypadá velmi zmateně
+your {n} has recharged.	{1} je znovu {1:nabitý|nabitá|nabité|nabité}.
+Quit to title screen	Zpět na úvod
+{n} gestures ominously!	{1} hrozivě gestikuluje!
+you already know {n} <this is|these are|is|are>.	tento předmět už znáš.
+{n} <is destroyed|dies> when {n} slams into <him|her|it>	{1} hyne, když do něj narazí {2}
+{n} is frozen in place	{1} nehybně stojí
+you vomit profusely	prudce zvracíš
+{n} is stuck fast in {n}!	{1} nemůže ven, drží ho {2}!
+you zap your {n} at {n}.	používáš {1a}, cíl: {2}.
+you use your {n} to {r}.	používáš {1a}.
+Free the captive {n}?	Osvobodit zajatce ({1})?
+you are paralyzed!	nemůžeš se pohnout!
+{n}: {d}% health, asleep	{1}: {2} % zdraví, spí
+you now have {n} ({r}).	máš {1a}.
+Relabeled {n} as ({r});	Přeznačeno: {1} ({2});
+you can't apply {n}.	to se nedá použít: {1}.
+another {n} appears!	zjevuje se další tvor: {1}!
+{n} <is destroyed|dies> on impact with {n}	{1} hyne nárazem ({2})
+{n} vomits profusely	{1} prudce zvrací
+Free the captive?	Osvobodit zajatce?
+you plunge into {n}!	padáš, dole je {1}!
+Check for updates	Aktualizace
+(Your {n} must be {r}.)	(Předmět musí být připravený.)
+{t}, amulet in hand.	{1}, s amuletem.
+you now have {n} ({r})	máš {1a}
+{n} looks healthier	{1} vypadá zdravěji
+you deflect the {n}	odrážíš {1a}
+{n} incants darkly!	{1} temně zaklíná!
+{n} dies of poison.	{1} umírá na otravu.
+{n} finished {r} the {n}.	{1} skončil: {3}.
+Below you lies {t}.	Pod tebou: {1}.
+{t}, amulet in hand	{1}, s amuletem
+Already at turn {d}	Už je tah {1}
+{n} <looks|look> very confused!	{1} vypadá velmi zmateně!
+{n} looks stronger	{1} vypadá silněji
+{n} splits in two!	{1} se dělí vedví!
+your {n} corrodes!	{1} rezaví!
+{n} slams against {n}	{1} naráží ({2})
+{n} <is|are> {w}, burning, <over|through|across|in|on> {n}.	{1} hoří a {2} ({3}).
+you use your {n} {r}.	používáš {1a}.
+you are hungry< and have no food|>.	máš hlad.
+Stealth range: {d}	Dosah hluku: {1}
+Quit on depth {d}.	Předčasný konec, hloubka {1}.
+you feel {r}sick.	je ti zle.
+{n} is entranced!	{1} upadá do tranzu!
+{n} deflects the {n}	{1} odráží {2a}
+Zapping your {n}:	Používáš {1a}:
+you zap your {n}.	používáš {1a}.
+{n} is trapped <in|on> {n}.	{1} je v pasti ({2}).
+{n} is your ally.	{1} je na tvé straně.
+your {n} weakens!	{1} slábne!
+{n} is paralyzed!	{1} se nemůže pohnout!
+Quit on depth {d}	Předčasný konec, hloubka {1}
+Str: {d} Armor: {d}?	Síla: {1}  Zbroj: {2}?
+you feel {r}sick	je ti zle
+the {n} missed {n}.	vedle: {1}, cíl {2}.
+You dropped {n}.	Odkládáš {1a}.
+Your {r} will <destroy|kill|negate|strip|shatter> {n}{r}.	Tvá kouzla ho mohou zničit nebo zbavit magie.
+{n} catches fire	{1} hoří
+-- Depth: {d} --	-- Hloubka: {1} --
+Str: {d} Armor: {d}	Síla: {1}  Zbroj: {2}
+you ate the {n}.	sníš {1a}.
+inscribe: {n} "	nápis: {1} "
+{n} looks {r}sick.	{1} vypadá nemocně.
+{n} float<s|> away.	Proud odnáší {1a}.
+Game number {d}	Hra č. {1}
+Killed by a<n|> {n}	Příčina smrti: {1}
+you missed {n}	netrefíš {1a}
+{n} missed you	{1} tě netrefí
+{n} seizes you	{1} tě chytá
+{n} looks {r}sick	{1} vypadá nemocně
+{n} slows down	{1} zpomaluje
+you sense {n}.	cítíš {1a}.
+{t} on depth {d}.	{1}, hloubka {2}.
+the {n} hits {n}	{1} zasahuje {2a}
+the {n} hit {n}.	zásah: {1}, cíl {2}.
+you hear {n} <die|get destroyed>	slyšíš, jak hyne {1}
+{n} suddenly <dies|shatters>	{1} náhle hyne
+{n} engulfs {n}.	{1} pohlcuje {2a}.
+{d}% poisoned	otrava {1} %
+{t} on depth {d}	{1}, hloubka {2}
+Killed by {n}	Příčina smrti: {1}
+{n}: {d}% health	{1}: {2} % zdraví
+{n} seizes {n}!	{1} chytá {2a}!
+{n} burn<s|> up!	{1} shoří!
+{n} <is|are> {w}<, burning,|> over {n}.	{1} {2} ({3}).
+you see {n}.	vidíš {1a}.
+{n} ignore<s|> {n}.	{1} odolává ({2}).
+{n} missed {n}	{1} netrefí {2a}
+{n} hurls {n}.	{1} hází {2a}.
+<Relabeled|relabeled|R|r> {n} as ({r}).	Přeznačeno: {1} ({2}).
+{n} burns <up|to death>.	{1} shoří.
+{n} stole {n}!	{1} ti krade {2a}!
+{n} appears	{1} se zjevuje
+{t} (many)	{1} (mnohokrát)
+{n} <look|looks|feel> <very|fatally> sick	{1} vypadá nemocně
+Now <wielding|wearing> {n}.	Teď máš nasazené: {1}.
+{n} now {l}!	{1} teď {2}!
+{n} has {n}.	{1} má {2a}.
+{n} dies.	{1} umírá.
+Turn {d}/{d}	Tah {1}/{2}
+Gold: {d}	Zlato: {1}
+Saved.	Uloženo.
+{n} {v} you	{1} tě {2}
+you {v} {n}	{1} {2a}
+{n} <destroyed|killed|dispatched|defeated|destroys|kills> you	{1} tě poráží
+{n} <is|are> {w}<, burning,|> <over|through|across|in|on> {n}.	{1} {2} ({3}).
+you <destroyed|destroy> {n}	ničíš {1a}
+you <killed|dispatched|defeated|kill> {n}	porážíš {1a}
+you <see|sense|hear|find> {n}	vidíš {1a}
+the {n}	{1}
+{t} (x{d})	{1} (×{2})
+{r} ({d}%)	{1} ({2}%)
+<You are now|you are now> <wielding|wearing> {n}.	Teď máš nasazené: {1}.
+{n} <is destroyed by|dies in> {n}.	{1} hyne ({2}).
+{n} <destroyed|killed|dispatched|defeated|destroys|kills> {n}	{1} poráží {2a}
+{n} {v} {n}	{1} {2} {3a}
+<this is|these are> {n}.	Je to {1}.
+{n} {l}.	{1}: {2}.
+{n} {p}!	{1} {2}!
+{n} {p}	{1} {2}
+
+[nouns]
+you	a;ty;tebe;tebe
+your legs	p;tvé nohy
+something	n;něco
+it	n;to
+he	a;on;ho;ho
+him	a;on;ho;ho
+she	f;ona;jí;ji
+they	p;oni;jich;je
+them	p;oni;jich;je
+itself	n;se
+yourself	a;sám sebe
+rat	f;krysa;;krysu
+kobold	a;kobold;;kobolda
+jackal	a;šakal;;šakala
+eel	a;úhoř;;úhoře
+monkey	f;opice;;opici
+bloat	a;nadýmač;;nadýmače
+pit bloat	a;jámový nadýmač;;jámového nadýmače
+goblin	a;goblin;;goblina
+goblin conjurer	a;goblinský zaklínač;;goblinského zaklínače
+goblin mystic	a;goblinský mystik;;goblinského mystika
+goblin totem	m;goblinský totem
+goblin archer	a;goblinský lučištník;;goblinského lučištníka
+pink jelly	m;růžový rosol
+toad	f;ropucha;;ropuchu
+vampire bat	a;upíří netopýr;;upířího netopýra
+arrow turret	f;šípová věž
+acid mound	f;kyselinová kupa;;kyselinovou kupu
+centipede	f;stonožka;;stonožku
+ogre	a;obr;;obra
+bog monster	f;bahenní příšera;;bahenní příšeru
+ogre totem	m;obří totem
+spider	a;pavouk;;pavouka
+spark turret	f;jiskřivá věž;;jiskřivou věž
+wisp	f;bludička;;bludičku
+will-o-the-wisp	f;bludička;;bludičku
+wraith	a;přízrak;;přízrak
+zombie	f;zombie;;zombii
+troll	a;trol;;trola
+ogre shaman	a;obří šaman;;obřího šamana
+naga	f;nága;;nágu
+salamander	a;mlok;;mloka
+explosive bloat	a;výbušný nadýmač;;výbušného nadýmače
+dar blademaster	a;šermíř darů;;šermíře darů
+dar priestess	f;kněžka darů;;kněžku darů
+dar battlemage	a;bitevní mág darů;;bitevního mága darů
+acidic jelly	m;kyselý rosol
+acid jelly	m;kyselý rosol
+centaur	a;kentaur;;kentaura
+underworm	a;podzemní červ;;podzemního červa
+sentinel	a;hlídač;;hlídače
+dart turret	f;šipková věž;;šipkovou věž
+kraken	a;kraken;;krakena
+lich	a;lich;;licha
+phylactery	n;fylaktérium
+pixie	f;víla;;vílu
+phantom	a;fantom;;fantoma
+flame turret	f;ohnivá věž;;ohnivou věž
+imp	a;čertík;;čertíka
+fury	f;fúrie;;fúrii
+revenant	a;navrátilec;;navrátilce
+tentacle horror	f;chapadlová hrůza;;chapadlovou hrůzu
+golem	a;golem;;golema
+dragon	a;drak;;draka
+goblin warlord	a;goblinský vojevůdce;;goblinského vojevůdce
+black jelly	m;černý rosol
+vampire	a;upír;;upíra
+flamedancer	a;ohnivý tanečník;;ohnivého tanečníka
+spectral blade	f;přízračná čepel
+spectral sword	m;přízračný meč
+spectral image	m;přízračný obraz
+spectral clone	a;přízračný klon;;přízračného klona
+spectral hammer	n;přízračné kladivo
+spectral pike	f;přízračná píka;;přízračnou píku
+spectral axe	f;přízračná sekera;;přízračnou sekeru
+spectral weapon	f;přízračná zbraň;;přízračnou zbraň
+stone guardian	a;kamenný strážce;;kamenného strážce
+winged guardian	a;okřídlený strážce;;okřídleného strážce
+guardian spirit	a;strážný duch;;strážného ducha
+Warden of Yendor	a;Strážce Yendoru
+Yendor Warden	a;Strážce Yendoru
+mirrored totem	m;zrcadlový totem
+unicorn	a;jednorožec;;jednorožce
+ifrit	a;ifrit;;ifrita
+phoenix	a;fénix;;fénixe
+phoenix egg	n;vejce fénixe
+mangrove dryad	f;mangrovová dryáda;;mangrovovou dryádu
+mango	n;mango;manga;mango;manga;mang
+food	n;jídlo;jídla;jídlo;jídla;jídel
+ration of food	m;příděl jídla;přídělu jídla;příděl jídla;příděly jídla;přídělů jídla
+rations of food	p;příděly jídla;přídělů jídla
+scroll	m;svitek;svitku;svitek;svitky;svitků
+potion	m;lektvar;lektvaru;lektvar;lektvary;lektvarů
+wand	f;hůlka;hůlky;hůlku;hůlky;hůlek
+staff	f;hůl;hole;hůl;hole;holí
+ring	m;prsten;prstenu;prsten;prsteny;prstenů
+charm	m;talisman;talismanu;talisman;talismany;talismanů
+gold piece	m;zlatý;zlatého;zlatý;zlaté;zlatých
+Amulet of Yendor	m;Amulet Yendoru
+amulet of yendor	m;Amulet Yendoru
+lumenstone	m;světlokámen;světlokamene;světlokámen;světlokameny;světlokamenů
+door key	m;klíč ode dveří
+cage key	m;klíč od klece
+crystal orb	f;křišťálová koule;;křišťálovou kouli
+unknown item	m;neznámý předmět;;;neznámé předměty;neznámých předmětů
+dagger	f;dýka;dýky;dýku;dýky;dýk
+sword	m;meč;meče;meč;meče;mečů
+broadsword	m;široký meč;;;široké meče;širokých mečů
+whip	m;bič;biče;bič;biče;bičů
+rapier	m;rapír;rapíru;rapír;rapíry;rapírů
+flail	m;řemdih;řemdihu;řemdih;řemdihy;řemdihů
+mace	m;palcát;palcátu;palcát;palcáty;palcátů
+war hammer	n;válečné kladivo;;;válečná kladiva;válečných kladiv
+hammer	n;kladivo;;;kladiva;kladiv
+spear	n;kopí;kopí;kopí;kopí;kopí
+war pike	f;válečná píka;;válečnou píku;válečné píky;válečných pík
+axe	f;sekera;sekery;sekeru;sekery;seker
+war axe	f;válečná sekera;;válečnou sekeru;válečné sekery;válečných seker
+dart	f;šipka;šipky;šipku;šipky;šipek
+incendiary dart	f;zápalná šipka;;zápalnou šipku;zápalné šipky;zápalných šipek
+javelin	m;oštěp;oštěpu;oštěp;oštěpy;oštěpů
+leather armor	f;kožená zbroj;;koženou zbroj;kožené zbroje;kožených zbrojí
+scale mail	f;šupinová zbroj;;šupinovou zbroj
+chain mail	f;kroužková zbroj;;kroužkovou zbroj
+banded mail	f;pásová zbroj;;pásovou zbroj
+splint mail	f;lamelová zbroj;;lamelovou zbroj
+plate armor	f;plátová zbroj;;plátovou zbroj
+weapon	f;zbraň;zbraně;zbraň;zbraně;zbraní
+armor	f;zbroj;zbroje;zbroj;zbroje;zbrojí
+item	m;předmět;předmětu;předmět;předměty;předmětů
+bolt	m;výboj
+teleportation spell	n;kouzlo přemístění
+slowing spell	n;kouzlo zpomalení
+polymorph spell	n;kouzlo proměny
+negation magic	f;antimagie;;antimagii
+domination spell	n;kouzlo ovládnutí
+beckoning spell	n;kouzlo přitažení
+spell of plenty	n;kouzlo hojnosti
+invisibility magic	n;kouzlo neviditelnosti
+empowerment sorcery	n;kouzlo posílení
+lightning	m;blesk
+flame	m;plamen
+poison ray	m;jedový paprsek
+tunneling magic	n;kouzlo tunelování
+blink trajectory	f;dráha přeskoku;;dráhu přeskoku
+entrancement ray	m;paprsek tranzu
+obstruction magic	n;kouzlo překážky
+spell of discord	n;kouzlo sváru
+conjuration magic	n;kouzlo vyvolávání
+healing magic	n;kouzlo léčení
+haste spell	n;kouzlo zrychlení
+protection magic	n;kouzlo ochrany
+spiderweb	f;pavučina;;pavučinu
+spark	f;jiskra;;jiskru
+dragonfire	m;dračí oheň
+arrow	m;šíp;šípu;šíp;šípy;šípů
+poisoned dart	f;otrávená šipka;;otrávenou šipku;otrávené šipky;otrávených šipek
+growing vines	p;rostoucí úponky
+here	n;zde
+unknown terrain	m;neznámý terén
+chilly void	f;mrazivá prázdnota;;mrazivou prázdnotu
+rough granite wall	f;hrubá žulová stěna;;hrubou žulovou stěnu
+ground	f;zem
+carpet	m;koberec
+marble ground	f;mramorová podlaha;;mramorovou podlahu
+stone wall	f;kamenná stěna;;kamennou stěnu
+wooden door	p;dřevěné dveře
+open door	p;otevřené dveře
+locked iron door	p;zamčené železné dveře
+open iron door	p;otevřené železné dveře
+downward staircase	p;schody dolů
+upward staircase	p;schody nahoru
+dungeon exit	m;východ z podzemí
+crystal portal	m;křišťálový portál
+wall-mounted torch	f;nástěnná pochodeň;;nástěnnou pochodeň
+crystal formation	m;krystalický útvar
+heavy portcullis	f;těžká mříž;;těžkou mříž
+dry wooden barricade	f;suchá dřevěná zábrana;;suchou dřevěnou zábranu
+fallen torch	f;spadlá pochodeň;;spadlou pochodeň
+sputtering torch	f;prskající pochodeň
+lever	f;páka;;páku
+inactive lever	f;nečinná páka;;nečinnou páku
+marble statue	f;mramorová socha;;mramorovou sochu
+cracking statue	f;praskající socha;;praskající sochu
+stone archway	m;kamenný oblouk
+candle-lit altar	m;oltář se svíčkami
+iron cage	f;železná klec;;železnou klec
+stone pedestal	m;kamenný podstavec
+open cage	f;otevřená klec;;otevřenou klec
+locked iron cage	f;zamčená železná klec;;zamčenou železnou klec
+sealed coffin	f;zavřená rakev;;zavřenou rakev
+empty coffin	f;prázdná rakev;;prázdnou rakev
+caustic gas trap	f;past s žíravým plynem
+trap door	n;propadlo
+hole	f;díra;;díru
+paralysis trigger	f;spoušť ochromení
+inactive gas vent	m;nečinný průduch
+confusion trap	f;matoucí past
+fire trap	f;ohnivá past;;ohnivou past
+flood trap	f;záplavová past;;záplavovou past
+net trap	f;past se sítí
+alarm trap	f;past s poplachem
+gas vent	m;plynový průduch
+steam vent	m;parní průduch
+pressure plate	f;nášlapná deska;;nášlapnou desku
+inactive pressure plate	f;stlačená nášlapná deska;;stlačenou nášlapnou desku
+magical glyph	m;magický znak
+glowing glyph	m;zářící znak
+glass dewar of caustic gas	f;nádoba žíravého plynu;;nádobu žíravého plynu
+glass dewar of confusion gas	f;nádoba matoucího plynu;;nádobu matoucího plynu
+glass dewar of paralytic gas	f;nádoba ochromujícího plynu;;nádobu ochromujícího plynu
+glass dewar of methane gas	f;nádoba metanu;;nádobu metanu
+murky waters	f;kalná voda;;kalnou vodu
+shallow water	f;mělká voda;;mělkou vodu
+bog	m;močál
+chasm	f;propast
+brink of a chasm	m;okraj propasti
+edge of a chasm	m;okraj propasti
+crumbling ground	f;drolící se zem
+lava	f;láva;;lávu
+cooling lava	f;chladnoucí láva;;chladnoucí lávu
+patch of sunlight	n;místo na slunci
+patch of shadows	n;místo ve stínu
+hissing brimstone	f;syčící síra;;syčící síru
+obsidian ground	f;obsidiánová zem;;obsidiánovou zem
+rickety rope bridge	m;vratký provazový most
+plummeting bridge	m;padající most
+stone bridge	m;kamenný most
+translucent ground	f;průsvitná zem;;průsvitnou zem
+sloshing water	f;šplouchající voda;;šplouchající vodu
+grass-like fungus	f;travnatá houba;;travnatou houbu
+withered fungus	f;uvadlá houba;;uvadlou houbu
+luminescent fungus	f;svítící houba;;svítící houbu
+deadly lichen	m;smrtící lišejník
+lichen	m;lišejník
+filthy hay	n;špinavé seno
+pool of blood	f;louže krve;;louži krve
+pool of green blood	f;louže zelené krve;;louži zelené krve
+pool of purple blood	f;louže fialové krve;;louži fialové krve
+puddle of acid	f;louže kyseliny;;louži kyseliny
+puddle of vomit	f;louže zvratků;;louži zvratků
+puddle of urine	f;louže moči;;louži moči
+unicorn poop	m;jednorožčí trus
+pool of worm entrails	p;vnitřnosti červa
+pile of ashes	f;hromádka popela;;hromádku popela
+burned carpet	m;spálený koberec
+puddle of water	f;louže vody;;louži vody
+pile of bones	f;hromada kostí;;hromadu kostí
+pile of rubble	f;hromada suti;;hromadu suti
+pile of filthy effects	f;hromada špinavých věcí;;hromadu špinavých věcí
+shattered glass	p;střepy
+ectoplasmic residue	p;zbytky ektoplazmy
+sputtering embers	p;prskající uhlíky
+net	f;síť
+dense foliage	f;hustá zeleň;;hustou zeleň
+dead foliage	f;uschlá zeleň;;uschlou zeleň
+trampled foliage	f;pošlapaná zeleň;;pošlapanou zeleň
+luminescent fungal forest	m;svítící houbový les
+trampled fungal foliage	p;pošlapané houby
+green crystal	m;zelený krystal
+dissolving crystal	m;rozplývající se krystal
+sacred glyph	m;posvátný znak
+iron manacle	n;železné pouto
+blinding light	n;oslepující světlo
+red glow	f;červená záře;;červenou záři
+billowing flames	p;šlehající plameny
+sulfurous flames	p;sirné plameny
+clouds of infernal flame	p;pekelné plameny
+cloud of infernal flame	m;oblak pekelných plamenů
+cloud of burning gas	m;oblak hořícího plynu
+violent explosion	m;prudký výbuch
+flash of fire	m;záblesk ohně
+crackling flames	p;praskající plameny
+greasy flames	p;mastné plameny
+cloud of caustic gas	m;oblak žíravého plynu
+cloud of confusion gas	m;oblak matoucího plynu
+cloud of putrescence	m;oblak hniloby
+cloud of putrid smoke	m;oblak hnilobného kouře
+cloud of paralytic gas	m;oblak ochromujícího plynu
+cloud of explosive gas	m;oblak výbušného plynu
+cloud of scalding steam	m;oblak vroucí páry
+cloud of supernatural darkness	m;oblak nadpřirozené tmy
+cloud of healing spores	m;oblak léčivých výtrusů
+bloodwort stalk	m;stonek krvavce
+bloodwort pod	f;tobolka krvavce;;tobolku krvavce
+abandoned bedroll	n;opuštěné lože
+luminescent waters	f;svítící voda;;svítící vodu
+thorned vines	p;trnité úponky
+tuft of grass	m;trs trávy
+commutation altar	m;oltář výměny
+scorched altar	m;ohořelý oltář
+glowing glass pipes	p;zářící skleněné trubice
+charred glass pipes	p;ohořelé skleněné trubice
+resurrection altar	m;oltář vzkříšení
+sacrificial altar	m;obětní oltář
+sacrifice altar	m;obětní oltář
+sacrificial pit	f;obětní jáma;;obětní jámu
+demonic statue	f;socha démona;;sochu démona
+broken statue	f;rozbitá socha;;rozbitou sochu
+cracking wall	f;praskající stěna;;praskající stěnu
+darkened crystal globe	f;zhaslá křišťálová koule;;zhaslou křišťálovou kouli
+shining crystal globe	f;zářící křišťálová koule;;zářící křišťálovou kouli
+ceremonial brazier	n;obřadní ohniště
+mud floor	f;hliněná podlaha;;hliněnou podlahu
+mud-covered wall	f;stěna pokrytá hlínou;;stěnu pokrytou hlínou
+hanging animal skins	p;zavěšené zvířecí kůže
+
+[adj]
+crimson	karmínový;karmínového;karmínového|karmínový;karmínového;karmínový|karmínová;karmínové;karmínovou|karmínové;karmínového;karmínové|karmínové;karmínových;karmínové
+scarlet	šarlatový;šarlatového;šarlatového|šarlatový;šarlatového;šarlatový|šarlatová;šarlatové;šarlatovou|šarlatové;šarlatového;šarlatové|šarlatové;šarlatových;šarlatové
+orange	oranžový;oranžového;oranžového|oranžový;oranžového;oranžový|oranžová;oranžové;oranžovou|oranžové;oranžového;oranžové|oranžové;oranžových;oranžové
+yellow	žlutý;žlutého;žlutého|žlutý;žlutého;žlutý|žlutá;žluté;žlutou|žluté;žlutého;žluté|žluté;žlutých;žluté
+green	zelený;zeleného;zeleného|zelený;zeleného;zelený|zelená;zelené;zelenou|zelené;zeleného;zelené|zelené;zelených;zelené
+blue	modrý;modrého;modrého|modrý;modrého;modrý|modrá;modré;modrou|modré;modrého;modré|modré;modrých;modré
+indigo	indigový;indigového;indigového|indigový;indigového;indigový|indigová;indigové;indigovou|indigové;indigového;indigové|indigové;indigových;indigové
+violet	fialový;fialového;fialového|fialový;fialového;fialový|fialová;fialové;fialovou|fialové;fialového;fialové|fialové;fialových;fialové
+puce	hnědofialový;hnědofialového;hnědofialového|hnědofialový;hnědofialového;hnědofialový|hnědofialová;hnědofialové;hnědofialovou|hnědofialové;hnědofialového;hnědofialové|hnědofialové;hnědofialových;hnědofialové
+mauve	světle fialový;světle fialového;světle fialového|světle fialový;světle fialového;světle fialový|světle fialová;světle fialové;světle fialovou|světle fialové;světle fialového;světle fialové|světle fialové;světle fialových;světle fialové
+burgundy	vínový;vínového;vínového|vínový;vínového;vínový|vínová;vínové;vínovou|vínové;vínového;vínové|vínové;vínových;vínové
+turquoise	tyrkysový;tyrkysového;tyrkysového|tyrkysový;tyrkysového;tyrkysový|tyrkysová;tyrkysové;tyrkysovou|tyrkysové;tyrkysového;tyrkysové|tyrkysové;tyrkysových;tyrkysové
+aquamarine	akvamarínový;akvamarínového;akvamarínového|akvamarínový;akvamarínového;akvamarínový|akvamarínová;akvamarínové;akvamarínovou|akvamarínové;akvamarínového;akvamarínové|akvamarínové;akvamarínových;akvamarínové
+gray	šedý;šedého;šedého|šedý;šedého;šedý|šedá;šedé;šedou|šedé;šedého;šedé|šedé;šedých;šedé
+pink	růžový;růžového;růžového|růžový;růžového;růžový|růžová;růžové;růžovou|růžové;růžového;růžové|růžové;růžových;růžové
+white	bílý;bílého;bílého|bílý;bílého;bílý|bílá;bílé;bílou|bílé;bílého;bílé|bílé;bílých;bílé
+lavender	levandulový;levandulového;levandulového|levandulový;levandulového;levandulový|levandulová;levandulové;levandulovou|levandulové;levandulového;levandulové|levandulové;levandulových;levandulové
+tan	světle hnědý;světle hnědého;světle hnědého|světle hnědý;světle hnědého;světle hnědý|světle hnědá;světle hnědé;světle hnědou|světle hnědé;světle hnědého;světle hnědé|světle hnědé;světle hnědých;světle hnědé
+brown	hnědý;hnědého;hnědého|hnědý;hnědého;hnědý|hnědá;hnědé;hnědou|hnědé;hnědého;hnědé|hnědé;hnědých;hnědé
+cyan	azurový;azurového;azurového|azurový;azurového;azurový|azurová;azurové;azurovou|azurové;azurového;azurové|azurové;azurových;azurové
+black	černý;černého;černého|černý;černého;černý|černá;černé;černou|černé;černého;černé|černé;černých;černé
+teak	teakový;teakového;teakového|teakový;teakového;teakový|teaková;teakové;teakovou|teakové;teakového;teakové|teakové;teakových;teakové
+oak	dubový;dubového;dubového|dubový;dubového;dubový|dubová;dubové;dubovou|dubové;dubového;dubové|dubové;dubových;dubové
+redwood	sekvojový;sekvojového;sekvojového|sekvojový;sekvojového;sekvojový|sekvojová;sekvojové;sekvojovou|sekvojové;sekvojového;sekvojové|sekvojové;sekvojových;sekvojové
+rowan	jeřabinový;jeřabinového;jeřabinového|jeřabinový;jeřabinového;jeřabinový|jeřabinová;jeřabinové;jeřabinovou|jeřabinové;jeřabinového;jeřabinové|jeřabinové;jeřabinových;jeřabinové
+willow	vrbový;vrbového;vrbového|vrbový;vrbového;vrbový|vrbová;vrbové;vrbovou|vrbové;vrbového;vrbové|vrbové;vrbových;vrbové
+mahogany	mahagonový;mahagonového;mahagonového|mahagonový;mahagonového;mahagonový|mahagonová;mahagonové;mahagonovou|mahagonové;mahagonového;mahagonové|mahagonové;mahagonových;mahagonové
+pinewood	borový;borového;borového|borový;borového;borový|borová;borové;borovou|borové;borového;borové|borové;borových;borové
+maple	javorový;javorového;javorového|javorový;javorového;javorový|javorová;javorové;javorovou|javorové;javorového;javorové|javorové;javorových;javorové
+bamboo	bambusový;bambusového;bambusového|bambusový;bambusového;bambusový|bambusová;bambusové;bambusovou|bambusové;bambusového;bambusové|bambusové;bambusových;bambusové
+ironwood	habrový;habrového;habrového|habrový;habrového;habrový|habrová;habrové;habrovou|habrové;habrového;habrové|habrové;habrových;habrové
+pearwood	hrušňový;hrušňového;hrušňového|hrušňový;hrušňového;hrušňový|hrušňová;hrušňové;hrušňovou|hrušňové;hrušňového;hrušňové|hrušňové;hrušňových;hrušňové
+birch	březový;březového;březového|březový;březového;březový|březová;březové;březovou|březové;březového;březové|březové;březových;březové
+cherry	třešňový;třešňového;třešňového|třešňový;třešňového;třešňový|třešňová;třešňové;třešňovou|třešňové;třešňového;třešňové|třešňové;třešňových;třešňové
+eucalyptus	eukalyptový;eukalyptového;eukalyptového|eukalyptový;eukalyptového;eukalyptový|eukalyptová;eukalyptové;eukalyptovou|eukalyptové;eukalyptového;eukalyptové|eukalyptové;eukalyptových;eukalyptové
+walnut	ořechový;ořechového;ořechového|ořechový;ořechového;ořechový|ořechová;ořechové;ořechovou|ořechové;ořechového;ořechové|ořechové;ořechových;ořechové
+cedar	cedrový;cedrového;cedrového|cedrový;cedrového;cedrový|cedrová;cedrové;cedrovou|cedrové;cedrového;cedrové|cedrové;cedrových;cedrové
+rosewood	palisandrový;palisandrového;palisandrového|palisandrový;palisandrového;palisandrový|palisandrová;palisandrové;palisandrovou|palisandrové;palisandrového;palisandrové|palisandrové;palisandrových;palisandrové
+yew	tisový;tisového;tisového|tisový;tisového;tisový|tisová;tisové;tisovou|tisové;tisového;tisové|tisové;tisových;tisové
+sandalwood	santalový;santalového;santalového|santalový;santalového;santalový|santalová;santalové;santalovou|santalové;santalového;santalové|santalové;santalových;santalové
+hickory	hikorový;hikorového;hikorového|hikorový;hikorového;hikorový|hikorová;hikorové;hikorovou|hikorové;hikorového;hikorové|hikorové;hikorových;hikorové
+hemlock	jedlovcový;jedlovcového;jedlovcového|jedlovcový;jedlovcového;jedlovcový|jedlovcová;jedlovcové;jedlovcovou|jedlovcové;jedlovcového;jedlovcové|jedlovcové;jedlovcových;jedlovcové
+bronze	bronzový;bronzového;bronzového|bronzový;bronzového;bronzový|bronzová;bronzové;bronzovou|bronzové;bronzového;bronzové|bronzové;bronzových;bronzové
+steel	ocelový;ocelového;ocelového|ocelový;ocelového;ocelový|ocelová;ocelové;ocelovou|ocelové;ocelového;ocelové|ocelové;ocelových;ocelové
+brass	mosazný;mosazného;mosazného|mosazný;mosazného;mosazný|mosazná;mosazné;mosaznou|mosazné;mosazného;mosazné|mosazné;mosazných;mosazné
+pewter	cínový;cínového;cínového|cínový;cínového;cínový|cínová;cínové;cínovou|cínové;cínového;cínové|cínové;cínových;cínové
+nickel	niklový;niklového;niklového|niklový;niklového;niklový|niklová;niklové;niklovou|niklové;niklového;niklové|niklové;niklových;niklové
+copper	měděný;měděného;měděného|měděný;měděného;měděný|měděná;měděné;měděnou|měděné;měděného;měděné|měděné;měděných;měděné
+aluminum	hliníkový;hliníkového;hliníkového|hliníkový;hliníkového;hliníkový|hliníková;hliníkové;hliníkovou|hliníkové;hliníkového;hliníkové|hliníkové;hliníkových;hliníkové
+tungsten	wolframový;wolframového;wolframového|wolframový;wolframového;wolframový|wolframová;wolframové;wolframovou|wolframové;wolframového;wolframové|wolframové;wolframových;wolframové
+titanium	titanový;titanového;titanového|titanový;titanového;titanový|titanová;titanové;titanovou|titanové;titanového;titanové|titanové;titanových;titanové
+cobalt	kobaltový;kobaltového;kobaltového|kobaltový;kobaltového;kobaltový|kobaltová;kobaltové;kobaltovou|kobaltové;kobaltového;kobaltové|kobaltové;kobaltových;kobaltové
+chromium	chromový;chromového;chromového|chromový;chromového;chromový|chromová;chromové;chromovou|chromové;chromového;chromové|chromové;chromových;chromové
+silver	stříbrný;stříbrného;stříbrného|stříbrný;stříbrného;stříbrný|stříbrná;stříbrné;stříbrnou|stříbrné;stříbrného;stříbrné|stříbrné;stříbrných;stříbrné
+diamond	diamantový;diamantového;diamantového|diamantový;diamantového;diamantový|diamantová;diamantové;diamantovou|diamantové;diamantového;diamantové|diamantové;diamantových;diamantové
+opal	opálový;opálového;opálového|opálový;opálového;opálový|opálová;opálové;opálovou|opálové;opálového;opálové|opálové;opálových;opálové
+garnet	granátový;granátového;granátového|granátový;granátového;granátový|granátová;granátové;granátovou|granátové;granátového;granátové|granátové;granátových;granátové
+ruby	rubínový;rubínového;rubínového|rubínový;rubínového;rubínový|rubínová;rubínové;rubínovou|rubínové;rubínového;rubínové|rubínové;rubínových;rubínové
+amethyst	ametystový;ametystového;ametystového|ametystový;ametystového;ametystový|ametystová;ametystové;ametystovou|ametystové;ametystového;ametystové|ametystové;ametystových;ametystové
+topaz	topazový;topazového;topazového|topazový;topazového;topazový|topazová;topazové;topazovou|topazové;topazového;topazové|topazové;topazových;topazové
+onyx	onyxový;onyxového;onyxového|onyxový;onyxového;onyxový|onyxová;onyxové;onyxovou|onyxové;onyxového;onyxové|onyxové;onyxových;onyxové
+tourmaline	turmalínový;turmalínového;turmalínového|turmalínový;turmalínového;turmalínový|turmalínová;turmalínové;turmalínovou|turmalínové;turmalínového;turmalínové|turmalínové;turmalínových;turmalínové
+sapphire	safírový;safírového;safírového|safírový;safírového;safírový|safírová;safírové;safírovou|safírové;safírového;safírové|safírové;safírových;safírové
+obsidian	obsidiánový;obsidiánového;obsidiánového|obsidiánový;obsidiánového;obsidiánový|obsidiánová;obsidiánové;obsidiánovou|obsidiánové;obsidiánového;obsidiánové|obsidiánové;obsidiánových;obsidiánové
+malachite	malachitový;malachitového;malachitového|malachitový;malachitového;malachitový|malachitová;malachitové;malachitovou|malachitové;malachitového;malachitové|malachitové;malachitových;malachitové
+emerald	smaragdový;smaragdového;smaragdového|smaragdový;smaragdového;smaragdový|smaragdová;smaragdové;smaragdovou|smaragdové;smaragdového;smaragdové|smaragdové;smaragdových;smaragdové
+jade	nefritový;nefritového;nefritového|nefritový;nefritového;nefritový|nefritová;nefritové;nefritovou|nefritové;nefritového;nefritové|nefritové;nefritových;nefritové
+alexandrite	alexandritový;alexandritového;alexandritového|alexandritový;alexandritového;alexandritový|alexandritová;alexandritové;alexandritovou|alexandritové;alexandritového;alexandritové|alexandritové;alexandritových;alexandritové
+agate	achátový;achátového;achátového|achátový;achátového;achátový|achátová;achátové;achátovou|achátové;achátového;achátové|achátové;achátových;achátové
+bloodstone	heliotropový;heliotropového;heliotropového|heliotropový;heliotropového;heliotropový|heliotropová;heliotropové;heliotropovou|heliotropové;heliotropového;heliotropové|heliotropové;heliotropových;heliotropové
+jasper	jaspisový;jaspisového;jaspisového|jaspisový;jaspisového;jaspisový|jaspisová;jaspisové;jaspisovou|jaspisové;jaspisového;jaspisové|jaspisové;jaspisových;jaspisové
+explosive	výbušný;výbušného;výbušného|výbušný;výbušného;výbušný|výbušná;výbušné;výbušnou|výbušné;výbušného;výbušné|výbušné;výbušných;výbušné
+infested	zamořený;zamořeného;zamořeného|zamořený;zamořeného;zamořený|zamořená;zamořené;zamořenou|zamořené;zamořeného;zamořené|zamořené;zamořených;zamořené
+agile	mrštný;mrštného;mrštného|mrštný;mrštného;mrštný|mrštná;mrštné;mrštnou|mrštné;mrštného;mrštné|mrštné;mrštných;mrštné
+juggernaut	obrněný;obrněného;obrněného|obrněný;obrněného;obrněný|obrněná;obrněné;obrněnou|obrněné;obrněného;obrněné|obrněné;obrněných;obrněné
+grappling	chapadlový;chapadlového;chapadlového|chapadlový;chapadlového;chapadlový|chapadlová;chapadlové;chapadlovou|chapadlové;chapadlového;chapadlové|chapadlové;chapadlových;chapadlové
+vampiric	upíří;upířího;upířího|upíří;upířího;upíří|upíří|upíří;upířího;upíří|upíří;upířích;upíří
+toxic	jedovatý;jedovatého;jedovatého|jedovatý;jedovatého;jedovatý|jedovatá;jedovaté;jedovatou|jedovaté;jedovatého;jedovaté|jedovaté;jedovatých;jedovaté
+reflective	zrcadlový;zrcadlového;zrcadlového|zrcadlový;zrcadlového;zrcadlový|zrcadlová;zrcadlové;zrcadlovou|zrcadlové;zrcadlového;zrcadlové|zrcadlové;zrcadlových;zrcadlové
+spectral	přízračný;přízračného;přízračného|přízračný;přízračného;přízračný|přízračná;přízračné;přízračnou|přízračné;přízračného;přízračné|přízračné;přízračných;přízračné
+another	další;dalšího;dalšího|další;dalšího;další|další|další;dalšího;další|další;dalších;další
+your	spojenecký;spojeneckého;spojeneckého|spojenecký;spojeneckého;spojenecký|spojenecká;spojenecké;spojeneckou|spojenecké;spojeneckého;spojenecké|spojenecké;spojeneckých;spojenecké
+
+[kinds]
+life	života
+strength	síly
+telepathy	telepatie
+levitation	vznášení
+detect magic	odhalení magie
+speed	rychlosti
+haste self	zrychlení
+fire immunity	ohnivzdornosti
+invisibility	neviditelnosti
+caustic gas	žíravého plynu
+paralysis	ochromení
+hallucination	halucinací
+confusion	zmatení
+incineration	spálení
+darkness	tmy
+descent	sestupu
+creeping death	plíživé smrti
+enchanting	očarování
+identify	rozpoznání
+teleportation	přemístění
+remove curse	zrušení kletby
+recharging	nabití
+protect armor	ochrany zbroje
+protect weapon	ochrany zbraně
+sanctuary	útočiště
+sanctity	posvátnosti
+magic mapping	magické mapy
+negation	antimagie
+shattering	rozbití
+discord	sváru
+aggravate monsters	rozzuření příšer
+summon monsters	přivolání příšer
+slowness	zpomalení
+polymorphism	proměny
+polymorph	proměny
+domination	ovládnutí
+beckoning	přitažení
+plenty	hojnosti
+empowerment	posílení
+health	zdraví
+protection	ochrany
+haste	zrychlení
+guardian	strážce
+fear immunity	nebojácnosti
+quietus	utišení
+multiplicity	mnohosti
+slowing	zpomalení
+force	odhození
+slaying	zabíjení
+mercy	milosrdenství
+mutuality	vzájemnosti
+absorption	pohlcení
+reprisal	odplaty
+immunity	imunity
+reflection	odrazu
+respiration	dýchání
+dampening	tlumení
+burden	břemene
+vulnerability	zranitelnosti
+immolation	vzplanutí
+lightning	blesku
+firebolt	ohně
+fire	ohně
+poison	jedu
+tunneling	tunelování
+blinking	přeskoku
+entrancement	tranzu
+obstruction	překážky
+conjuration	vyvolávání
+healing	léčení
+clairvoyance	jasnozření
+stealth	nenápadnosti
+regeneration	regenerace
+transference	přenosu
+light	světla
+awareness	ostražitosti
+wisdom	moudrosti
+reaping	žně
+
+[verbs]
+hit	zasahuješ
+punch	udeříš pěstí
+hits	zasahuje
+scratches	škrábe
+bites	kouše
+clubs	mlátí
+bashes	tluče
+claws	drápe
+mauls	trhá
+shocks	omračuje proudem
+tweaks	štípe
+punches	tluče pěstí
+bumps	strká
+cuts	řeže
+stabs	bodá
+skewers	probodává
+thumps	buší
+whacks	tluče
+wallops	mlátí
+slaps	fackuje
+kicks	kope
+smears	maže slizem
+slimes	obaluje slizem
+drenches	polévá
+slams	sráží
+nips	štípe
+drains	vysává
+shoots	ostřeluje
+burns	pálí
+douses	polévá
+pricks	píchá
+stings	bodá
+cudgels	mlátí
+batters	bije
+squeezes	mačká
+strangles	škrtí
+crushes	drtí
+scorches	sežehává
+clutches	svírá
+bludgeons	mlátí
+pummels	mlátí
+tail-whips	šlehá ocasem
+lashes	šlehá
+grazes	škrábne
+slices	řeže
+slashes	seká
+smites	drtí
+touches	dotykem zraňuje
+pokes	šťouchá
+drubs	mlátí
+fustigates	mlátí
+castigates	trestá
+backhands	fackuje
+buries its fangs in	kouše
+buries his fangs in	kouše
+buries her fangs in	kouše
+singes	ožehává
+immolates	spaluje
+nicks	řízne
+strikes	udeří
+gores	nabodává
+lacerates	drásá
+pecks	klove
+thrashes	mlátí
+
+[words]
+embedded	je ve stěně
+trapped	je v pasti
+shackled in place	je v okovech
+frozen in place	nehybně stojí
+entangled	je v zajetí sítě
+hovering	se vznáší
+flying	letí
+gliding	klouže
+drifting	pluje
+swimming	plave
+struggling	se topí
+suspended in mid-air	visí ve vzduchu
+staggering	se potácí
+lying	leží
+resting	stojí
+sleeping	spí
+wandering	se potuluje
+standing	stojí
+fleeing	prchá
+charging	útočí
+following you	jde za tebou
+enclosed	je uvnitř
+
+[phrases]
+casts a teleport spell	sesílá kouzlo přemístění
+casts a slowing spell	sesílá kouzlo zpomalení
+casts a polymorphism spell	sesílá kouzlo proměny
+casts a negation spell	sesílá antimagii
+casts a domination spell	sesílá kouzlo ovládnutí
+casts a beckoning spell	sesílá kouzlo přitažení
+casts a spell of plenty	sesílá kouzlo hojnosti
+casts invisibility magic	sesílá kouzlo neviditelnosti
+casts empowerment	sesílá kouzlo posílení
+casts lightning	metá blesk
+casts a gout of flame	chrlí plamen
+casts a poison ray	sesílá jedový paprsek
+casts tunneling	magicky hloubí tunel
+blinks	přeskakuje
+casts entrancement	sesílá kouzlo tranzu
+casts obstruction	sesílá kouzlo překážky
+casts a spell of discord	sesílá kouzlo sváru
+casts a conjuration bolt	sesílá kouzlo vyvolávání
+casts healing	sesílá kouzlo léčení
+casts a haste spell	sesílá kouzlo zrychlení
+casts protection	sesílá kouzlo ochrany
+launches a sticky web	vystřeluje lepkavou pavučinu
+shoots a spark	vystřeluje jiskru
+breathes a gout of white-hot flame	chrlí bílý žhavý plamen
+shoots an arrow	střílí šíp
+fires a dart	střílí šipku
+releases carnivorous vines into the ground	vypouští do země masožravé úponky
+whips	šlehá bičem
+attacks quickly	útočí rychle
+attacks slowly	útočí pomalu
+moves quickly	pohybuje se rychle
+moves slowly	pohybuje se pomalu
+does not regenerate	neuzdravuje se
+regenerates quickly	rychle se uzdravuje
+has a rare mutation	má vzácnou mutaci
+can teleport other creatures	umí přemístit jiné tvory
+can slow <his|her|its> enemies	umí zpomalit nepřátele
+can polymorph other creatures	umí proměnit jiné tvory
+can cast negation	umí antimagii
+can dominate other creatures	umí ovládnout jiné tvory
+can cast beckoning	umí přitáhnout jiné tvory
+can duplicate other creatures	umí zdvojit jiné tvory
+can turn creatures invisible	umí zneviditelnit tvory
+can cast empowerment	umí posílit jiné tvory
+can hurl lightning bolts	umí metat blesky
+can hurl gouts of flame	umí chrlit plameny
+can cast poisonous bolts	umí sesílat jed
+can tunnel	umí hloubit tunely
+can blink	umí přeskakovat
+can cast entrancement	umí uvést do tranzu
+can cast obstruction	umí vytvořit překážku
+can cast discord	umí zasít svár
+can cast conjuration	umí vyvolávat
+can heal <his|her|its> allies	umí léčit spojence
+can haste <his|her|its> allies	umí zrychlit spojence
+can cast protection	umí chránit
+can launch sticky webs	umí střílet pavučiny
+can throw sparks of lightning	umí metat jiskry
+can breathe gouts of white-hot flame	umí chrlit bílé žhavé plameny
+attacks from a distance	útočí z dálky
+fires strength-sapping darts	střílí šipky, které berou sílu
+conjures carnivorous vines	vyvolává masožravé úponky
+wields a whip	bojuje bičem
+is invisible	je neviditelný tvor
+is an inanimate object	je neživý předmět
+cannot move	nemůže se hýbat
+flees at low health	při nízkém zdraví prchá
+corrodes weapons when hit	při zásahu leptá zbraně
+is immune to weapon damage	zbraně mu neublíží
+flies	létá
+moves erratically	pohybuje se zmateně
+is immune to fire	oheň mu neublíží
+cannot be entangled	nezaplete se do sítě
+can reflect magic spells	umí odrážet kouzla
+never sleeps	nikdy nespí
+burns unceasingly	neustále hoří
+is invulnerable	je nezranitelný tvor
+is at home in water	ve vodě je doma
+cannot venture onto dry land	nemůže na souš
+submerges	potápí se
+keeps <his|her|its> distance	drží si odstup
+is animated purely by magic	oživuje ho jen magie
+moves only when activated	hýbe se jen po spuštění
+can induce hallucinations	umí vyvolat halucinace
+can steal items	umí krást předměty
+lights enemies on fire when <he|she|it> hits	zásahem zapaluje nepřátele
+can possess <his|her|its> summoned allies	umí vstoupit do přivolaných spojenců
+corrodes armor when <he|she|it> hits	zásahem leptá zbroj
+can summon allies	umí přivolat spojence
+immobilizes <his|her|its> prey	znehybňuje kořist
+injects poison when <he|she|it> hits	zásahem otráví
+divides in two when struck	po zásahu se dělí vedví
+dies when <he|she|it> attacks	útokem umírá
+recovers health when <he|she|it> inflicts damage	léčí se způsobeným zraněním
+saps strength when <he|she|it> inflicts damage	zásahem bere sílu
+attacks up to two opponents in a line	útočí až na dva soupeře v řadě
+attacks all adjacent opponents at once	útočí na všechny sousedy najednou
+attacks with a whip	útočí bičem
+pushes opponents backward when <he|she|it> hits	zásahem odstrkuje soupeře
+avoids attacking in corridors in a group	ve skupině se vyhýbá boji v chodbách
+reflects magic spells back at the caster	odráží kouzla zpět na původce
+is telepathically bonded with you	spojují vás myšlenky
+has been immobilized	nemůže se hýbat
+is currently holding <his|her|its> prey immobile	právě drží kořist
+is submerged	je pod hladinou
+is anchored to reality by <his|her|its> summoner	ke skutečnosti ho váže ten, kdo ho přivolal
+is marked for demonic sacrifice	má znak démonické oběti
+
+[tails]
+ (unknown runic)	 (neznámá runa)
+ (used {d} times)	 (použito {1}krát)
+ (used twice)	 (použito dvakrát)
+ (used once)	 (použito jednou)
+ from depth {d}	 z hloubky {1}
+ (in hand)	 (v ruce)
+ entitled 	 –
+ (ready)	 (připraveno)
+ called 	 –
+ (worn)	 (nosíš)
+
+[clauses]
+ with a vicious lunge attack	 zuřivým výpadem
+ while you are paralyzed	, dokud se nemůžeš hýbat
+ while <he|she|it> is paralyzed	, dokud je v ochromení
+ but does no damage	, ale bez zranění
+, catching <him|her|it|you> unaware	 z nestřežené strany
+ while <{n} dangles|you dangle> helplessly	, dokud bezmocně visí
+ but do no damage	, ale bez zranění
+ in <his|her|its|your> sleep	 ve spánku

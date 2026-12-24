@@ -9,11 +9,12 @@ e-readers with firmware 6.x. Tested on the Verse Pro (PB634).
 **Control:** tap a place to walk there or a monster to attack it, hold a finger to see what is there.
 Explore, Rest, Search, Stairs (walks to the way down), Pack, Throw, Map and Menu are on the bar. Page buttons
 switch between the close view and the whole level, Back closes a window, Home saves and quits.
+Everything with a rounded frame is a button.
 
 **Dangers without colours:** lava is black with white waves, fire black with a white flame, a chasm dark with
 light dots, a known trap has a black frame and gas is hatched.
 
-**Languages:** English and Slovak. The first start follows the language of the reader; Menu > Language changes it.
+**Languages:** English, Czech, French, German, Slovak and Spanish. The first start follows the language of the reader; Menu > Language changes it.
 Another language is one text file, see `docs/translating.md`.
 
 **Updates:** Menu > Check for updates looks at the releases on GitHub (only then, never by itself), downloads

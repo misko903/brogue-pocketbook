@@ -1230,8 +1230,8 @@ Saved.	Uložené.
 you {v} {n}	{1} {2a}
 {n} <destroyed|killed|dispatched|defeated|destroys|kills> you	{1} ťa poráža
 {n} <is|are> {w}<, burning,|> <over|through|across|in|on> {n}.	{1} {2} ({3}).
-you <destroyed|destroy> {n}	{1} je {1:zničený|zničená|zničené|zničené}
-you <killed|dispatched|defeated|kill> {n}	{1} je po smrti
+you <destroyed|destroy> {n}	ničíš {1a}
+you <killed|dispatched|defeated|kill> {n}	porážaš {1a}
 you <see|sense|hear|find> {n}	vidíš {1a}
 the {n}	{1}
 {t} (x{d})	{1} (×{2})

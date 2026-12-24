@@ -56,6 +56,22 @@ int main(int argc, char **argv) {
     CHECK(l.shown.w * l.cellW > 1000);
     CHECK(tapAt(&l, 500, l.buttons.y + 5).kind == TAP_OUTSIDE);
     CHECK(tapAt(&l, 500, l.map.y + 2).kind == TAP_OUTSIDE);
+
+    // buttons in it have frames beside each other, and a touch anywhere in a frame presses that button
+    s.gridButtonCount = 3;
+    for (int i = 0; i < 3; i++) s.gridButtons[i] = (GridButton){41, 6 + i * 2 - i / 2, 30};
+    layoutScreen(&s, 1072, 1448, &l);
+    CHECK(l.gridButtonCount == 3);
+    for (int i = 0; i < l.gridButtonCount; i++) {
+        const Rect r = buttonFrame(&l, i);
+        CHECK(r.x >= 0 && r.x + r.w <= 1072 && r.h > l.cellH * 3 / 4);
+        for (int k = 0; k < 4; k++) {
+            const Tap t = tapAt(&l, k & 1 ? r.x + r.w - 2 : r.x + 1, k & 2 ? r.y + r.h - 2 : r.y + 1);
+            CHECK(t.kind == TAP_CELL && t.y == l.gridButtons[i].y && t.x >= l.gridButtons[i].x && t.x < l.gridButtons[i].x + l.gridButtons[i].w);
+        }
+        if (i) { const Rect p = buttonFrame(&l, i - 1); CHECK(p.y + p.h <= r.y); }
+    }
+    s.gridButtonCount = 0;
     for (int y = 0; y < GRID_H; y++) for (int x = 0; x < GRID_W; x++) s.cells[y][x].window = true;
     layoutScreen(&s, 1072, 1448, &l);
     CHECK(l.shown.w == GRID_W && l.shown.h == GRID_H && l.originX >= 0);

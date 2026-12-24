@@ -1,0 +1,1911 @@
+# Français
+# See docs/translating.md. A tab stands between the English text and its translation.
+
+[text]
+Pure Mage	Mage pur
+Ascend without using a weapon.	Remontez à la surface sans utiliser d'arme.
+Pure Warrior	Guerrier pur
+Ascend without using a staff, wand or charm.	Remontez à la surface sans utiliser de bâton, de baguette ni de talisman.
+Companion	Compagnon
+Explore 13 new depths with an ally.	Explorez 13 nouvelles profondeurs avec un allié.
+Specialist	Spécialiste
+Enchant an item to +16.	Améliorez un objet jusqu'à +16.
+Jellymancer	Dompteur de gelées
+Obtain 90 jelly allies simultaneously.	Possédez 90 gelées alliées en même temps.
+Dragonslayer	Tueur de dragon
+Slay a dragon with a melee attack.	Tuez un dragon au corps à corps.
+Paladin	Paladin
+Ascend without attacking an unaware or fleeing creature.	Remontez sans attaquer de créature qui fuit ou ne se méfie pas.
+Untempted	Incorruptible
+Ascend without picking up gold.	Remontez à la surface sans ramasser d'or.
+Mirror Image	Image miroir
+Clone yourself.	Clonez-vous.
+Esoteric	Ésotériste
+Teach an allied kraken to fly.	Apprenez à voler à un kraken allié.
+An alien energy permeates the area. The Amulet of Yendor must be nearby!	Une énergie étrangère imprègne ces lieux. L'Amulette de Yendor doit être proche !
+An overwhelming sense of peace and tranquility settles upon you.	Un immense sentiment de paix et de calme vous envahit.
+A swirling elixir that will instantly heal you, cure you of ailments, and permanently increase your maximum health.	Cet élixir tourbillonnant vous soigne aussitôt, chasse vos maux et augmente à jamais votre santé maximale.
+This powerful medicine will course through your muscles, permanently increasing your strength by one point.	Ce puissant remède parcourt vos muscles et augmente à jamais votre force d'un point.
+This mysterious liquid will attune your mind to the psychic signature of distant creatures. Its effects will not reveal inanimate objects, such as totems, turrets and traps.	Ce liquide mystérieux accorde votre esprit aux pensées des créatures lointaines. Il ne révèle pas les choses sans vie, comme les totems, les tourelles et les pièges.
+This curious liquid will cause you to hover in the air, able to drift effortlessly over lava, water, chasms and traps. Flames, gases and spiderwebs fill the air, and cannot be bypassed while airborne. Creatures that dwell in water or mud will be unable to attack you while you levitate.	Ce liquide étrange vous soulève dans les airs : vous survolez sans peine la lave, l'eau, les gouffres et les pièges. Les flammes, les gaz et les toiles remplissent l'air et ne s'évitent pas. Les créatures de l'eau ou de la boue ne peuvent pas vous atteindre.
+This mysterious brew will sensitize your mind to the radiance of magic. Items imbued with helpful enchantments will be marked with a full sigil; items corrupted by curses or designed to bring misfortune upon the bearer will be marked with a hollow sigil. The Amulet of Yendor will be revealed by its unique aura.	Cette boisson mystérieuse rend votre esprit sensible à l'éclat de la magie. Les objets bénéfiques portent un signe plein, les objets maudits et nuisibles un signe vide. L'Amulette de Yendor se trahit par son aura unique.
+Quaffing the contents of this flask will enable you to move at blinding speed for several minutes.	En buvant cette fiole, vous vous déplacerez à toute allure pendant quelques minutes.
+This potion will render you impervious to heat and permit you to wander through fire and lava and ignore otherwise deadly bolts of flame. It will not guard against the concussive impact of an explosion, however.	Cette potion vous protège de la chaleur. Vous pouvez traverser le feu et la lave et ignorer les flammes mortelles. Elle ne protège pas du souffle des explosions.
+Drinking this potion will render you temporarily invisible. Enemies more than two spaces away will be unable to track you.	Cette potion vous rend invisible pour un temps. Les ennemis à plus de deux cases ne peuvent pas vous suivre.
+Uncorking or shattering this pressurized glass will cause its contents to explode into a deadly cloud of caustic purple gas. You might choose to fling this potion at distant enemies instead of uncorking it by hand.	Ouverte ou brisée, cette fiole sous pression libère un nuage mortel de gaz violet corrosif. Mieux vaut la lancer sur des ennemis lointains que l'ouvrir en main.
+Upon exposure to open air, the liquid in this flask will vaporize into a numbing pink haze. Anyone who inhales the cloud will be paralyzed instantly, unable to move for some time after the cloud dissipates. This item can be thrown at distant enemies to catch them within the effect of the gas.	À l'air, ce liquide se change en brume rose engourdissante. Qui la respire reste paralysé, même un peu après la dissipation du nuage. La fiole peut se lancer sur des ennemis lointains.
+This flask contains a vicious and long-lasting hallucinogen. Under its dazzling effect, you will wander through a rainbow wonderland, unable to discern the form of any creatures or items you see.	Cette fiole contient un hallucinogène puissant et durable. Vous errerez dans un monde arc-en-ciel sans reconnaître ni créatures ni objets.
+This unstable chemical will quickly vaporize into a glittering cloud upon contact with open air, causing any creature that inhales it to lose control of the direction of its movements until the effect wears off (although its ability to aim projectile attacks will not be affected). Its vertiginous intoxication can cause creatures and adventurers to careen into one another or into chasms or lava pits, so extreme care should be taken when under its effect. Its contents can be weaponized by throwing the flask at distant enemies.	Cette substance instable s'évapore vite en un nuage scintillant. Qui la respire ne contrôle plus ses pas tant que l'effet dure (viser à distance reste possible). L'ivresse peut jeter créatures et aventuriers les uns contre les autres, dans un gouffre ou dans la lave : soyez très prudent. Lancée sur des ennemis lointains, elle sert d'arme.
+This flask contains an unstable compound which will burst violently into flame upon exposure to open air. You might throw the flask at distant enemies -- or into a deep lake, to cleanse the cavern with scalding steam.	Cette fiole contient une substance instable qui s'enflamme violemment à l'air. Lancez-la sur des ennemis lointains, ou dans un lac profond pour nettoyer la caverne à la vapeur brûlante.
+Drinking this potion will plunge you into darkness. At first, you will be completely blind to anything not illuminated by an independent light source, but over time your vision will regain its former strength. Throwing the potion will create a cloud of supernatural darkness, and enemies will have difficulty seeing or following you if you take refuge under its cover.	Cette potion vous plonge dans l'obscurité. Vous ne verrez d'abord que ce qui est éclairé par sa propre lumière, puis la vue reviendra. Lancée, elle crée un nuage de ténèbres surnaturelles où les ennemis vous voient et vous suivent difficilement.
+When this flask is uncorked by hand or shattered by being thrown, the fog that seeps out will temporarily cause the ground in the vicinity to vanish.	Ouverte ou brisée, cette fiole libère un brouillard qui fait disparaître le sol alentour pour un temps.
+When the cork is popped or the flask is thrown, tiny spores will spill across the ground and begin to grow a deadly lichen. Anything that touches the lichen will be poisoned by its clinging tendrils, and the lichen will slowly grow to fill the area. Fire will purge the infestation.	Ouverte ou lancée, elle répand de minuscules spores d'où pousse un lichen mortel. Ses filaments collants empoisonnent quiconque le touche, et il envahit lentement les environs. Le feu le détruit.
+This ancient enchanting sorcery will imbue a single item with a powerful and permanent magical charge. A staff will increase in power and in number of charges; a weapon will inflict more damage and find its mark more easily; a suit of armor will deflect attacks more often; the magic of a ring will intensify; and a wand will gain expendable charges in the least amount that such a wand can be found with. Weapons and armor will also require less strength to use, and any curses on the item will be lifted.	Cet enchantement ancien donne à un objet une magie puissante et durable. Un bâton devient plus fort et gagne des charges, une arme blesse plus et touche mieux, une armure dévie plus de coups, un anneau se renforce et une baguette gagne des charges. Armes et armures demandent aussi moins de force, et toute malédiction disparaît.
+This scrying magic will permanently reveal all of the secrets of a single item.	Ce sort de divination révèle à jamais tous les secrets d'un objet.
+This escape spell will instantly relocate you to a random location on the dungeon level. It can be used to escape a dangerous situation with luck. The unlucky reader might find himself in an even more dangerous place.	Ce sort de fuite vous téléporte aussitôt au hasard dans ce niveau. Avec de la chance, vous échappez au danger ; sinon, vous tombez de mal en pis.
+This redemption spell will instantly strip from the reader's weapon, armor, rings and carried items any evil enchantments that might prevent the wearer from removing them.	Ce sort rédempteur chasse aussitôt de vos armes, armures, anneaux et objets portés tous les maléfices qui empêcheraient de les retirer.
+The power bound up in this parchment will instantly recharge all of your staffs and charms.	Le pouvoir lié à ce parchemin recharge aussitôt tous vos bâtons et talismans.
+This ceremonial shielding magic will permanently proof your equipped armor against degradation by acid and remove any curses on it.	Ce rituel protège à jamais l'armure portée contre l'acide et lève toute malédiction.
+This ceremonial shielding magic will permanently proof your equipped weapon against degradation by acid and remove any curses on it.	Ce rituel protège à jamais l'arme en main contre l'acide et lève toute malédiction.
+This protection rite will imbue the area with powerful warding glyphs, when released over plain ground. Monsters will not willingly set foot on the affected area.	Ce rite protecteur couvre le sol alentour de puissants sceaux. Aucun monstre n'y pose le pied de son plein gré.
+This powerful scouting magic will etch a purple-hued image of crystal clarity into your memory, alerting you to the precise layout of the level and revealing all traps, secret doors and hidden levers.	Ce puissant sort d'exploration grave dans votre mémoire une image violette parfaitement nette. Elle montre le plan exact du niveau et révèle pièges, portes secrètes et leviers cachés.
+When this powerful anti-magic is released, all creatures (including yourself) and all items lying on the ground within your field of view will be exposed to its blast and stripped of magic. Creatures animated purely by magic will die. Potions, scrolls, items being held by other creatures and items in your inventory will not be affected.	Libérée, cette puissante antimagie prive de magie toutes les créatures (vous aussi) et tous les objets au sol dans votre champ de vision. Les créatures purement magiques meurent. Potions, parchemins, objets portés par d'autres et contenu de votre sac restent intacts.
+This strange incantation will alter the physical structure of nearby stone, causing it to evaporate into the air over the ensuing minutes.	Cette étrange incantation altère la pierre alentour, qui s'évapore au cours des minutes suivantes.
+This scroll will unleash a powerful blast of mind magic. Any creatures within line of sight will turn against their companions and attack indiscriminately for 30 turns.	Ce parchemin libère une forte décharge de magie mentale. Toutes les créatures visibles se battent entre elles sans distinction pendant 30 tours.
+This scroll will unleash a piercing shriek that will awaken all monsters and alert them to the reader's location.	Ce parchemin pousse un cri perçant qui réveille tous les monstres et leur révèle où vous êtes.
+This summoning incantation will call out to creatures in other planes of existence, drawing them through the fabric of reality to confront the reader.	Cette incantation appelle des créatures d'autres plans et les tire à travers le tissu du réel contre le lecteur.
+This wand will teleport a creature to a random place on the level. Aquatic or mud-bound creatures will be rendered helpless on dry land.	Cette baguette téléporte une créature au hasard dans le niveau. Les créatures de l'eau et de la boue sont sans défense au sec.
+This wand will cause a creature to move at half its ordinary speed for 30 turns.	Cette baguette ralentit une créature de moitié pendant 30 tours.
+This mischievous magic will transform a creature into another creature at random. Beware: the tamest of creatures might turn into the most fearsome. The horror of the transformation will turn an allied victim against you.	Cette magie espiègle change une créature en une autre, au hasard. Attention : la plus douce peut devenir la plus terrible. L'horreur de la métamorphose retourne les alliés contre vous.
+This powerful anti-magic will strip a creature of a host of magical traits, including flight, invisibility, acidic corrosiveness, telepathy, magical speed or slowness, hypnosis, magical fear, immunity to physical attack, fire resistance and the ability to blink. Spellcasters will lose their magical abilities and magical totems will be rendered inert. Creatures animated purely by magic will die.	Cette puissante antimagie prive une créature de nombreux dons magiques : vol, invisibilité, corrosion, télépathie, rapidité ou lenteur, hypnose, peur magique, invulnérabilité, résistance au feu et saut. Les sorciers perdent leurs sorts et les totems leur effet. Les créatures purement magiques meurent.
+This wand can forever bind an enemy to the caster's will, turning it into a steadfast ally. However, the magic only works effectively against enemies that are near death.	Cette baguette peut soumettre à jamais un ennemi à votre volonté et en faire un allié fidèle. Elle n'agit sûrement que sur les ennemis proches de la mort.
+The force of this wand will draw the targeted creature into direct proximity.	La force de cette baguette tire vers vous la créature touchée.
+The creature at the other end of this mischievous bit of cloning magic, friend or foe, will be beside itself -- literally!	La créature visée par ce sort de clonage espiègle, amie ou ennemie, sera hors d'elle, au sens propre !
+This wand will render a creature temporarily invisible to the naked eye. Only with telepathy or in the silhouette of a thick gas will an observer discern the creature's hazy outline.	Cette baguette rend une créature invisible pour un temps. Seule la télépathie ou un gaz épais trahit sa silhouette floue.
+This sacred magic will permanently improve the mind and body of any monster it hits. A wise adventurer will use it on allies, making them stronger in combat and able to learn a new talent from a fallen foe. If the bolt is reflected back at you, it will have no effect.	Cette magie sacrée renforce à jamais l'esprit et le corps du monstre touché. L'aventurier avisé la réserve à un allié : il se bat mieux et peut apprendre un don d'un ennemi tombé. Si le rayon se réfléchit sur vous, il reste sans effet.
+A handful of dried bloodwort and mandrake root has been bound together with leather cord and imbued with a powerful healing magic.	Une poignée de sanguinaire séchée et de racine de mandragore, liée d'un cordon de cuir et chargée d'une forte magie curative.
+Four copper rings have been joined into a tetrahedron. The construct is oddly warm to the touch.	Quatre anneaux de cuivre joints en tétraèdre. Ils sont étrangement chauds au toucher.
+Various animals have been etched into the surface of this brass bangle. It emits a barely audible hum.	Divers animaux sont gravés sur ce bracelet de laiton. Il bourdonne tout bas, à peine audible.
+Eldritch flames flicker within this polished crystal bauble.	Des flammes fantomatiques vacillent dans ce cristal poli.
+A jade figurine depicts a strange humanoid creature. It has a face on both sides of its head, but all four eyes are closed.	Cette statuette de jade figure un être étrange. Il a un visage de chaque côté de la tête, mais ses quatre yeux sont fermés.
+Seven tiny glass eyes roll freely within this glass sphere. Somehow, they always come to rest facing outward.	Sept petits yeux de verre roulent librement dans cette boule de verre. Ils s'arrêtent toujours en regardant vers l'extérieur.
+Sparkling dust and fragments of feather waft and swirl endlessly inside this small glass sphere.	Une poussière scintillante et des bouts de plumes tourbillonnent sans fin dans cette petite boule de verre.
+This turquoise crystal, fixed to a leather lanyard, hums with an arcane energy that sets your teeth on edge.	Ce cristal turquoise au bout d'un cordon de cuir vibre d'une énergie secrète, à en faire grincer les dents.
+When you touch this tiny granite statue, a rhythmic booming echoes in your mind.	Quand vous touchez cette petite statuette de granit, un grondement rythmé résonne dans votre esprit.
+The surface of this nickel sphere has been etched with a perfect grid pattern. Somehow, the squares of the grid are all exactly the same size.	Une grille parfaite est gravée sur cette sphère de nickel. Tous les carrés sont, on ne sait comment, exactement identiques.
+A strip of bronze has been wound around a rough wooden sphere. Each time you touch it, you feel a tiny electric shock.	Une bande de bronze entoure cette boule de bois brut. À chaque contact, vous sentez un léger picotement électrique.
+A featureless gray disc hangs from a lanyard. When you touch it, your hand and arm go numb.	Un disque gris et lisse sur un cordon. Quand vous le touchez, votre main et votre bras s'engourdissent.
+The granite is split open with splinters of rock jutting out at odd angles.	Le granit est fendu et des éclats de roche pointent de tous côtés.
+Ornate carpeting fills this room, a relic of ages past.	Des tapis ornés couvrent la salle, vestige de temps anciens.
+Light from the nearby crystals catches the grain of the lavish marble floor.	La lumière des cristaux voisins joue sur les motifs de ce somptueux sol de marbre.
+The rough stone wall is firm and unyielding.	Le mur de pierre brute est solide et inébranlable.
+you pass through the doorway.	vous franchissez la porte.
+you search your pack but do not have a matching key.	vous fouillez votre sac, mais la bonne clé n'y est pas.
+stairs spiral downward into the depths.	les escaliers s'enfoncent en spirale dans les profondeurs.
+stairs spiral upward.	les escaliers montent en spirale.
+the gilded doors leading out of the dungeon are sealed by an invisible force.	une force invisible scelle les portes dorées du donjon.
+dancing lights play across the plane of this sparkling crystal portal.	des lumières dansent à la surface de ce portail de cristal étincelant.
+The torch is anchored firmly to the wall and sputters quietly in the gloom.	La torche est bien fixée au mur et crépite doucement dans la pénombre.
+a crystal formation	une formation cristalline
+You feel the crystal's glossy surface and admire the dancing lights beneath.	Vous sentez la surface lisse du cristal et admirez les lumières qui y dansent.
+The iron bars rattle but will not budge; they are firmly locked in place.	Les barreaux de fer tremblent mais ne cèdent pas. Ils sont bien verrouillés.
+The wooden barricade is firmly set but has dried over the years. Might it burn?	La barricade de bois tient bon, mais elle a séché avec les années. Brûlerait-elle ?
+The torch is anchored firmly to the wall, and sputters quietly in the gloom.	La torche est bien fixée au mur et crépite doucement dans la pénombre.
+The torch lies at the foot of the wall, spouting gouts of flame haphazardly.	La torche gît au pied du mur et crache des flammes.
+A dim purple flame sputters and spits atop this wall-mounted torch.	Une flamme violette et terne crépite sur cette torche murale.
+The lever moves.	Le levier s'abaisse.
+The lever won't budge.	Le levier ne bouge pas.
+The cold marble statue has weathered the years with grace.	La froide statue de marbre a traversé les années avec grâce.
+Deep cracks ramble down the side of the statue even as you watch.	De profondes fissures courent sur la statue sous vos yeux.
+This ancient moss-covered stone archway radiates a strange, alien energy.	Cette antique arche de pierre moussue dégage une énergie étrange et étrangère.
+a gilded altar is adorned with candles that flicker in the breeze.	un autel doré orné de bougies qui vacillent dans la brise.
+ornate gilding spirals around a spherical depression in the top of the altar.	des dorures ornées entourent le creux rond de l'autel.
+a cage, open on the bottom, hangs over this altar on a retractable chain.	une cage sans fond pend à une chaîne au-dessus de cet autel.
+the missing item must be replaced before you can access the remaining items.	il faut d'abord remettre l'objet manquant.
+a weathered stone altar is adorned with candles that flicker in the breeze.	un autel de pierre usé, orné de bougies qui vacillent dans la brise.
+the cage won't budge. Perhaps there is a way to raise it nearby...	la cage ne bouge pas. Peut-être peut-on la lever quelque part près d'ici...
+elaborate carvings wind around this ancient pedestal.	de fines gravures entourent ce piédestal ancien.
+the interior of the cage is filthy and reeks of decay.	l'intérieur de la cage est crasseux et sent la pourriture.
+the bars of the cage are firmly set and will not budge.	les barreaux de la cage tiennent bon et ne bougent pas.
+a coffin made from thick wooden planks rests in a bed of moss.	un cercueil aux planches épaisses repose sur un lit de mousse.
+an open wooden coffin rests in a bed of moss.	un cercueil de bois ouvert repose sur un lit de mousse.
+there is a hidden pressure plate in the floor above a reserve of caustic gas.	une dalle cachée dans le sol commande une réserve de gaz corrosif.
+you plunge through a hidden trap door!	vous tombez dans une trappe cachée !
+you plunge through a hole in the ground!	vous tombez dans un trou du sol !
+there is a hidden pressure plate in the floor.	une dalle de pression est cachée dans le sol.
+A dormant gas vent is connected to a reserve of paralytic gas.	Un évent inactif est relié à une réserve de gaz paralysant.
+A hidden pressure plate accompanies a reserve of psychotropic gas.	Une dalle cachée commande une réserve de gaz enivrant.
+A hidden pressure plate is connected to a crude flamethrower mechanism.	Une dalle cachée est reliée à un simple lance-flammes.
+A hidden pressure plate is connected to floodgates in the walls and ceiling.	Une dalle cachée est reliée à des vannes dans les murs et le plafond.
+you see netting subtly concealed in the ceiling over a hidden pressure plate.	au-dessus de la dalle cachée, un filet est discrètement dissimulé au plafond.
+a hidden pressure plate is connected to a loud alarm mechanism.	une dalle cachée est reliée à une alarme bruyante.
+An inactive gas vent is hidden in a crevice in the ground.	Un évent inactif se cache dans une fissure du sol.
+Clouds of caustic gas are wafting out of a hidden vent in the floor.	Des nuages de gaz corrosif sortent d'un évent caché dans le sol.
+Clouds of explosive gas are wafting out of a hidden vent in the floor.	Des nuages de gaz explosif sortent d'un évent caché dans le sol.
+A natural crevice in the floor periodically vents scalding gouts of steam.	Une fissure naturelle du sol crache parfois de la vapeur brûlante.
+There is an exposed pressure plate here. A thrown item might trigger it.	Voici une dalle de pression visible. Un objet lancé pourrait la déclencher.
+This pressure plate has already been depressed.	Cette dalle de pression est déjà enfoncée.
+A strange glyph, engraved into the floor, flickers with magical light.	Un signe étrange gravé dans le sol scintille d'une lumière magique.
+A strange glyph, engraved into the floor, radiates magical light.	Un signe étrange gravé dans le sol émet une lumière magique.
+the current tugs you in all directions.	le courant vous tire de tous côtés.
+the water is cold and reaches your knees.	l'eau est froide et vous arrive aux genoux.
+you are knee-deep in thick, foul-smelling mud.	vous êtes jusqu'aux genoux dans une boue épaisse et puante.
+you plunge downward into the chasm!	vous plongez dans le gouffre !
+chilly winds blow upward from the stygian depths.	un vent glacé monte des profondeurs obscures.
+cracks are appearing in the ground beneath your feet!	le sol craque sous vos pieds !
+searing heat rises from the lava.	une chaleur brûlante monte de la lave.
+sunlight streams through cracks in the ceiling.	la lumière du soleil passe par les fissures du plafond.
+this area happens to be cloaked in shadows -- perhaps a safe place to hide.	cet endroit est plongé dans l'ombre, on pourrait s'y cacher.
+the jagged brimstone hisses and spits ominously as it crunches under your feet.	le soufre déchiqueté siffle et crache sous vos pieds.
+the ground has fused into obsidian.	le sol a fondu en obsidienne.
+the rickety rope bridge creaks underfoot.	le pont de corde branlant grince sous vos pieds.
+the bridge is plunging into the chasm before your eyes!	le pont s'effondre dans le gouffre sous vos yeux !
+the rickety rope bridge is staked to the edge of the chasm.	un pont de corde branlant est fixé au bord du gouffre.
+the narrow stone bridge winds precariously across the chasm.	un étroit pont de pierre serpente au-dessus du gouffre.
+you plunge downward into the hole!	vous plongez dans le trou !
+chilly gusts of air blow upward through the translucent floor.	un air glacé monte à travers le sol translucide.
+roiling water floods the room.	une eau écumante inonde la salle.
+knee-deep water drains slowly into holes in the floor.	l'eau aux genoux s'écoule lentement par des trous du sol.
+grass-like fungus crunches underfoot.	un champignon semblable à de l'herbe craque sous vos pieds.
+dead fungus covers the ground.	un champignon mort couvre le sol.
+groping tendrils of pale fungus rise from the muck.	des filaments pâles de champignon tâtonnent hors de la boue.
+luminescent fungus casts a pale, eerie glow.	un champignon lumineux répand une lueur pâle et étrange.
+venomous barbs cover the quivering tendrils of this fast-growing lichen.	des épines venimeuses couvrent les filaments frémissants de ce lichen à croissance rapide.
+a pile of hay, matted with filth, has been arranged here as a makeshift bed.	un tas de foin sale sert de lit de fortune.
+the floor is splattered with blood.	le sol est taché de sang.
+the floor is splattered with green blood.	le sol est taché de sang vert.
+the floor is splattered with purple blood.	le sol est taché de sang violet.
+the floor is splattered with acid.	le sol est taché d'acide.
+the floor is caked with vomit.	du vomi a séché sur le sol.
+a puddle of urine covers the ground.	il y a une flaque d'urine par terre.
+a pile of lavender-scented unicorn poop sparkles with rainbow light.	un petit tas de crottin de licorne sent la lavande et brille comme un arc-en-ciel.
+worm viscera cover the ground.	des entrailles de ver couvrent le sol.
+charcoal and ash crunch underfoot.	du charbon et de la cendre craquent sous vos pieds.
+the carpet has been scorched by an ancient fire.	un ancien incendie a roussi le tapis.
+a puddle of water covers the ground.	il y a une flaque d'eau par terre.
+unidentifiable bones, yellowed with age, litter the ground.	des os méconnaissables, jaunis par l'âge, jonchent le sol.
+rocky rubble covers the ground.	des gravats couvrent le sol.
+primitive tools, carvings and trinkets are strewn about the area.	des outils primitifs, des sculptures et des babioles traînent ici.
+jagged chunks of glass from the broken dewar litter the ground.	des éclats tranchants d'un récipient brisé jonchent le sol.
+a thick, glowing substance has congealed on the ground.	une substance épaisse et lumineuse a séché sur le sol.
+sputtering embers cover the ground.	des braises crépitantes couvrent le sol.
+thick, sticky spiderwebs fill the area.	d'épaisses toiles collantes remplissent ce lieu.
+a dense tangle of netting fills the area.	un enchevêtrement de filets remplit ce lieu.
+dense foliage fills the area, thriving on what sunlight trickles in.	une végétation dense pousse ici, nourrie du peu de soleil qui y pénètre.
+the decaying husk of a fungal growth fills the area.	des restes de champignons pourrissants remplissent ce lieu.
+luminescent fungal growth fills the area, groping upward from the rich soil.	des champignons lumineux poussent ici dans une terre riche.
+The translucent green crystal is melting away in front of your eyes.	Le cristal vert translucide fond sous vos yeux.
+a sacred glyph adorns the floor, glowing with a powerful warding enchantment.	un signe sacré orne le sol et brille d'une puissante magie protectrice.
+a thick iron manacle is anchored to the ceiling.	d'épais fers sont ancrés au plafond.
+a thick iron manacle is anchored to the floor.	d'épais fers sont ancrés au sol.
+a thick iron manacle is anchored to the wall.	d'épais fers sont ancrés au mur.
+blinding light streams out of the archway.	une lumière aveuglante jaillit de l'arche.
+a red glow fills the area.	une lueur rouge remplit ce lieu.
+flames billow upward.	les flammes s'élèvent en tourbillons.
+sulfurous flames leap from the unstable bed of brimstone.	des flammes sulfureuses jaillissent du soufre instable.
+billowing infernal flames eat at the floor.	des flammes infernales dévorent le sol.
+burning gas fills the air with flame.	un gaz en feu emplit l'air de flammes.
+the force of the explosion slams into you.	la force de l'explosion vous frappe de plein fouet.
+flames burst out of the incendiary dart.	des flammes jaillissent du dard incendiaire.
+crackling flames rise from the blackened item.	des flammes crépitantes montent de l'objet noirci.
+greasy flames rise from the corpse.	des flammes grasses montent du cadavre.
+you can feel the purple gas eating at your flesh.	vous sentez le gaz violet vous ronger la chair.
+the rainbow-colored gas tickles your brain.	le gaz arc-en-ciel vous chatouille le cerveau.
+the stench of rotting flesh is overpowering.	l'odeur de chair pourrie est insupportable.
+you retch violently at the smell of the greasy smoke.	l'odeur de fumée grasse vous fait violemment suffoquer.
+the pale gas causes your muscles to stiffen.	le gaz pâle vous raidit les muscles.
+the smell of explosive swamp gas fills the air.	l'air sent le gaz des marais, très explosif.
+scalding steam fills the air!	une vapeur brûlante remplit l'air !
+everything is obscured by an aura of supernatural darkness.	une aura de ténèbres surnaturelles recouvre tout.
+bloodwort spores, renowned for their healing properties, fill the air.	l'air est plein de spores de sanguinaire, connues pour leurs vertus curatives.
+this spindly plant grows seed pods famous for their healing properties.	cette plante élancée porte des gousses connues pour leurs vertus curatives.
+the bloodwort seed pod bursts, releasing a cloud of healing spores.	la gousse de sanguinaire éclate et libère un nuage de spores curatives.
+a bedroll lies in the corner, disintegrating with age.	dans un coin, une couche tombe en poussière.
+blooming algae fills the waters with a swirling luminescence.	des algues en fleur emplissent l'eau de lueurs tourbillonnantes.
+thorned vines make a rustling noise as they quiver restlessly.	les ronces frémissent et bruissent sans repos.
+tufts of lush grass have improbably pushed upward through the stone ground.	des touffes d'herbe fraîche ont miraculeusement percé la pierre.
+crude diagrams on this altar and its twin invite you to place items upon them.	les dessins de cet autel et de son jumeau vous invitent à y poser des objets.
+scorch marks cover the surface of the altar, but it is cold to the touch.	l'autel porte des traces de feu, mais il est froid au toucher.
+glass pipes are set into the floor and emit a soft glow of shifting color.	des tubes de verre dans le sol répandent une douce lueur changeante.
+the inside of the glass pipes are charred.	l'intérieur des tubes de verre est noirci.
+the souls of the dead surround you. A deceased ally might be called back.	les âmes des morts vous entourent. Un allié tombé pourrait être rappelé.
+demonological symbols decorate this altar.	des symboles démoniaques ornent cet autel.
+the smell of burnt flesh lingers over this pit of lava.	une odeur de chair brûlée flotte au-dessus de cette fosse de lave.
+An obsidian statue of a leering demon looms over the room.	Une statue d'obsidienne, un démon au rictus, domine la salle.
+Once magnificent, the statue has crumbled beyond recognition.	Cette statue jadis splendide est méconnaissable.
+the narrow stone bridge is extending across the chasm.	un étroit pont de pierre s'étend au-dessus du gouffre.
+Cracks are running ominously across the base of this rough stone wall.	Des fissures inquiétantes courent au pied de ce mur de pierre brute.
+A slight electric shock startles you when you touch the inert crystal globe.	En touchant le globe de cristal inactif, vous recevez une petite décharge.
+Crackling light streams out of the crystal globe.	Une lumière crépitante jaillit du globe de cristal.
+The ancient brazier smolders with a deep crimson flame.	Un foyer ancien couve d'une flamme rouge sombre.
+Rotting animal matter has been ground into the mud floor; the stench is awful.	Des restes d'animaux pourrissent dans le sol de terre battue, l'odeur est terrible.
+A malodorous layer of clay and fecal matter coats the wall.	Une couche puante de terre et de fumier couvre le mur.
+you push through the animal skins that hang across the threshold.	vous écartez les peaux de bêtes suspendues à l'entrée.
+The corpse detonates with terrifying force!	Le cadavre explose avec une force effroyable !
+Poisonous spores burst from the corpse!	Des spores venimeuses jaillissent du cadavre !
+the dewar shatters and pressurized caustic gas explodes outward!	le récipient se brise et un gaz corrosif en jaillit !
+the dewar shatters and pressurized confusion gas explodes outward!	le récipient se brise et un gaz déroutant en jaillit !
+the dewar shatters and pressurized paralytic gas explodes outward!	le récipient se brise et un gaz paralysant en jaillit !
+the dewar shatters and pressurized methane gas explodes outward!	le récipient se brise et du méthane en jaillit !
+the cages lift off of the altars as you approach.	à votre approche, les cages se lèvent des autels.
+the cages lower to cover the altars.	les cages descendent sur les autels.
+the altar retracts into the ground with a grinding sound.	l'autel s'enfonce dans le sol en grinçant.
+the archway flashes, and you catch a glimpse of another world!	l'arche s'illumine et vous entrevoyez un autre monde !
+the glyph beneath you glows, and the guardians take a step!	le signe sous vous s'illumine et les gardiens font un pas !
+the mirrored totem flashes, reflecting the red glow of the glyph beneath you.	le totem miroir s'illumine et reflète la lueur rouge du signe sous vous.
+you notice a lever hidden behind a loose stone in the wall.	vous remarquez un levier derrière une pierre descellée du mur.
+the rope bridge snaps from the heat and plunges into the chasm!	le pont de corde cède à la chaleur et plonge dans le gouffre !
+the area is flooded as water rises through imperceptible holes in the ground.	l'eau monte par de minuscules trous et inonde les environs.
+a cloud of caustic gas sprays upward from the floor!	un nuage de gaz corrosif jaillit du sol !
+a sparkling cloud of confusion gas sprays upward from the floor!	un nuage scintillant de gaz déroutant jaillit du sol !
+a net falls from the ceiling!	un filet tombe du plafond !
+a piercing shriek echoes through the nearby rooms!	un hurlement perçant résonne dans les salles voisines !
+the items on the two altars flash with a brilliant light!	les objets des deux autels brillent d'un éclat aveuglant !
+An old friend emerges from a bloom of sacred light!	Un vieil ami sort d'une fleur de lumière sacrée !
+a demonic presence whispers its demand: "Bring to me the marked sacrifice!"	une présence démoniaque murmure : « Amène-moi la victime marquée ! »
+demonic cackling echoes through the room as the altar plunges downward!	un rire démoniaque résonne et l'autel s'effondre !
+the coffin opens and a dark figure rises!	le cercueil s'ouvre et une sombre silhouette se lève !
+as flames begin to lick the coffin, its tenant bursts forth!	les flammes lèchent le cercueil et son occupant surgit !
+the cage lifts off of the altar.	la cage se lève de l'autel.
+a scratching sound emanates from the nearby walls!	un grattement retentit dans les murs voisins !
+flames quickly consume the wooden barricade.	les flammes dévorent vite la barricade de bois.
+you hear a heavy click, and the nearby water begins flooding the area!	un lourd déclic retentit et l'eau voisine inonde les environs !
+you hear a deep rumbling noise as the floor begins to collapse!	un profond grondement retentit, le sol commence à s'effondrer !
+a stone bridge extends from the floor with a grinding sound.	un pont de pierre sort du sol en grinçant.
+hissing fills the air as the lava begins to cool.	un sifflement emplit l'air, la lave commence à refroidir.
+you notice an inactive gas vent hidden in a crevice of the floor.	vous remarquez un évent inactif dans une fissure du sol.
+deadly purple gas starts wafting out of hidden vents in the floor!	un gaz violet mortel sort d'évents cachés dans le sol !
+with a heavy mechanical sound, an iron portcullis falls from the ceiling!	une grille de fer tombe lourdement du plafond !
+the portcullis slowly rises from the ground into a slot in the ceiling.	la grille remonte lentement dans une fente du plafond.
+explosive methane gas starts wafting out of hidden vents in the floor!	du méthane explosif sort d'évents cachés dans le sol !
+a torch falls from its mount and lies sputtering on the floor.	la torche tombe de son support et crépite sur le sol.
+paralytic gas sprays upward from hidden vents in the floor!	un gaz paralysant jaillit d'évents cachés dans le sol !
+cracks begin snaking across the marble surface of the statue!	des fissures courent sur la statue de marbre !
+the statue shatters!	la statue vole en éclats !
+you hear a click, and the stones in the wall shift to reveal turrets!	un déclic retentit, les pierres du mur glissent et dévoilent des tourelles !
+the light in the room flickers and you feel a chill in the air.	la lumière de la salle vacille et le froid vous saisit.
+across the bog, bubbles rise ominously from the mud.	des bulles inquiétantes montent dans tout le marais.
+the crystal absorbs the electricity and begins to glow.	le cristal absorbe l'électricité et se met à briller.
+the wall above the lever shifts to reveal a spark turret!	le mur au-dessus du levier glisse et dévoile une tourelle à étincelles !
+the nearby wall explodes in a shower of stone fragments!	le mur voisin explose en une pluie d'éclats de pierre !
+A naked adventurer in an unforgiving place, bereft of equipment and confused about the circumstances.	Une âme nue en un lieu hostile, sans équipement et l'esprit embrouillé.
+The rat is a scavenger of the shallows, perpetually in search of decaying animal matter.	Le rat est un charognard des premiers niveaux, toujours en quête de restes pourris.
+The kobold is a lizardlike humanoid of the upper dungeon.	Le kobold est un humanoïde à l'allure de lézard qui vit dans les premiers niveaux.
+A filthy little primate, the tribalistic goblin often travels in packs and carries a makeshift stone spear.	Le gobelin est un petit primate crasseux. Il voyage souvent en bande et porte une lance de pierre artisanale.
+This mass of caustic pink goo slips across the ground in search of a warm meal.	Cette masse de bave rose et corrosive glisse sur le sol en quête d'un repas chaud.
+A mechanical contraption embedded in the wall, the spring-loaded arrow turret will fire volley after volley of arrows at intruders.	La tourelle à flèches est une machine à ressorts logée dans le mur. Elle tire salve sur salve sur les intrus.
+An ethereal blue flame dances through the air, flickering and pulsing in time to an otherworldly rhythm.	Une flamme bleue éthérée danse dans l'air et palpite à un rythme venu d'ailleurs.
+The serpentine naga live beneath the subterranean waters and emerge to attack unsuspecting adventurers.	Les nagas, mi-serpents, vivent sous les eaux souterraines et surgissent pour attaquer les aventuriers sans méfiance.
+A serpent wreathed in flames and carrying a burning lash, salamanders dwell in lakes of fire and emerge when they sense a nearby victim, leaving behind a trail of glowing embers.	Les salamandres sont des serpents drapés de flammes, armés d'un fouet ardent. Elles vivent dans des lacs de feu, surgissent en flairant une proie et laissent une traînée de braises.
+Half man and half horse, the centaur is an expert with the bow and arrow -- hunter and steed fused into a single creature.	Mi-homme, mi-cheval, le centaure est un maître archer : chasseur et monture en une seule créature.
+An ancient statue of an unrecognizable humanoid figure, the sentinel holds aloft a crystal that gleams with ancient warding magic. Sentinels are always found in groups, and each will attempt to repair any damage done to the others.	La sentinelle est une statue ancienne qui brandit un cristal brillant de magie protectrice. Les sentinelles vont en groupe et se réparent entre elles.
+This spring-loaded contraption fires darts that are imbued with a strength-sapping poison.	Cet engin à ressort tire des dards enduits d'un poison qui sape les forces.
+This gem was the fulcrum of a dark rite, performed centuries ago, that bound the soul of an ancient and terrible sorcerer. Hurry and destroy the gem, before the lich can gather its power and regenerate its corporeal form!	Cette gemme fut au cœur d'un rituel sombre qui, il y a des siècles, enchaîna l'âme d'un terrible sorcier. Détruisez-la vite, avant que la liche ne reprenne des forces et un corps !
+This infernal contraption spits blasts of flame at intruders.	Cet engin infernal crache des flammes sur les intrus.
+A creature of inchoate rage made flesh, the fury's moist wings beat loudly in the darkness.	La furie est la colère incarnée. Ses ailes moites battent bruyamment dans le noir.
+This unholy specter stalks the deep places of the earth without fear, impervious to conventional attacks.	Ce fantôme impie rôde sans peur dans les profondeurs. Les attaques ordinaires ne lui font rien.
+Eldritch forces have coalesced to form this flickering, ethereal weapon.	Des forces mystérieuses se sont condensées en cette arme éthérée et vacillante.
+Eldritch energies bound up in your equipment have leapt forth to project this spectral image.	Les énergies de votre équipement ont jailli et créé cette image fantomatique.
+Guarding the room is a weathered stone statue of a knight carrying a battleaxe, connected to the glowing glyphs on the floor by invisible strands of enchantment.	Une statue de pierre usée garde la salle : un chevalier à la hache de guerre, lié par magie aux signes lumineux du sol.
+A statue of a sword-wielding angel surveys the room, connected to the glowing glyphs on the floor by invisible strands of enchantment.	Une statue d'ange à l'épée surveille la salle, liée par magie aux signes lumineux du sol.
+An immortal presence stalks through the dungeon, implacably hunting that which was taken... and the one who took it.	Une créature immortelle parcourt le donjon et traque sans relâche ce qui fut emporté... et qui l'a pris.
+A prism of shoulder-high mirrored surfaces gleams in the darkness.	Un prisme de miroirs, haut jusqu'à l'épaule, brille dans le noir.
+Cradled in a nest of cooling ashes, the translucent membrane of the phoenix egg reveals a yolk that glows brighter by the second.	L'œuf du phénix repose dans un nid de cendre tiède. À travers la membrane translucide, un jaune brille un peu plus à chaque seconde.
+The notches on this ancient iron key are well worn; its leather lanyard is battered by age. What door might it open?	Les dents de cette vieille clé de fer sont usées et son cordon de cuir est craquelé par l'âge. Quelle porte ouvre-t-elle ?
+The rust accreted on this iron key has been stained with flecks of blood; it must have been used recently. What cage might it open?	Des gouttes de sang marquent la rouille de cette clé de fer, elle a dû servir récemment. Quelle cage ouvre-t-elle ?
+A faceted orb, seemingly cut from a single crystal, sparkling and perpetually warm to the touch. What manner of device might such an object activate?	Une sphère taillée, comme d'un seul cristal, étincelante et tiède au toucher. Quel mécanisme déclenche-t-elle ?
+A ration of food. Was it left by former adventurers? Is it a curious byproduct of the subterranean ecosystem?	Une ration de nourriture. Laissée par d'autres aventuriers ? Ou un étrange fruit du monde souterrain ?
+An odd fruit to be found so deep beneath the surface of the earth, but only slightly less filling than a ration of food.	Un drôle de fruit si loin sous terre, mais il nourrit presque autant qu'une ration.
+A simple iron dagger with a well-worn wooden handle. Daggers will deal quintuple damage upon a successful sneak attack instead of triple damage.	Une simple dague de fer au manche de bois usé. Une attaque sournoise à la dague blesse cinq fois plus au lieu de trois.
+The razor-sharp length of steel blade shines reassuringly.	L'acier tranchant de la lame a un éclat rassurant.
+This towering blade inflicts heavy damage by investing its heft into every cut.	Cette lame immense met tout son poids dans chaque coup et blesse gravement.
+The lash from this coil of braided leather can tear bark from trees, and it will reach opponents up to five spaces away.	Le claquement de ce fouet de cuir tressé arrache l'écorce des arbres et atteint l'adversaire jusqu'à cinq cases.
+This blade is thin and flexible, designed for deft and rapid maneuvers. It inflicts less damage than comparable weapons, but permits you to attack twice as quickly. If there is one space between you and an enemy and you step directly toward it, you will perform a devastating lunge attack, which deals triple damage and never misses.	Une lame fine et souple pour des gestes vifs. Elle blesse moins mais attaque deux fois plus vite. S'il y a une case libre entre vous et l'ennemi et que vous avancez droit sur lui, vous portez une fente qui blesse triplement et ne manque jamais.
+This spiked iron ball can be whirled at the end of its chain in synchronicity with your movement, allowing you a free attack whenever moving between two spaces that are adjacent to an enemy.	La boule à pointes tournoie au bout de sa chaîne au rythme de vos pas. En passant entre deux cases voisines d'un ennemi, vous l'attaquez sans perdre de tour.
+The iron flanges at the head of this weapon inflict substantial damage with every weighty blow. Because of its heft, it takes an extra turn to recover when it hits, and will push your opponent backward if there is room.	Les ailettes de fer de cette arme blessent gravement à chaque coup pesant. À cause de son poids, il vous faut un tour de plus après une touche. Elle repousse l'adversaire s'il y a la place.
+Few creatures can withstand the crushing blow of this towering mass of lead and steel, but only the strongest of adventurers can effectively wield it. Because of its heft, it takes an extra turn to recover when it hits, and will push your opponent backward if there is room.	Peu résistent au coup écrasant de cette masse de plomb et d'acier, mais seuls les plus forts la manient. À cause de son poids, il vous faut un tour de plus après une touche. Elle repousse l'adversaire s'il y a la place.
+A slender wooden rod tipped with sharpened iron. The reach of the spear permits you to simultaneously attack an adjacent enemy and the enemy directly behind it.	Une fine hampe de bois à pointe de fer. L'allonge de la lance touche l'ennemi voisin et celui juste derrière.
+A long steel pole ending in a razor-sharp point. The reach of the pike permits you to simultaneously attack an adjacent enemy and the enemy directly behind it.	Une longue hampe d'acier à la pointe effilée. L'allonge de la pique touche l'ennemi voisin et celui juste derrière.
+The blunt iron edge on this axe glints in the darkness. The arc of its swing permits you to attack all adjacent enemies simultaneously.	Le fer émoussé de cette hache luit dans le noir. Son grand geste touche tous les ennemis voisins à la fois.
+The enormous steel head of this war axe puts considerable heft behind each stroke. The arc of its swing permits you to attack all adjacent enemies simultaneously.	L'énorme tête d'acier de cette hache de guerre donne du poids à chaque coup. Son grand geste touche tous les ennemis voisins à la fois.
+These simple metal spikes are weighted to fly true and sting their prey with a flick of the wrist.	Ces simples pointes de métal sont équilibrées pour voler droit et piquer la proie d'un coup de poignet.
+The barbed spike on each of these darts is designed to stick to its target while the compounds strapped to its length explode into flame.	La pointe barbelée de ces dards se plante dans la cible et les matières fixées sur leur longueur s'enflamment.
+This length of metal is weighted to keep the spike at its tip foremost as it sails through the air.	Cette hampe de métal est équilibrée pour voler la pointe en avant.
+This lightweight armor offers basic protection.	Cette armure légère offre une protection de base.
+Bronze scales cover the surface of treated leather, offering greater protection than plain leather with minimal additional weight.	Des écailles de bronze couvrent le cuir tanné : mieux protégé que le cuir seul, à peine plus lourd.
+Interlocking metal links make for a tough but flexible suit of armor.	Des anneaux de métal entrelacés forment une armure solide mais souple.
+Overlapping strips of metal horizontally encircle a chain mail base, offering an additional layer of protection at the cost of greater weight.	Des bandes de métal superposées renforcent la cotte de mailles, plus de protection pour plus de poids.
+Thick plates of metal are embedded into a chain mail base, providing the wearer with substantial protection.	D'épaisses plaques de métal insérées dans la cotte de mailles protègent bien leur porteur.
+Enormous plates of metal are joined together into a suit that provides unmatched protection to any adventurer strong enough to bear its staggering weight.	D'énormes plaques de métal forment une armure sans égale, pour qui peut porter son poids écrasant.
+This staff conjures forth deadly arcs of electricity to damage to any number of creatures in a straight line.	Ce bâton lance des arcs électriques mortels qui blessent toutes les créatures en ligne droite.
+This staff unleashes bursts of magical fire. It will ignite flammable terrain and burn any creature that it hits. Creatures with an immunity to fire will be unaffected by the bolt.	Ce bâton lance des jets de feu magique. Il enflamme le terrain combustible et brûle toute créature touchée. Il ne fait rien aux créatures ignifugées.
+The vile blast of this twisted staff will imbue its target with a deadly venom. Each turn, a creature that is poisoned will suffer one point of damage per dose of poison it has received, and poisoned creatures will not regenerate lost health until the poison clears.	La décharge immonde de ce bâton tordu infecte la cible d'un poison mortel. Une créature empoisonnée perd à chaque tour un point de santé par dose et ne guérit pas tant que le poison agit.
+Bursts of magic from this staff will pass harmlessly through creatures but will reduce most obstructions to rubble.	La magie de ce bâton traverse les créatures sans mal, mais réduit en gravats la plupart des obstacles.
+This staff will allow you to teleport in the chosen direction. Creatures and inanimate obstructions will block the teleportation.	Ce bâton vous téléporte dans la direction choisie. Créatures et obstacles arrêtent le saut.
+This staff will send creatures into a temporary trance, causing them to mindlessly mirror your movements. You can use the effect to cause one creature to attack another or to step into hazardous terrain, but the spell will be broken if you attack the creature under the effect.	Ce bâton plonge les créatures dans une transe où elles imitent vos mouvements. Vous pouvez les pousser vers une autre créature ou un danger, mais les attaquer rompt le sort.
+This staff will conjure a mass of impenetrable green crystal, preventing anything from moving through the affected area and temporarily entombing anything that is already there. The crystal will dissolve into the air as time passes. Higher level staffs will create larger obstructions.	Ce bâton fait naître une masse de cristal vert impénétrable qui bloque le passage et emprisonne ce qui s'y trouve. Elle finit par se dissoudre. Un bâton plus fort crée un obstacle plus grand.
+This staff will alter the perception of a creature and cause it to lash out indiscriminately. Strangers and allies alike will turn on the victim.	Ce bâton trouble la perception d'une créature, qui attaque alors sans distinction. Inconnus et alliés se retournent contre elle.
+A flick of this staff will summon a number of phantom blades to fight on your behalf.	D'un geste de ce bâton, vous appelez des lames spectrales qui combattent pour vous.
+This staff will heal any creature, friend or foe. Unfortunately, you cannot use this or any staff on yourself except by reflecting the bolt.	Ce bâton soigne toute créature, amie ou ennemie. Comme tout bâton, il ne s'utilise pas sur soi, sauf si le rayon se réfléchit.
+This staff will temporarily double the speed of any creature, friend or foe. Unfortunately, you cannot use this or any staff on yourself except by reflecting the bolt.	Ce bâton double pour un temps la vitesse de toute créature, amie ou ennemie. Comme tout bâton, il ne s'utilise pas sur soi, sauf si le rayon se réfléchit.
+This staff will bathe a creature in a protective light that will absorb all damage until it is depleted. Unfortunately, you cannot use this or any staff on yourself except by reflecting the bolt.	Ce bâton enveloppe une créature d'une lumière qui absorbe les blessures jusqu'à épuisement. Comme tout bâton, il ne s'utilise pas sur soi, sauf si le rayon se réfléchit.
+This ring of eldritch scrying will permit you to see through nearby walls and doors, within a radius determined by the level of the ring. A cursed ring of clairvoyance will blind you to your immediate surroundings.	Cet anneau vous fait voir à travers les murs et les portes, aussi loin que porte sa force. Maudit, il vous rend aveugle à ce qui est proche.
+This ring of silent passage will reduce your stealth range, making enemies less likely to notice you and more likely to lose your trail. Staying motionless and lurking in the shadows will make you even harder to spot. Cursed rings of stealth will increase your stealth range, making you easier to spot and to track.	L'anneau de discrétion réduit la distance où l'on vous entend. Les ennemis vous remarquent moins et perdent mieux votre trace, encore plus si vous restez immobile dans l'ombre. Maudit, il augmente cette distance.
+This ring of sacred life will allow you to recover lost health at an accelerated rate. Cursed rings will decrease or even halt your natural regeneration.	Cet anneau de vie sacrée accélère la guérison. Maudit, il la ralentit ou l'arrête.
+This ring of blood magic will heal you in proportion to the damage you inflict on others. Cursed rings will cause you to lose health when inflicting damage.	Cet anneau de magie du sang vous soigne selon les blessures que vous causez. Maudit, il vous prend au contraire de la santé.
+This ring of preternatural vision will allow you to see farther in the dimming light of the deeper dungeon levels. It will not make you more noticeable to enemies.	Cet anneau de vue surnaturelle vous fait voir plus loin dans les niveaux profonds et sombres. Les ennemis ne vous voient pas mieux pour autant.
+This ring of effortless vigilance will enable you to notice traps, secret doors and hidden levers more often and from a greater distance. Cursed rings of awareness will dull your senses, making it harder to notice secrets without actively searching for them.	L'anneau de vigilance vous fait remarquer plus souvent et de plus loin pièges, portes secrètes et leviers cachés. Maudit, il émousse les sens.
+This ring of arcane power will cause your staffs to recharge at an accelerated rate. Cursed rings of wisdom will cause your staffs to recharge more slowly.	Cet anneau de pouvoir occulte accélère la recharge des bâtons. Maudit, il la ralentit.
+This ring of blood magic will recharge your staffs and charms every time you hit an enemy. Cursed rings of reaping will drain your staffs and charms with every hit.	Cet anneau de magie du sang recharge bâtons et talismans à chaque coup porté. Maudit, il les vide à chaque coup.
+something has gone terribly wrong!	quelque chose a terriblement mal tourné !
+you already have the Amulet of Yendor.	Vous avez déjà l'Amulette de Yendor.
+A strange force rejects your loot.	Une force étrange refuse votre butin.
+Call what?	Que voulez-vous nommer ?
+you already know what that is.	vous savez déjà ce que c'est.
+Inscribe this particular item instead of all similar items?	Marquer cet objet seulement, et non tous ses pareils ?
+call them: "	nommer : "
+What a perplexing charm!	Quel talisman mystérieux !
+Legends are told about this mysterious golden amulet, and legions of adventurers have perished in its pursuit. Unfathomable riches await anyone with the skill and ambition to carry it into the light of day.	On raconte des légendes sur cette mystérieuse amulette d'or, et des foules d'aventuriers ont péri en la cherchant. Une richesse inimaginable attend qui la ramènera au jour.
+When worn, the damage that you incur from physical attacks will be split evenly among yourself and all other adjacent enemies.	Les blessures des attaques physiques se partagent également entre vous et tous les autres ennemis voisins.
+It will reduce the damage of inbound attacks by a random amount determined by its enchantment level.	Réduit les blessures d'une valeur au hasard selon l'amélioration.
+Any enemy that attacks you will itself be wounded by a percentage (determined by enchantment level) of the damage that it inflicts.	L'ennemi qui vous attaque subit une part de la blessure selon l'amélioration.
+When worn, you will deflect some percentage of incoming spells, determined by enchantment level.	Vous déviez une part des sorts reçus selon l'amélioration.
+When worn, it will maintain a pocket of fresh air around you, rendering you immune to the effects of steam and all toxic gases.	Maintient autour de vous une bulle d'air frais qui protège de la vapeur et de tous les gaz toxiques.
+When worn, it will safely absorb the concussive impact of any explosions (though you may still be burned).	Absorbe sans danger le souffle de toute explosion (vous pouvez tout de même brûler).
+10% of the time it absorbs a blow, its strength requirement will permanently increase.	10 % des coups absorbés augmentent à jamais la force requise.
+While it is worn, inbound attacks will inflict twice as much damage.	Tant que vous la portez, les attaques blessent deux fois plus.
+10% of the time it absorbs a blow, it will explode in flames.	10 % des coups absorbés la font s'enflammer.
+This staff will completely heal its target.	Ce bâton guérit entièrement la cible.
+No one knows what this staff does.	Personne ne sait ce que fait ce bâton.
+You have not yet used this wand.	Vous n'avez pas encore utilisé cette baguette.
+Your pack is empty!	Votre sac est vide !
+Nothing of that type!	Vous n'avez rien de tel !
+You have nothing suitable.	Vous n'avez rien qui convienne.
+Equip what?	Que voulez-vous équiper ?
+you are already wearing that ring.	vous portez déjà cet anneau.
+You are already wearing two rings; remove which first?	Vous portez déjà deux anneaux. Lequel retirer d'abord ?
+Invalid entry.	Saisie incorrecte.
+already equipped.	c'est déjà équipé.
+You can't equip that.	Cela ne s'équipe pas.
+You hear a piercing shriek; something must have triggered a nearby alarm.	Un hurlement perçant retentit, une alarme s'est déclenchée tout près.
+your muscles weaken as an enervating toxin fills your veins.	un poison débilitant emplit vos veines et vos muscles faiblissent.
+you feel yourself slow down.	vous vous sentez ralentir.
+you feel yourself speed up.	vous vous sentez accélérer.
+you can somehow tell that you are alone on this depth at the moment.	vous savez soudain qu'il n'y a personne d'autre à cette profondeur.
+you can somehow feel the presence of other creatures' minds!	vous percevez la présence d'autres esprits !
+a surge of energy courses through your pack, but nothing happens.	une vague d'énergie parcourt votre sac, mais rien ne se passe.
+the bolt hits you and you suddenly feel disoriented.	le rayon vous touche et vous perdez soudain vos repères.
+the flask shatters and a deadly purple cloud billows out!	la fiole se brise et un nuage violet mortel en sort !
+the flask shatters and a multi-hued cloud billows out!	la fiole se brise et un nuage multicolore en sort !
+the flask shatters and a cloud of pink gas billows out!	la fiole se brise et un nuage de gaz rose en sort !
+the flask shatters and its contents burst violently into flame!	la fiole se brise et son contenu s'enflamme violemment !
+the flask shatters and the lights in the area start fading.	la fiole se brise et les lumières alentour faiblissent.
+as the flask shatters, the ground vanishes!	la fiole se brise et le sol disparaît !
+the flask shatters and deadly spores spill out!	la fiole se brise et des spores mortelles se répandent !
+Throw what?	Que voulez-vous lancer ?
+Relabel what?	Quel objet changer de lettre ?
+New letter? (a-z)	Nouvelle lettre ? (a-z)
+You have nothing to swap.	Vous n'avez rien à échanger.
+that would be certain death!	ce serait une mort certaine !
+Blink across lava with unknown range?	Sauter par-dessus la lave à une distance inconnue ?
+Direction? (touch a place)	Dans quelle direction ? (touchez un lieu)
+That food tasted delicious!	Ce repas était délicieux !
+My, what a yummy mango!	Quelle mangue savoureuse !
+You feel much healthier.	Vous vous sentez en bien meilleure santé.
+A shimmering shield coalesces around you.	Un bouclier scintillant se forme autour de vous.
+you no longer fear fire.	vous ne craignez plus le feu.
+You shiver as a chill runs up your spine.	Un frisson vous parcourt le dos.
+you float into the air!	vous vous élevez dans les airs !
+your charm emits a wave of turquoise light that pierces the nearby walls!	le talisman émet une vague de lumière turquoise qui traverse les murs voisins !
+your charm flashes and the form of a mythical guardian coalesces!	le talisman s'illumine et un gardien légendaire apparaît !
+Apply what?	Que voulez-vous utiliser ?
+Really read a cursed scroll?	Lire vraiment un parchemin maudit ?
+this is a scroll of identify.	c'est un parchemin d'identification.
+everything in your pack is already identified.	tout votre sac est déjà identifié.
+Identify what?	Que voulez-vous identifier ?
+your pack glows with a cleansing light, and a malevolent energy disperses.	votre sac luit d'une lumière purifiante et une énergie maléfique se dissipe.
+your pack glows with a cleansing light, but nothing happens.	votre sac luit d'une lumière purifiante, mais rien ne se passe.
+this is a scroll of enchanting.	c'est un parchemin d'enchantement.
+you have nothing that can be enchanted.	vous n'avez rien à améliorer.
+Enchant what?	Que voulez-vous améliorer ?
+Can't enchant that.	Cela ne s'améliore pas.
+a protective golden light surrounds you, but it quickly disperses.	une lumière dorée protectrice vous entoure, puis se dissipe vite.
+a protective golden light covers your empty hands, but it quickly disperses.	une lumière dorée protectrice couvre vos mains vides, puis se dissipe vite.
+sprays of color arc to the ground, forming glyphs where they alight.	des couleurs crépitent vers le sol et des sceaux naissent où elles tombent.
+this scroll has a map on it!	il y a une carte sur ce parchemin !
+the scroll emits a piercing shriek that echoes throughout the dungeon!	le parchemin pousse un cri perçant qui résonne dans tout le donjon !
+the fabric of space ripples, and monsters appear!	le tissu de l'espace ondule et des monstres apparaissent !
+the fabric of space ripples, and a monster appears!	le tissu de l'espace ondule et un monstre apparaît !
+the fabric of space boils violently around you, but nothing happens.	l'espace bouillonne autour de vous, mais rien ne se passe.
+the scroll emits a wave of turquoise light that pierces the nearby walls!	le parchemin émet une vague de lumière turquoise qui traverse les murs voisins !
+Really drink a cursed potion?	Boire vraiment une potion maudite ?
+colors are everywhere! The walls are singing!	des couleurs partout ! Les murs chantent !
+as you uncork the flask, it explodes in flame!	vous ouvrez la fiole et elle explose en flammes !
+your vision flickers as a cloak of darkness settles around you!	votre vue s'obscurcit, un manteau de ténèbres vous couvre !
+vapor pours out of the flask and causes the floor to disappear!	une vapeur sort de la fiole et le sol disparaît !
+newfound strength surges through your body.	une force nouvelle parcourt votre corps.
+caustic gas billows out of the open flask!	un gaz corrosif sort de la fiole ouverte !
+your muscles stiffen as a cloud of pink gas bursts from the open flask!	un gaz rose jaillit de la fiole ouverte et vos muscles se raidissent !
+a shimmering cloud of rainbow-colored gas billows out of the open flask!	un nuage scintillant de gaz arc-en-ciel sort de la fiole ouverte !
+a handful of tiny spores burst out of the open flask!	une poignée de minuscules spores s'échappe de la fiole ouverte !
+you can somehow feel the presence of magic on the level and in your pack.	vous percevez de la magie à ce niveau et dans votre sac.
+you can somehow feel the presence of magic on the level.	vous percevez de la magie à ce niveau.
+you can somehow feel the presence of magic in your pack.	vous percevez de la magie dans votre sac.
+you can somehow feel the absence of magic on the level and in your pack.	vous percevez l'absence de magie à ce niveau et dans votre sac.
+a comforting breeze envelops you, and you no longer fear fire.	une brise agréable vous entoure et vous ne craignez plus le feu.
+you shiver as a chill runs up your spine.	un frisson vous parcourt le dos.
+you feel very strange, as though your body doesn't know how to react!	vous vous sentez très bizarre, comme si votre corps ne savait que faire !
+Remove (unequip) what?	Que voulez-vous retirer ?
+Drop what?	Que voulez-vous poser ?
+There is already something there.	Il y a déjà quelque chose ici.
+No such item.	Vous n'avez pas cet objet.
+you break free!	vous vous libérez !
+You deal no direct damage.	Vous ne blessez pas directement.
+you begin to hallucinate	vous commencez à halluciner
+you are now familiar enough with your weapon to identify it.	vous connaissez assez votre arme pour l'identifier.
+you hear something get destroyed in combat	vous entendez quelque chose se briser au combat
+you hear something die in combat	vous entendez quelque chose mourir au combat
+you hear combat in the distance	vous entendez un combat au loin
+Drained by a cursed ring	Mort : un anneau maudit
+scalding poison fills your veins	un poison brûlant emplit vos veines
+you feel a sense of loss.	vous ressentez une perte.
+Risk stumbling into lava?	Risquer de trébucher dans la lave ?
+Dive into the depths?	Plonger dans les profondeurs ?
+Venture into flame?	Entrer dans les flammes ?
+Venture into dangerous gas?	Entrer dans le gaz dangereux ?
+Step onto the pressure plate?	Marcher sur la dalle de pression ?
+you struggle but cannot free yourself.	vous vous débattez sans pouvoir vous libérer.
+You have not explored that location.	Cet endroit n'est pas encore exploré.
+No path is available.	Aucun chemin n'y mène.
+Not while you're confused.	Pas maintenant, la confusion vous égare.
+Not while you're trapped.	Pas maintenant, vous êtes pris au piège.
+Exploring... touch anywhere to stop.	Exploration... touchez pour arrêter.
+Playing... touch anywhere to stop.	Pilote automatique... touchez pour arrêter.
+you are already there.	vous y êtes déjà.
+You descend.	Vous descendez.
+the crystal archway repels you with a mysterious force!	une force mystérieuse vous repousse de l'arche de cristal !
+(Only the bearer of the Amulet of Yendor may pass.)	(Seul le porteur de l'Amulette de Yendor peut passer.)
+You ascend.	Vous montez.
+The dungeon exit is magically sealed!	La sortie du donjon est scellée par magie !
+you catch fire	vous prenez feu
+A pocket of cool, clean air swirls around you.	Une bulle d'air frais et pur tourbillonne autour de vous.
+A strange force seizes The Warden of Yendor as it falls.	Une force étrange saisit le Gardien de Yendor dans sa chute.
+a pressure plate clicks!	la dalle de pression s'enfonce !
+Your armor trembles and a pocket of clean air swirls around you.	Votre armure tremble et une bulle d'air pur tourbillonne autour de vous.
+you feel much better.	vous vous sentez beaucoup mieux.
+you are starving to death!	vous mourez de faim !
+Fatally poisoned	Empoisonnement mortel
+You plunge downward!	Vous plongez vers le bas !
+You fall into deep water, unharmed.	Vous tombez dans l'eau profonde, sans blessure.
+You are injured by the fall.	La chute vous blesse.
+Killed by a fall	Mort d'une chute
+A strange force seizes you as you fall.	Une force étrange vous saisit dans votre chute.
+you are no longer on fire.	vous ne brûlez plus.
+your preternatural mental sensitivity fades.	votre perception surnaturelle s'estompe.
+the cloak of darkness lifts from your vision.	le manteau de ténèbres quitte vos yeux.
+your hallucinations fade.	les hallucinations cessent.
+you are no longer levitating.	vous ne lévitez plus.
+you no longer feel confused.	votre confusion se dissipe.
+you feel less nauseous.	vous vous sentez moins mal.
+you can move again.	vous pouvez de nouveau bouger.
+your supernatural speed fades.	votre vitesse surnaturelle disparaît.
+your normal speed resumes.	votre vitesse normale revient.
+strength returns to your muscles as the weakening toxin wears off.	le poison affaiblissant se dissipe et vos forces reviennent.
+you no longer feel immune to fire.	vous craignez de nouveau le feu.
+you are no longer invisible.	vous redevenez visible.
+you finish your detailed search of the area.	les environs sont fouillés à fond.
+Starved to death	Mort de faim
+Burned to death	Mort dans les flammes
+Died from poison	Mort par empoisonnement
+better head back to solid ground!	mieux vaut revenir sur la terre ferme !
+you're past the point of no return!	il n'y a plus de retour possible !
+Previous Level	Niveau précédent
+Next Level	Niveau suivant
+Rest until better	Se reposer jusqu'à guérison
+Autopilot	Pilote automatique
+Re-throw at last monster	Relancer sur le dernier monstre
+Easy mode	Mode facile
+Feats	Exploits
+Discovered items	Objets découverts
+View dungeon seed	Afficher le numéro du donjon
+Open saved game	Ouvrir une partie enregistrée
+View saved recording	Revoir un enregistrement
+Save and exit	Enregistrer et quitter
+Unpause	Continuer
+Next Turn	Tour suivant
+Menu	Menu
+Rest	Repos
+Search	Fouiller
+Examine what? (touch a place)	Que voulez-vous explorer ? (touchez un lieu)
+It's too dark to explore!	Il fait trop noir pour explorer !
+I see no path for further exploration.	Aucun chemin pour explorer davantage.
+I see no way down.	Aucun chemin vers le bas.
+I see no way up.	Aucun chemin vers le haut.
+Color effects disabled.	Effets de couleur désactivés.
+Color effects enabled.	Effets de couleur activés.
+Stealth range displayed.	La portée du bruit est affichée.
+Stealth range hidden.	La portée du bruit est masquée.
+Turn on autopilot?	Activer le pilote automatique ?
+Save this game and exit?	Enregistrer la partie et quitter ?
+End this game and begin a new game?	Terminer cette partie et en commencer une nouvelle ?
+Quit and abandon this game? (The save will be deleted.)	Quitter et abandonner cette partie ? (La sauvegarde sera effacée.)
+Quit	Quitter
+-- FEATS --	-- EXPLOITS --
+-- LEGEND --	-- LÉGENDE --
+-- touch anywhere to continue --	-- touchez l'écran --
+-- SCROLLS --	-- PARCHEMINS --
+-- RINGS --	-- ANNEAUX --
+-- POTIONS --	-- POTIONS --
+-- STAFFS --	-- BÂTONS --
+-- WANDS --	-- BAGUETTES --
+-- HIGH SCORES --	-- MEILLEURS SCORES --
+Touch anywhere to continue.	Touchez l'écran.
+Hello and welcome, adventurer, to the Dungeons of Doom!	Bienvenue, aventurier, dans le Donjon du Destin !
+The doors to the dungeon slam shut behind you.	Les portes du donjon se referment derrière vous.
+You die...	Vous mourez...
+...but then you get better.	...puis vous vous sentez mieux.
+Light streams through the portal, and you are teleported out of the dungeon.	Une lumière traverse le portail et vous emporte hors du donjon.
+Congratulations; you have transcended the Dungeons of Doom!	Félicitations, vous avez vaincu le Donjon du Destin !
+You retire in splendor, forever renowned for your remarkable triumph.	Vous vous retirez dans la splendeur, célèbre à jamais pour votre victoire.
+You are bathed in sunlight as you throw open the heavy doors.	Vous ouvrez les lourdes portes et le soleil vous inonde.
+Congratulations; you have escaped from the Dungeons of Doom!	Félicitations, vous avez fui le Donjon du Destin !
+You sell your treasures and live out your days in fame and glory.	Vous vendez vos trésors et finissez vos jours dans la gloire.
+Gold	Or
+The Birthright of Yendor	Héritage de Yendor
+TOTAL:	TOTAL :
+Achievements	Exploits
+Alas, all hope of salvation is lost. You shed scalding tears at your plight.	Hélas, tout espoir de salut est perdu. Vous pleurez à chaudes larmes sur votre sort.
+A dark presence surrounds you, whispering promises of stolen power.	Une présence sombre vous entoure et murmure des promesses de pouvoir volé.
+Succumb to demonic temptation (i.e. enable Easy Mode)?	Céder à la tentation démoniaque (mode facile) ?
+An ancient and terrible evil burrows into your willing flesh!	Un mal ancien et terrible s'insinue dans votre corps consentant !
+Wracked by spasms, your body contorts into an ALL-POWERFUL AMPERSAND!!!	Des spasmes tordent votre corps en une ESPERLUETTE TOUTE-PUISSANTE !!!
+You have a feeling that you will take 20% as much damage from now on.	Vous sentez que vous ne subirez plus que 20 % des blessures.
+But great power comes at a great price -- specifically, a 90% income tax rate.	Mais un grand pouvoir a un grand prix : un impôt de 90 % sur vos revenus.
+The evil dissipates, hissing, from the air around you.	Le mal se dissipe en sifflant autour de vous.
+Wizard Mode	Mode sorcier
+Easy Mode	Mode facile
+Classic Brogue. The endlessly captivating masterpiece of dungeon adventuring.\n\n	Le Brogue classique. Le chef-d'œuvre sans fin des aventures en donjon.\n\n
+Die faster and more often in this quarter-length version of the classic game!\n\n	Mourez plus vite et plus souvent dans cette version quatre fois plus courte !\n\n
+No time? Death wish? Bullet Brogue is for you. Not best for new players!\n\n	Pas le temps ? Envie de mourir ? Bullet Brogue est pour vous. Déconseillé aux débutants !\n\n
+Punishingly difficult. Maliciously alluring. Perfectly normal.\n\n	Punitif. Perfide et tentant. Tout à fait normal.\n\n
+Succumb to temptation and transform into a powerful demon, taking 20% as much damage. But great power comes at a great price -- you keep only 10% of your score.\n\n	Cédez à la tentation et devenez un puissant démon qui ne subit que 20 % des blessures. Mais un grand pouvoir a un grand prix : il ne vous reste que 10 % du score.\n\n
+Play as an invincible wizard that starts with legendary items and is magically reborn after every death. Summon monsters and make them friend or foe. Conjure any item out of thin air. (Your score is not saved.)	Jouez un sorcier invincible qui commence avec des objets légendaires et renaît par magie après chaque mort. Appelez des monstres, amis ou ennemis, et créez n'importe quel objet. (Le score n'est pas enregistré.)
+No applicable files found.	Aucun fichier correspondant.
+-- GAME STATS --	-- STATISTIQUES --
+All Time	Total
+Recent	Récent
+Games Played	Parties jouées
+Won	Victoires
+Win Rate (%)	Réussite (%)
+High Score	Meilleur score
+Most Gold	Plus d'or
+Most Lumenstones	Plus de pierres de lumière
+Deepest Level	Niveau le plus profond
+Average Depth	Profondeur moyenne
+Shortest Win (Turns)	Victoire la plus courte (tours)
+Longest Win Streak	Plus longue série de victoires
+Longest Mastery Streak	Plus longue série de maîtrises
+Current Win Streak	Série de victoires en cours
+Current Mastery Streak	Série de maîtrises en cours
+Reset	Remettre à zéro
+Reset recent stats?	Remettre à zéro les statistiques récentes ?
+Generate dungeon with seed number:	Créer le donjon numéro :
+Open saved game:	Ouvrir une partie enregistrée :
+View recording:	Revoir un enregistrement :
+Playback is out of sync.	La lecture ne correspond pas à l'enregistrement.
+Recording ended prematurely.	L'enregistrement s'arrête trop tôt.
+Yes	Oui
+No	Non
+Close	Fermer
+Continue	Continuer
+Cancel	Annuler
+Explore	Explorer
+Stairs	Escaliers
+Pack	Sac
+Throw	Lancer
+Map	Carte
+Zoom in	Agrandir
+New Game	Nouvelle partie
+New Seeded Game	Nouvelle partie par numéro
+Seeded Game	Partie par numéro
+Load Game	Charger une partie
+Play	Jouer
+View	Revoir
+Change Variant	Changer de variante
+Change Mode	Changer de mode
+View Recording	Revoir un enregistrement
+High Scores	Meilleurs scores
+Game Stats	Statistiques
+Normal Mode	Mode normal
+Normal	Normal
+Easy	Facile
+Wizard	Sorcier
+apply	utiliser
+remove	retirer
+equip	équiper
+drop	poser
+throw	lancer
+call	nommer
+relabel	changer de lettre
+Health	Santé
+Nutrition	Satiété
+food	nourriture
+weapon	arme
+armor	armure
+potion	potion
+scroll	parchemin
+staff	bâton
+wand	baguette
+ring	anneau
+charm	talisman
+gold	or
+amulet	amulette
+key	clé
+abomination	abomination
+dar	dar
+animal	animal
+goblin	gobelin
+ogre	ogre
+undead	mort-vivant
+jelly	gelée
+turret	tourelle
+infernal	infernal
+mage	mage
+waterborne	aquatique
+airborne	volant
+fireborne	de feu
+dragon	dragon
+Overwrite?	Remplacer ?
+File of that name already exists. Overwrite?	Un fichier de ce nom existe déjà. Le remplacer ?
+easy mode	mode facile
+Your pack is full.	Le sac est plein.
+-- touch an item for more info --	-- touchez un objet --
+Inventory	Sac
+-- Press space or click to continue --	-- touchez l'écran --
+""	« | »
+Language	Langue
+life	vie
+strength	force
+telepathy	télépathie
+levitation	lévitation
+detect magic	détection de la magie
+speed	vitesse
+fire immunity	résistance au feu
+invisibility	invisibilité
+caustic gas	gaz corrosif
+paralysis	paralysie
+hallucination	hallucination
+confusion	confusion
+incineration	incinération
+darkness	obscurité
+descent	descente
+creeping death	mort rampante
+enchanting	enchantement
+identify	identification
+teleportation	téléportation
+remove curse	délivrance
+recharging	recharge
+protect armor	protection d'armure
+protect weapon	protection d'arme
+sanctuary	refuge
+sanctity	sanctuaire
+magic mapping	carte magique
+negation	antimagie
+shattering	fracassement
+discord	discorde
+aggravate monsters	colère des monstres
+summon monsters	appel de monstres
+slowness	lenteur
+polymorphism	métamorphose
+domination	domination
+beckoning	attraction
+plenty	abondance
+empowerment	renforcement
+health	santé
+protection	protection
+haste	hâte
+guardian	gardien
+fear immunity	intrépidité
+lightning	foudre
+firebolt	feu
+poison	poison
+tunneling	tunnel
+blinking	saut
+entrancement	transe
+obstruction	obstacle
+conjuration	invocation
+healing	guérison
+clairvoyance	clairvoyance
+stealth	discrétion
+regeneration	régénération
+transference	transfert
+light	lumière
+awareness	vigilance
+wisdom	sagesse
+reaping	moisson
+If the enemy hits an obstruction, it (and any monster it hits) will take damage in proportion to the distance it flew.	Si l'ennemi heurte un obstacle, il se blesse (comme le monstre heurté) selon la distance parcourue.
+the other adjacent enemies	les autres ennemis voisins
+Travel this route?	Suivre ce chemin ?
+Travel this route? (y/n)	Suivre ce chemin ?
+Play from here	Jouer à partir d'ici
+Faster playback	Lecture plus rapide
+Slower playback	Lecture plus lente
+Fast forward to turn	Aller au tour
+Pause	Pause
+Omniscience	Omniscience
+(The player quit at this point.)	(Le joueur a quitté ici.)
+recording ended	fin de l'enregistrement
+Go to turn number:	Aller au tour numéro :
+recording paused.	enregistrement en pause.
+recording unpaused.	l'enregistrement continue.
+Faster	Plus vite
+Slower	Moins vite
+Omniscience enabled.	Omniscience activée.
+Omniscience disabled.	Omniscience désactivée.
+Already reached deepest depth explored	Vous êtes au niveau exploré le plus profond
+Already at end of recording	Fin de l'enregistrement
+Rewind?	Revenir en arrière ?
+File not found.	Fichier introuvable.
+Close recording and begin a new game?	Fermer l'enregistrement et commencer une nouvelle partie ?
+Brogue	Brogue
+The new version could not be downloaded.	Impossible de télécharger la nouvelle version.
+The downloaded file is damaged. Try it again later, please.	Le fichier téléchargé est abîmé. Réessayez plus tard.
+The new version could not be installed.	Impossible d'installer la nouvelle version.
+The new version is installed. The game will be saved and closed, then start it again.	La nouvelle version est installée. La partie va être enregistrée et fermée, relancez-la ensuite.
+There is no connection to the internet.	Pas de connexion à Internet.
+The list of versions could not be loaded.	Impossible de lire la liste des versions.
+You have the newest version.	Vous avez la dernière version :
+There is a new version:	Nouvelle version :
+You have:	Vous avez :
+Install	Installer
+Later	Plus tard
+
+[patterns]
+A strange and horrifying creature of the earth's deepest places, larger than an ogre but capable of squeezing through tiny openings. When hungry, the underworm will burrow behind the walls of a cavern and lurk dormant and motionless -- often for months -- until <he|she|it> can feel the telltale vibrations of nearby prey.	Créature étrange et horrible des lieux les plus profonds, plus grande qu'un ogre et pourtant capable de passer par de minuscules ouvertures. Affamé, le ver des profondeurs s'enfouit derrière les parois et y reste immobile, souvent des mois, jusqu'à sentir vibrer une proie.
+An ancient serpent of the world's deepest places, the dragon's immense form belies its lightning-quick speed and testifies to <his|her|its> breathtaking strength. An undying furnace of white-hot flames burns within <his|her|its> scaly hide, and few could withstand a single moment under <his|her|its> infernal lash.	Le dragon est un reptile ancien des lieux les plus profonds du monde. Son corps immense trompe : il est vif comme l'éclair et d'une force stupéfiante. Une fournaise éternelle de flammes blanches brûle sous ses écailles, et peu y survivraient un seul instant.
+When used, the charm will emit a wave of anti-magic up to {d} spaces away, negating all magical effects on you and on creatures and dropped items in your field of view. It will recharge in {d} turns. (If the charm is enchanted, it will reach up to {d} spaces and recharge in {d} turns.)	Le talisman émet une vague d'antimagie jusqu'à {1} cases, qui annule la magie sur vous, les créatures et les objets au sol visibles. Recharge en {2} tours. (Amélioré : {3} cases, recharge en {4}.)
+The desiccated form of an ancient sorcerer, animated by dark arts and lust for power, commands the obedience of the infernal planes. <his|her|its> essence is anchored to reality by a phylactery that is always in <his|her|its> possession, and the lich cannot die unless <his|her|its> phylactery is destroyed.	Le corps desséché d'un sorcier ancien, animé par les arts sombres et la soif de pouvoir, commande aux plans infernaux. Un phylactère qu'elle garde toujours sur elle l'ancre au réel. Tant qu'il existe, la liche ne peut mourir.
+The unicorn's flowing mane and tail shine with rainbow light, <his|her|its> horn glows with healing and protective magic, and <his|her|its> eyes implore you to always chase your dreams. Unicorns are rumored to be attracted to virgins -- is there a hint of accusation in <his|her|its> gaze?	La crinière et la queue de la licorne brillent d'un arc-en-ciel, sa corne luit de magie curative et protectrice, et ses yeux vous supplient de toujours suivre vos rêves. On dit que les licornes aiment les vierges. N'y a-t-il pas un reproche dans ce regard ?
+When used, the charm will turn you invisible for {d} turns and recharge in {d} turns. While invisible, monsters more than two spaces away cannot track you. (If the charm is enchanted, the invisibility will last {d} turns and it will recharge in {d} turns.)	Le talisman vous rend invisible pendant {1} tours et se recharge en {2}. Les monstres à plus de deux cases ne peuvent pas vous suivre. (Amélioré : {3} tours, recharge en {4}.)
+A tiny humanoid sparkles in the gloom, the hum of <his|her|its> beating wings punctuated by intermittent peals of high-pitched laughter. What <he|she|it> lacks in physical endurance, <he|she|it> makes up for with <his|her|its> wealth of mischievous magical abilities.	Une minuscule silhouette scintille dans la pénombre. Des éclats de rire aigus coupent le bourdonnement de ses ailes. Peu robuste, la fée se rattrape par une foule de sorts espiègles.
+This staff deals damage to any creature that it hits, unless the creature is immune to fire. (If the staff is enchanted, its average damage will increase by {d}%.) It also sets creatures and flammable terrain on fire.	Ce bâton blesse toute créature touchée, sauf si elle résiste au feu, et enflamme créatures et terrain combustible. (Amélioré, sa blessure moyenne augmente de {1} %.)
+This seething, towering nightmare of fleshy tentacles slinks through the bowels of the world. The tentacle horror's incredible strength and regeneration make <him|her|it> one of the most fearsome creatures of the dungeon.	Ce cauchemar grouillant de tentacules charnus rampe dans les entrailles du monde. Sa force incroyable et sa régénération font de l'horreur à tentacules l'une des créatures les plus redoutées du donjon.
+When used, the charm will shield you for up to 20 turns for up to {d}% of your total health and recharge in {d} turns. (If the charm is enchanted, it will shield up to {d}% of your total health and recharge in {d} turns.)	Le talisman vous protège jusqu'à 20 tours, à hauteur de {1} % de votre santé, et se recharge en {2} tours. (Amélioré : {3} %, {4} tours.)
+The horrifying bog monster dwells beneath the surface of mud-filled swamps. When <his|her|its> prey ventures into the mud, the bog monster will ensnare the unsuspecting victim in <his|her|its> pale tentacles and squeeze its life away.	L'horrible monstre des marais vit sous la surface de la boue. Quand une proie s'y aventure, il la saisit de ses tentacules pâles et lui ôte la vie en la serrant.
+This legendary bird shines with a brilliant light, and <his|her|its> wings crackle and pop like embers as they beat the air. When <he|she|it> dies, legend has it that an egg will form and a newborn phoenix will rise from its ashes.	Cet oiseau légendaire brille d'un éclat vif et ses ailes crépitent comme des braises. On dit qu'à sa mort un œuf se forme et qu'un nouveau phénix renaît des cendres.
+A silhouette of mournful rage against an empty backdrop, the phantom slips through the dungeon invisibly in clear air, leaving behind glowing droplets of ectoplasm and the cries of <his|her|its> unsuspecting victims.	Silhouette de rage plaintive sur fond de vide, le fantôme glisse invisible dans l'air pur et ne laisse derrière lui que des gouttes d'ectoplasme lumineux et les cris de ses victimes.
+A statue animated by an ancient and tireless magic, the golem does not regenerate and attacks with only moderate strength, but <his|her|its> stone form can withstand incredible damage before collapsing into rubble.	Le golem est une statue animée par une magie ancienne et infatigable. Il ne guérit pas et frappe modérément, mais son corps de pierre encaisse des coups incroyables avant de tomber en gravats.
+The zombie is the accursed product of a long-forgotten ritual. Perpetually decaying flesh hangs from <his|her|its> bones in shreds and releases a flammable stench that will induce violent nausea with one whiff.	Le zombie est le fruit maudit d'un rituel oublié. Sa chair toujours pourrissante pend en lambeaux et dégage une puanteur inflammable qui donne la nausée au premier souffle.
+This rare subspecies of bloat is little more than a thin membrane surrounding a bladder of highly explosive gases. The slightest stress will cause <him|her|it> to rupture in spectacular and deadly fashion.	Cette baudruche rare n'est qu'une fine membrane autour d'une vessie de gaz très explosif. La moindre pression la fait éclater de façon spectaculaire et mortelle.
+When used, a guardian will materialize for {d} turns, and the charm will recharge in {d} turns. (If the charm is enchanted, the guardian will last for {d} turns and the charm will recharge in {d} turns.)	Le talisman appelle un gardien pendant {1} tours et se recharge en {2}. (Amélioré : {3} tours, recharge en {4}.)
+An enormous, disfigured creature covered in phlegm and warts, the troll regenerates very quickly and attacks with astonishing strength. Many adventures have ended at <his|her|its> misshapen hands.	Le troll est une énorme créature difforme, couverte de glaires et de verrues. Il guérit très vite et frappe avec une force stupéfiante. Bien des aventures ont fini entre ses mains tordues.
+Each blow that you land with a weapon will recharge your staffs and charms by {d} turns per point of damage dealt. (If the ring is enchanted, this will {r} to {d} turns per point of damage.)	Chaque point de blessure infligé à l'arme recharge bâtons et talismans de {1} tours. (Amélioré : {3}.)
+Faint golden lights swirl and fluoresce beneath the stone<'s|s'> surface. Lumenstones are said to contain mysterious properties of untold power, but for you, they mean one thing: riches.	De faibles lueurs dorées tourbillonnent sous la surface de la pierre. On prête aux pierres de lumière un pouvoir immense, mais pour vous elles ne signifient qu'une chose : la richesse.
+Each blow that you land with a weapon will drain your staffs and charms by {d} turns per point of damage dealt. (If the ring is enchanted, this will {r} to {d} turns per point of damage.)	Chaque point de blessure infligé à l'arme vide bâtons et talismans de {1} tours. (Amélioré : {3}.)
+When used, the charm will grant you immunity to fire for {d} turns and recharge in {d} turns. (If the charm is enchanted, the immunity will last {d} turns and it will recharge in {d} turns.)	Le talisman vous protège du feu pendant {1} tours et se recharge en {2}. (Amélioré : {3} tours, recharge en {4}.)
+When used, the charm will recharge your staffs (though not your wands or charms), after which it will recharge in {d} turns. (If the charm is enchanted, it will recharge in {d} turns.)	Le talisman recharge vos bâtons (pas les baguettes ni les talismans), puis se recharge en {1} tours. (Amélioré : {2}.)
+This mangrove dryad is as old as the earth, and <his|her|its> gnarled figure houses an ancient power. When angered, <he|she|it> can call upon the forces of nature to bind <his|her|its> foes and tear them to shreds.	Cette dryade de mangrove est aussi vieille que la terre, et une puissance ancienne dort dans son corps noueux. En colère, elle appelle les forces de la nature pour lier et déchirer ses ennemis.
+When used, the charm will lift you off the ground for {d} turns and recharge in {d} turns. (If the charm is enchanted, the levitation will last {d} turns and it will recharge in {d} turns.)	Le talisman vous fait léviter pendant {1} tours et se recharge en {2}. (Amélioré : {3} tours, recharge en {4}.)
+When used, the charm will dissolve the nearby walls up to {d} spaces away, and recharge in {d} turns. (If the charm is enchanted, it will reach up to {d} spaces and recharge in {d} turns.)	Le talisman dissout les murs jusqu'à {1} cases et se recharge en {2} tours. (Amélioré : {3} cases, {4} tours.)
+It will reduce the damage of inbound attacks by a random amount between 1 and {d}, which is {d}% of your current maximum health. (If the {n} is enchanted, this maximum amount will <remain at|increase to> {d}.)	Elle réduit chaque blessure d'une valeur au hasard de 1 à {1}, soit {2} % de votre santé maximale. (Améliorée : jusqu'à {4}.)
+When used, the charm will grant you telepathy for {d} turns and recharge in {d} turns. (If the charm is enchanted, the telepathy will last {d} turns and it will recharge in {d} turns.)	Le talisman vous donne la télépathie pendant {1} tours et se recharge en {2}. (Amélioré : {3} tours, recharge en {4}.)
+When worn, {d}% of your own spells will deflect from their target -- including directly back at you {d}% of the time. (If the armor is enchanted, these will decrease to {d}% and {d}%.)	{1} % de vos propres sorts sont déviés de leur cible, dont {2} % droit sur vous. (Améliorée : {3} % et {4} %.)
+A jelly subsisting on a diet of acid mounds will eventually express the characteristics of <his|her|its> prey, corroding any unprotected weapons or armor that come in contact with <him|her|it>.	Une gelée qui se nourrit de monticules d'acide finit par prendre les traits de sa proie et corrode toute arme ou armure non protégée qui la touche.
+When worn, you will deflect {d}% of incoming spells -- including directly back at their source {d}% of the time. (If the armor is enchanted, these will increase to {d}% and {d}%.)	Vous déviez {1} % des sorts reçus, dont {2} % droit sur leur auteur. (Améliorée : {3} % et {4} %.)
+The wraith's hollow eye sockets stare hungrily at the world from <his|her|its> emaciated frame, and <his|her|its> long, bloodstained nails grope ceaselessly at the air for a fresh victim.	Les orbites creuses du spectre fixent le monde avec avidité, et ses longs ongles tachés de sang cherchent sans cesse une nouvelle victime.
+When used, the charm will haste you for {d} turns and recharge in {d} turns. (If the charm is enchanted, the haste will last {d} turns and it will recharge in {d} turns.)	Le talisman vous accélère pendant {1} tours et se recharge en {2}. (Amélioré : {3} tours, recharge en {4}.)
+When used, the charm will heal {d}% of your health and recharge in {d} turns. (If the charm is enchanted, it will heal {d}% of your health and recharge in {d} turns.)	Le talisman soigne {1} % de votre santé et se recharge en {2} tours. (Amélioré : {3} %, {4} tours.)
+{d}% of the time that it hits an enemy, {d} spectral {r} will spring into being with accuracy and attack power equal to your own, and will dissipate {d} turns later.	Lors de {1} % des touches apparaissent des armes spectrales (nombre : {2}) aussi précises et fortes que vous. Elles disparaissent après {4} tours.
+Dealing direct damage to a creature (whether in melee or otherwise) will heal you by {d}% of the damage dealt. (If the ring is enchanted, this will {r} to {d}%.)	Blesser directement une créature vous soigne de {1} % de la blessure. (Amélioré : {3} %.)
+Dealing direct damage to a creature (whether in melee or otherwise) will harm you by {d}% of the damage dealt. (If the ring is enchanted, this will {r} to {d}%.)	Blesser directement une créature vous coûte {1} % de la blessure. (Amélioré : {3} %.)
+This staff deals damage to every creature in its line of fire; nothing is immune. (If the staff is enchanted, its average damage will increase by {d}%.)	Ce bâton blesse toutes les créatures sur sa ligne de tir, sans exception. (Amélioré, sa blessure moyenne augmente de {1} %.)
+With this ring equipped, you will regenerate all of your health in {d} turns (instead of {d}). (If the ring is enchanted, this will decrease to {d} turns.)	Avec cet anneau, vous regagnez toute votre santé en {1} tours (au lieu de {2}). (Amélioré : {3} tours.)
+Any enemy that attacks you will itself be wounded by {d}% of the damage that it inflicts. (If the {n} is enchanted, this percentage will increase to {d}%.)	L'ennemi qui vous attaque subit {1} % de la blessure infligée. (Améliorée : {3} %.)
+When used, the charm will teleport you elsewhere in the dungeon and recharge in {d} turns. (If the charm is enchanted, it will recharge in {d} turns.)	Le talisman vous téléporte ailleurs dans le donjon et se recharge en {1} tours. (Amélioré : {2}.)
+This tentacled nightmare will emerge from the subterranean waters to ensnare and devour any creature foolish enough to set foot into <his|her|its> lake.	Ce cauchemar à tentacules surgit des eaux souterraines pour saisir et dévorer quiconque ose entrer dans son lac.
+When worn, your staffs will recharge at {d}% of their normal rate. (If the ring is enchanted, the rate will increase to {d}% of the normal rate.)	Vos bâtons se rechargent à {1} % du rythme normal. (Amélioré : {2} %.)
+This goblin carries no weapon, and <his|her|its> eyes sparkle with golden light. <he|she|it> can invoke a powerful shielding magic to protect <his|her|its> escorts from harm.	Ce gobelin ne porte pas d'arme et ses yeux brillent d'une lumière dorée. Il sait appeler une puissante magie pour protéger ses compagnons.
+Sometimes, when it hits an enemy, spectral {r} will spring into being with accuracy and attack power equal to your own, and will dissipate {r}.	Parfois, une touche fait apparaître des armes spectrales aussi précises et fortes que vous, qui disparaissent peu après.
+This staff will shield a creature for up to 20 turns against up to {d} damage. (If the staff is enchanted, this will increase to {d} damage.)	Ce bâton protège une créature pendant 20 tours au plus contre {1} points de blessure. (Amélioré : {2}.)
+This rare subspecies of bloat is filled with a peculiar vapor that, if released, will cause the floor to vanish out from underneath <him|her|it>.	Cette baudruche rare est pleine d'une vapeur étrange. Libérée, elle fait disparaître le sol sous elle.
+The enormous, warty toad secretes a powerful hallucinogenic slime to befuddle the senses of any creatures that come in contact with <him|her|it>.	L'énorme crapaud verruqueux sécrète une bave hallucinogène qui trouble les sens de quiconque le touche.
+An elemental creature from another plane of existence, the infernal flamedancer burns with such intensity that <he|she|it> is painful to behold.	Le danseur de flammes est un élémentaire venu d'un autre plan. Il brûle si fort que le regarder fait mal.
+The bolt from this staff will poison any creature that it hits for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	La décharge de ce bâton empoisonne la créature touchée pendant {1} tours. (Amélioré : {2} tours.)
+A whirling desert storm given human shape, the ifrit's twin scimitars flicker in the darkness and <his|her|its> eyes burn with otherworldly zeal.	L'ifrit est une tempête du désert à forme humaine. Ses deux cimeterres scintillent dans le noir et ses yeux brûlent d'une ardeur surnaturelle.
+This vampire lives a solitary life deep underground, consuming any warm-blooded creature unfortunate enough to venture near <his|her|its> lair.	Ce vampire vit seul loin sous terre et dévore toute créature à sang chaud assez malchanceuse pour approcher de son repaire.
+This staff will compel its target to mirror your movements for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	La cible imite vos mouvements pendant {1} tours. (Amélioré : {2} tours.)
+The spider's red eyes pierce the darkness in search of enemies to ensnare with <his|her|its> projectile webs and dissolve with deadly poison.	Les yeux rouges de l'araignée percent le noir en quête d'ennemis à piéger de ses toiles et à dissoudre d'un poison mortel.
+When worn, 33% of the time that an enemy's attack connects, {d} allied spectral duplicate<s|> of your attacker will appear for 3 turns.	Lors de 33 % des touches ennemies, des copies spectrales alliées de l'attaquant apparaissent pour 3 tours. Nombre : {1}.
+This contraption hums with electrical charge that <his|her|its> embedded crystals and magical sigils can direct at intruders in deadly arcs.	Cet engin bourdonne d'électricité, que ses cristaux et ses sceaux magiques dirigent sur les intrus en arcs mortels.
+This staff will cause its target to move twice as fast for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	La cible va deux fois plus vite pendant {1} tours. (Amélioré : {2} tours.)
+A rare mutation has caused suckered tentacles to sprout from <his|her|its> frame, increasing <his|her|its> health and allowing <him|her|it> to grapple with <his|her|its> prey.	Une mutation rare a donné à cette créature des tentacules à ventouses, plus de santé et le don de retenir ses proies.
+Taller, stronger and smarter than other goblins, the warlord commands the loyalty of <his|her|its> kind and can summon them into battle.	Plus grand, plus fort et plus malin que les autres gobelins, le chef de guerre jouit de leur loyauté et peut les appeler au combat.
+This goblin is covered with glowing sigils that pulse with power. <he|she|it> can call into existence phantom blades to attack <his|her|its> foes.	Des signes lumineux et puissants couvrent ce gobelin. Il sait appeler des lames spectrales qui attaquent ses ennemis.
+The bolt from this staff will dissolve {d} layers of obstruction. (If the staff is enchanted, this will increase to {d} layers.)	La décharge de ce bâton dissout des couches d'obstacle : {1}. (Amélioré : {2}.)
+A bladder of deadly gas buoys the bloat through the air, <his|her|its> thin veinous membrane ready to rupture at the slightest stress.	Une vessie de gaz mortel fait flotter la baudruche. Sa fine membrane veinée est prête à céder à la moindre pression.
+This blob of jet-black goo is as rare as <he|she|it> is deadly. Few creatures of the dungeon can withstand <his|her|its> caustic assault. Beware.	Cette masse de bave noire est aussi rare que mortelle. Peu de créatures du donjon résistent à son attaque corrosive. Méfiez-vous.
+Its runic effect will almost never activate because of your inadequate strength, but sometimes, when it hits an enemy, {r}.	Faute de force, sa rune n'agit presque jamais, mais parfois, lors d'une touche : {1}.
+An elf of the deep, the dar blademaster leaps toward <his|her|its> enemies with frightening speed to engage in deadly swordplay.	Elfe des profondeurs, le bretteur dar bondit sur ses ennemis avec une vitesse effrayante pour un duel mortel.
+<this|these> parchment<s|> <is|are> covered with indecipherable writing, and bear<s|> a title of "{r}." Who knows what <it|they> will do when read aloud?	Une écriture indéchiffrable couvre ce parchemin intitulé « {1} ». Qui sait ce qu'il fera, lu à voix haute ?
+This staff will heal its target by {d}% of its maximum health. (If the staff is enchanted, this will increase to {d}%.)	Ce bâton soigne la cible de {1} % de sa santé maximale. (Amélioré : {2} %.)
+The eel slips silently through the subterranean lake, waiting for unsuspecting prey to set foot in <his|her|its> dark waters.	L'anguille glisse en silence dans le lac souterrain et attend qu'une proie sans méfiance entre dans ses eaux sombres.
+{n} has a {d}% chance to hit you, typically hits for {d}% of your current health, and at worst, could defeat you in {d} hit<s|>.	{1} a {2} % de chances de vous toucher, ôte d'ordinaire {3} % de votre santé actuelle et peut au pire vous vaincre en {4} {4#coup|coups}.
+This metal band is adorned with a<n|> {j} gem that glitters in the darkness. Who knows what effect it has when worn?	Cet anneau de métal porte une gemme qui brille dans le noir : {1b}. Qui sait ce qu'il fait une fois porté ?
+This staff enables you to teleport up to {d} spaces. (If the staff is enchanted, this will increase to {d} spaces.)	Ce bâton vous téléporte jusqu'à {1} cases. (Amélioré : {2} cases.)
+{n} {p} that hits for {d} damage, typically hits for {d}% of your current health, and at worst, could defeat you in {d} hit<s|>.	{1} {2} : blessure {3}, d'ordinaire {4} % de votre santé actuelle, au pire une défaite en {5} {5#coup|coups}.
+{n} has a {d}% chance to poison you, typically poisons for {d} turns, and at worst, could fatally poison you in {d} hit<s|>.	{1} a {2} % de chances de vous empoisonner, d'ordinaire pour {3} tours, et peut au pire vous tuer ainsi en {4} {4#coup|coups}.
+This ogre is bent with age, but what <he|she|it> has lost in physical strength, <he|she|it> has more than gained in occult power.	L'âge a courbé cet ogre, mais ce qu'il a perdu en force, il l'a largement regagné en pouvoir occulte.
+This trickster demon moves with astonishing speed and delights in stealing from <his|her|its> enemies and blinking away.	Ce démon farceur se déplace à une vitesse stupéfiante, adore voler ses ennemis et s'éclipser.
+{d} phantom blades will be called into service. (If the staff is enchanted, this will increase to {d} blades.)	Nombre de lames spectrales appelées : {1}. (Amélioré : {2}.)
+You have a {d}% chance to hit {n}, typically hit for {d}% of <his|her|its> current health, and at best, could defeat <him|her|it> in {d} hit<s|>.	Vous avez {1} % de chances de toucher, ôtez d'ordinaire {3} % de sa santé actuelle et pouvez au mieux vaincre en {4} {4#coup|coups}.
+This ring provides magical sight with a radius of {d}. (If the ring is enchanted, this will increase to {d}.)	Cet anneau donne une vue magique jusqu'à {1} cases. (Amélioré : {2}.)
+The {n} has {d} charge<s|> remaining out of a maximum of {d} charge<s|>, and<, with your current rings,|> recovers a charge in approximately {d} turns.	Charges restantes : {2} sur {3}. Une charge revient en {4} tours environ.
+It is impervious to corrosion when attacking a<n|> {t}, and will never fail to slay one in a single stroke.	Tue toujours d'un seul coup les créatures de ce type : {1}. Leur acide ne l'abîme pas.
+This staff will cause discord for {d} turns. (If the staff is enchanted, this will increase to {d} turns.)	Ce bâton sème la discorde pendant {1} tours. (Amélioré : {2} tours.)
+It will reveal its secrets if worn for {d}< more|> turn<s|>, and until then it will function, at best, as a {d} ring.	Il révélera ses secrets après {1} tours porté. D'ici là, il agit au mieux comme un anneau {2}.
+Wielding the {n}<, assuming it has no hidden properties,|> will increase your current accuracy by {d}%, and will increase your current damage by {d}%.	Avec cette arme, votre précision augmente de {2} % et vos blessures de {3} %.
+This ring magically blinds you to a radius of {d}. (If the ring is enchanted, this will decrease to {d}.)	Cet anneau vous rend magiquement aveugle jusqu'à {1} cases. (Amélioré : {2}.)
+Mischievous trickster that <he|she|it> is, the monkey lives to steal shiny trinkets from passing adventurers.	Farceur incorrigible, le singe vit pour voler des babioles brillantes aux aventuriers de passage.
+Ancient ogres versed in the eldritch arts have assembled this totem and imbued <him|her|it> with occult power.	D'anciens ogres versés dans les arts occultes ont assemblé ce totem et l'ont chargé de pouvoir.
+Often hunting in packs, leathery wings and keen senses guide the vampire bat unerringly to <his|her|its> prey.	Les chauves-souris vampires chassent souvent en bande. Leurs ailes de cuir et leurs sens aiguisés les mènent droit à leur proie.
+This monstrous centipede's incisors are imbued with a horrible venom that will slowly kill <his|her|its> prey.	Les crocs de ce mille-pattes géant portent un venin horrible qui tue lentement sa proie.
+<he|she|it> has been infested by deadly lichen spores; poisonous fungus will spread from <his|her|its> corpse when <he|she|it> dies.	Des spores de lichen mortelles l'ont infesté. À sa mort, un champignon venimeux sortira du cadavre.
+(If the {n} is enchanted, the chance will increase to {d}% and the duration will increase to {d} turns.)	(Après amélioration : {2} % de chances et {3} tours.)
+A spectral outline of a knight carrying a battleaxe casts an ethereal light on <his|her|its> surroundings.	La silhouette spectrale d'un chevalier à la hache de guerre répand une lumière éthérée.
+The acid mound squelches softly across the ground, leaving a trail of hissing goo in <his|her|its> path.	Le monticule d'acide rampe mollement sur le sol et laisse une traînée de bave sifflante.
+A rare mutation has hardened <his|her|its> flesh, increasing <his|her|its> health and power but compromising <his|her|its> speed.	Une mutation rare a durci sa chair : plus de santé et de force, mais moins de vitesse.
+Wands of this type can be found with {d} to {d} charges. Enchanting this wand will add {d} charge<s|>.	Ces baguettes ont de {1} à {2} charges. Une amélioration en ajoute {3}.
+(If the {n} is enchanted, the chance will increase to {d}% and the distance will increase to {d}.)	(Après amélioration : {2} % de chances et {3} cases.)
+This lumbering creature carries an enormous club that <he|she|it> can swing with incredible force.	Cette lourde créature porte une énorme massue qu'elle manie avec une force incroyable.
+A rare mutation causes <him|her|it> to poison <his|her|its> victims and sap their strength with every attack.	Par une mutation rare, chacune de ses attaques empoisonne et affaiblit la victime.
+{d}% of the time that it hits an enemy, the enemy will be flung up to {d} spaces backward.	Lors de {1} % des touches, l'ennemi est projeté jusqu'à {2} cases en arrière.
+The {n} bear<s|> no intrinsic enchantment, <and|but> <carries|carry> an additional <bonus|penalty> of {d} because of your <excess|inadequate> strength.	L'objet n'a pas d'amélioration propre, votre force y ajoute {2}.
+Wielding the {n}<, assuming it has no hidden properties,|> will <increase|decrease> your current accuracy by {d}%, and will <increase|decrease> your current damage by {d}%.	Changement par rapport à l'arme actuelle : précision {2} %, blessures {3} %.
+You hold the {n} at the ready, and because it is cursed, you are powerless to let go.	Vous tenez cet objet et, comme il est maudit, vous ne pouvez pas le lâcher.
+The {n} is on your finger, and because it is cursed, you are powerless to remove it.	L'anneau est à votre doigt et, comme il est maudit, vous ne pouvez pas le retirer.
+You have used this wand {d} time<s|>, but do not know how many charges, if any, remain.	Utilisations de cette baguette : {1}. Vous ignorez combien de charges restent.
+Goblins have created this makeshift totem and imbued <him|her|it> with a shamanistic power.	Des gobelins ont fabriqué ce totem de fortune et l'ont chargé d'un pouvoir chamanique.
+You are wearing the {n}, and because it is cursed, you are powerless to remove it.	Vous portez cet objet et, comme il est maudit, vous ne pouvez pas le retirer.
+This gnarled {j} staff is warm to the touch. Who knows what it will do when used?	Ce bâton noueux est chaud au toucher : {1b}. Qui sait ce qu'il fait ?
+A wand of domination will have a {d}% chance of success at {r} current health level.	À ce niveau de santé, la baguette de domination a {1} % de chances de réussir.
+The dar battlemage's eyes glow like embers and <his|her|its> hands radiate an occult heat.	Les yeux du mage de bataille dar brillent comme des braises et une chaleur occulte sort de ses mains.
+The {n} has a maximum of {d} charge<s|>, and<, with your current rings,|> recovers a charge in approximately {d} turns.	Charges au maximum : {2}. Une charge revient en {3} tours environ.
+The {n} bear<s|> an intrinsic <enchantment|penalty> of {d}, <and|but> <carries|carry> an additional <bonus|penalty> of {d} because of your <excess|inadequate> strength.	L'amélioration propre de l'objet est de {2}, votre force y ajoute {3}.
+the missing item must be replaced before you can access the remaining items.	il faut d'abord remettre l'objet manquant.
+The dar priestess carries a host of religious relics that jangle as <he|she|it> walks.	La prêtresse dar porte une foule de reliques sacrées qui tintent à chaque pas.
+<this|these> <flask|flasks> contain<s|> a swirling {j} liquid. Who knows what <it|they> will do when drunk or thrown?	Un liquide tourbillonne dans la fiole, couleur : {1b}. Qui sait ce qu'il fait, bu ou lancé ?
+This thin {j} wand is warm to the touch. Who knows what it will do when used?	Cette fine baguette est chaude au toucher : {1b}. Qui sait ce qu'elle fait ?
+The jackal prowls the caverns for intruders to rend with <his|her|its> powerful jaws.	Le chacal rôde dans les cavernes en quête d'intrus à déchirer de ses puissantes mâchoires.
+Glowing runes of an indecipherable language run down the length of the {n}.	Des runes lumineuses d'une langue inconnue courent le long de l'arme.
+The {n} bear<s|> no intrinsic enchantment, <and|but> <carries|carry> a< |n additional ><bonus|penalty> of {d} because of your <excess|inadequate> strength.	L'objet n'a pas d'amélioration propre, votre force y ajoute {2}.
+You stagger under the weight of the {n}; {d} more strength would be ideal.	Vous chancelez sous le poids de l'objet, il vous manque {2} de force.
+{d}% of the time that it hits an enemy, {t} by 50% of its maximum health.	{1} % des touches : {2} de 50 % de la santé maximale.
+(If the {n} is enchanted, the number of duplicates will increase to {d}.)	(Après amélioration, nombre de copies : {2}.)
+A wand of domination will always succeed at {r} current health level.	À ce niveau de santé, la baguette de domination réussit toujours.
+Bolts from your {r} that hit {n} will be reflected directly back at you.	Cette créature vous renvoie directement les décharges de vos bâtons et baguettes.
+Retrieve the Amulet of Yendor from the {r} floor and escape with it!	Prenez l'Amulette de Yendor au niveau 26 et remontez avec elle !
+Glowing runes of an indecipherable language spiral around the {n}.	Des runes lumineuses d'une langue inconnue s'enroulent autour de l'armure.
+{n} has a {d}% chance to poison you and typically poisons for {d} turns.	{1} a {2} % de chances de vous empoisonner, d'ordinaire pour {3} tours.
+The {n} bear<s|> an intrinsic <enchantment|penalty> of {d}, <and|but> <carries|carry> a< |n additional ><bonus|penalty> of {d} because of your <excess|inadequate> strength.	L'amélioration propre de l'objet est de {2}, votre force y ajoute {3}.
+a surge of energy courses through your pack, recharging your {r}.	une vague d'énergie parcourt votre sac et recharge bâtons et talismans.
+You can feel an aura of benevolent magic radiating from the {n}.	Vous sentez une magie bienveillante émaner de cet objet.
+A rare mutation will cause <him|her|it> to explode violently when <he|she|it> dies.	Par une mutation rare, cette créature explose violemment à sa mort.
+You're not hungry enough to fully enjoy the {n}. Eat it anyway?	Vous n'avez pas assez faim pour bien en profiter. Manger {1} quand même ?
+Your {n} emits a flash of light, and {r}spectral duplicate<s|> appear<s|>!	{1y} s'illumine et des copies spectrales apparaissent !
+you wince as your grip involuntarily tightens around your {n}.	vous grimacez, votre main se crispe malgré vous sur l'objet : {1b}.
+{n} swirls with dark sorcery as the lich regenerates its form!	Le phylactère tourbillonne de magie sombre et la liche reprend corps !
+A wand of domination will have no effect on objects like {n}.	La baguette de domination n'a aucun effet sur de tels objets.
+Your {n} ({r}) will hit {n} for between {d}% and {d}% of <his|her|its> current health.	{1y} ({2}) lui ôtera de {4} à {5} % de sa santé actuelle.
+{n} bursts, leaving behind an expanding cloud of caustic gas!	{1} éclate et laisse un nuage de gaz corrosif !
+A rare mutation has coated <his|her|its> flesh with reflective scales.	Une mutation rare a couvert sa chair d'écailles réfléchissantes.
+No charges remain. Enchanting this wand will add {d} charge<s|>.	Plus aucune charge. Une amélioration en ajoute {1}.
+bursts, leaving behind an expanding cloud of caustic gas!	éclate et laisse un nuage de gaz corrosif !
+You can barely lift the {n}; {d} more strength would be ideal.	Vous soulevez l'objet à grand-peine, il vous manque {2} de force.
+A wand of domination will fail at {r} current health level.	À ce niveau de santé, la baguette de domination échouera.
+{n} also has special traits that can be removed by a {r}: it {l}.	{1} a aussi des dons que l'antimagie peut ôter : {3}.
+{d} charge<s|> remain<s|>. Enchanting this wand will add {d} charge<s|>.	Charges restantes : {1}. Une amélioration en ajoute {2}.
+you choke and gag on the overpowering stench of decay.	une puanteur insupportable de pourriture vous étouffe.
+you are now familiar enough with your {n} to identify it.	vous connaissez maintenant assez cet objet : {1b}.
+{n} plummets from above and splatters against the ground!	{1} tombe d'en haut et s'écrase au sol !
+(If the {n} is enchanted, the chance will increase to {d}%.)	(Après amélioration : {2} % de chances.)
+(If the {n} is enchanted, the chance will increase to {d}%{r})	(Après amélioration : {2} % de chances.)
+you can detect the aura of the Amulet of Yendor here.	vous percevez ici l'aura de l'Amulette de Yendor.
+{n} chokes and gags on the overpowering stench of decay.	{1} suffoque dans une odeur de pourriture.
+You can feel a malevolent magic lurking within the {n}.	Vous sentez une magie malveillante tapie dans cet objet.
+Equipping the {n} will increase your stealth range by {d}.	Porter cet objet augmente la portée de votre bruit de {2}.
+Equipping the {n} will decrease your stealth range by {d}.	Porter cet objet réduit la portée de votre bruit de {2}.
+the flask shatters and {j} liquid splashes harmlessly {r}.	la fiole se brise et son liquide se répand sans danger. Sa couleur : {1b}.
+{n} bursts, causing the floor underneath <him|her|it> to disappear!	{1} éclate et le sol disparaît dessous !
+A rare mutation allows <him|her|it> to heal <himself|herself|itself> with every attack.	Par une mutation rare, chacune de ses attaques soigne cette créature.
+It will reveal its secrets if you defeat {d}< more|> <enemy|enemies> with it.	Il révélera ses secrets après ce nombre d'ennemis vaincus : {1}.
+{n} has special traits that can be removed by a {r}: it {l}.	{1} a des dons que l'antimagie peut ôter : {3}.
+{n} spreads his cloak and bursts into a cloud of bats!	{1} déploie sa cape et se change en nuée de chauves-souris !
+It offers complete protection from any attacking {t}.	Protège entièrement des attaques de ce type de créature : {1}.
+You cannot unequip your {n}; it appears to be cursed.	Impossible de retirer {1y}, l'objet semble maudit.
+{n} bursts as a newborn phoenix rises from the ashes!	{1} éclate et un nouveau phénix renaît des cendres !
+It will never fail to slay a<n|> {t} in a single stroke.	Tue toujours d'un seul coup les créatures de ce type : {1}.
+{d}% of the time that it hits an enemy, {t} for {d} turns.	{1} % des touches : {2} (tours : {3}).
+Your {n} fizzles; it must be out of charges for now.	{1y} crachote, les charges sont épuisées pour l'instant.
+you can detect the aura of benevolent magic here.	vous percevez ici l'aura d'une magie bienveillante.
+you can detect the aura of malevolent magic here.	vous percevez ici l'aura d'une magie malveillante.
+you can detect the aura of mysterious magic here.	vous percevez ici l'aura d'une magie mystérieuse.
+You are not yet hungry enough to fully enjoy a {n}.	Vous n'avez pas encore assez faim pour bien profiter de cela : {1b}.
+Wearing the {n}<, assuming it has no hidden properties,|> will result in an armor rating of {d}.	Avec cette armure, votre protection sera de {2}.
+you launch {n} backward with the force of your blow	la force de votre coup projette {1a} en arrière
+you free the grateful {n} and gain a faithful ally.	vous libérez {1ta} et gagnez un allié fidèle.
+you have developed a telepathic bond with your {n}.	un lien télépathique vous unit à votre allié : {1b}.
+Your {n} ({r}) will poison {n} for {d}% of <his|her|its> current health.	{1y} ({2}) lui ôtera par le poison {4} % de sa santé actuelle.
+Your {n} flashes, and spectral images of {n} appear!	{1y} s'illumine et des images spectrales apparaissent : {2b} !
+It will reveal its secrets if worn for {d}< more|> turn<s|>.	Il révélera ses secrets après {1} tours porté.
+<{n}|the scroll|your charm> emits a wave of unsettling purple radiation!	Une vague de lumière violette inquiétante se répand !
+Your {n} pulses, and the damage is shared with {t}!	{1y} palpite et la blessure se partage entre les voisins !
+The {n} also <carries|carry> a <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Votre force ajoute {2} à l'objet.
+your {n} tightens around your finger painfully.	{1y} vous serre douloureusement le doigt.
+your {n} trembles and time freezes for a moment	{1y} tremble et le temps se fige un instant
+{n} falls from above and crashes to the ground!	{1} tombe d'en haut et s'écrase au sol !
+A rare mutation greatly enhances <his|her|its> mobility.	Une mutation rare améliore beaucoup sa mobilité.
+time will stop while you take an extra turn	le temps s'arrête et vous gagnez un tour
+your {n} pulses and you are wracked with pain!	{1y} palpite et la douleur vous transperce !
+you can perceive the faint outline of {n} in {n}.	vous distinguez une faible silhouette ({2b}) : {1b}.
+unable to control your hunger, you eat a {n}.	votre faim l'emporte et vous mangez {1a}.
+It will increase your maximum health by {d}%{r}.	Augmente votre santé maximale de {1} %.
+your {n} seizes you with a malevolent force.	{1y} vous saisit d'une force maléfique.
+you can sense a small psychic emanation {r}.	vous percevez ici l'esprit d'une petite créature.
+you can sense a large psychic emanation {r}.	vous percevez ici l'esprit d'une grande créature.
+It will increase your maximum health by {d}{r}.	Augmente votre santé maximale de {1}.
+You are hungry enough to fully enjoy a {n}.	Vous avez assez faim pour bien profiter de cela : {1b}.
+<Escaped|Mastered> the Dungeons of Doom with a lumenstone!	Donjon du Destin vaincu, avec une pierre de lumière !
+<Escaped|Mastered> the Dungeons of Doom with {d} lumenstones!	Donjon du Destin vaincu, pierres de lumière : {1} !
+The {n} <carries|carry> a <bonus|penalty> of {d} because of your <excess|inadequate> strength.	Votre force ajoute {2} à l'objet.
+<{n}|the scroll|your charm> emits a numbing torrent of anti-magic!	Un torrent engourdissant d'antimagie se répand !
+a protective golden light covers your {n}.	une lumière dorée protectrice couvre {1ya}.
+you struggle but {n} is holding your legs!	vous vous débattez, mais {1} vous tient les jambes !
+you cannot move; {n} is holding your legs!	vous ne pouvez pas bouger, {1} vous tient les jambes !
+the lichen's grasping tendrils poison {n}.	les filaments du lichen empoisonnent {1a}.
+The {n} bear<s|> an intrinsic enchantment of {d}	L'amélioration propre de l'objet est de {2}
+{d}% of the time that it hits an enemy, {t}.	{1} % des touches : {2}.
+your {n} constricts around you painfully.	{1y} vous serre douloureusement.
+A wand of domination will not affect {n}.	La baguette de domination n'a pas d'effet sur cette créature.
+Are you sure you want to throw your {n}?	Lancer vraiment {1ya} ?
+you can't; your {n} appear<s|> to be cursed.	impossible, {1y} semble porter une malédiction.
+flames suddenly explode out of your {n}!	des flammes jaillissent soudain de votre armure !
+the runes on your {n} glow protectively.	les runes brillent d'un éclat protecteur : {1b}.
+{t} on depth {d} with treasure worth {d} gold.	{1}, profondeur {2}, trésors pour {3} d'or.
+your {n} gleam<s|> briefly in the darkness.	{1y} luit un instant dans le noir.
+<he|she|it> seems ready to learn something new.	Cette créature semble prête à apprendre quelque chose.
+your {n} pulses and absorbs the damage.	{1y} palpite et absorbe la blessure.
+a pressure plate clicks underneath {n}!	une dalle de pression s'enfonce sous {1} !
+{n} chants in a harsh, guttural tongue!	{1} psalmodie dans une langue rauque et gutturale !
+Sometimes, when it hits an enemy, {t}.	Parfois, lors d'une touche : {1}.
+You last used it {d}, {d} and {d} turns ago.	Dernières utilisations il y a {1}, {2} et {3} tours.
+Your {n} fizzles; it must be depleted.	{1y} crachote, les charges sont épuisées.
+<you heal completely and |>your maximum health increases by {d}%.	votre santé maximale augmente de {1} %.
+<he|she|it> seems ready to learn {d} new talents.	Cette créature peut apprendre de nouveaux dons, nombre : {1}.
+your {n} pulses and {n} shudders in pain!	{1y} palpite et {2} frémit de douleur !
+{n} swoops into the cavern from above.	{1} plonge d'en haut dans la caverne.
+the runes on your {n} gleam balefully.	les runes brillent d'un éclat sinistre : {1b}.
+Your pack is too full to pick up {n}.	Votre sac est trop plein pour ramasser {1a}.
+(You found <it|them|this> in a vault on depth {d}.)	(Trouvé dans un caveau, profondeur {1}.)
+The {n} bear<s|> an intrinsic penalty of {d}	La pénalité propre de l'objet est de {2}
+The {n} bear<s|> no intrinsic enchantment	L'objet n'a pas d'amélioration propre
+<you heal completely and |>your maximum health increases by {d}.	votre santé maximale augmente de {1}.
+your {n} pulses and absorbs the blow!	{1y} palpite et absorbe le coup !
+your pack is lighter; {n} float<s|> away.	votre sac s'allège, le courant emporte {1a}.
+You last used it {d} and {d} turns ago.	Dernières utilisations il y a {1} et {2} tours.
+Your {n} hasn't finished recharging.	{1y} n'a pas fini de se recharger.
+Are you sure you want to attack {n}?	Attaquer vraiment {1a} ?
+HP {d}/{d}  Str {d}  Armor {d}  Depth {d}  Gold {d}	Vie {1}/{2}  Force {3}  Arm. {4}  Prof. {5}  Or {6}
+{n} detonates with terrifying force!	{1} explose avec une force terrifiante !
+The {n} cannot be corroded by acid.	L'acide n'abîme pas cet objet.
+{n} is stripped of <his|her|its|your> special traits.	{1} perd ses dons particuliers.
+{n} resists the bolt of domination.	{1} résiste au rayon de domination.
+a malevolent force leaves your {n}.	une force maléfique quitte l'objet : {1b}.
+{n} writhes helplessly on dry land.	{1} se tord, sans défense, sur la terre ferme.
+Dungeon seed #{d}; turn #{d}; {r}version {r}	Donjon n° {1}, tour {2}, version {4}
+{n} rasps a terrifying incantation!	{1} râle une incantation terrifiante !
+{n} lets loose a deafening war cry!	{1} pousse un cri de guerre assourdissant !
+{r} -- press any key to continue --	-- touchez l'écran --
+{n} is stripped of <his|her|its|your> special traits	{1} perd ses dons particuliers
+Your {n} will slay {n} in one stroke.	{1y} tuera cette créature d'un seul coup.
+{n} is consumed by the {n} instantly!	{1} périt aussitôt ({2b}) !
+A pile of {d} shining gold coins.	Un tas de pièces d'or brillantes : {1}.
+{n} falls to the ground, lifeless	{1} tombe au sol sans vie
+Throw <a|your> {n} where? (touch a place)	Où lancer {1a} ? (touchez un lieu)
+Mastered the Dungeons of Doom!	Donjon du Destin vaincu !
+Glowing runes of {k} adorn the {n}.	Des runes lumineuses {1} ornent l'objet.
+You have room for {d} more item<s|>.	Place pour d'autres objets : {1}.
+Your {n} renders you immune to {n}.	{1y} vous en protège : {2b}.
+your {n} pulses and {n} drops dead!	{1y} palpite et {2} tombe raide !
+your {n} suddenly feels heavier!	{1y} vous semble soudain plus lourd !
+Escaped the Dungeons of Doom!	Donjon du Destin fui !
+Press <?> for help at any time.	L'aide se trouve dans le menu.
+the enemy will die instantly	l'ennemi meurt aussitôt
+Degrade your {n} by attacking {n}?	Attaquer et abîmer votre arme ? ({1b})
+the enemy will be paralyzed	l'ennemi est paralysé
+You hold the {n} at the ready.	Vous tenez cet objet prêt en main.
+You last used it {d} turn<s|> ago.	Dernière utilisation il y a {1} {1#tour|tours}.
+Your {n} ({r}) will <destroy|kill> {n} in one hit.	{1y} ({2}) tuera cette créature en une touche.
+{n} is immune to your attacks.	{1} ne craint pas vos attaques.
+{n} float<s|> away in the current!	{1} part avec le courant !
+you feel faint with hunger< and have no food|>.	vous défaillez de faim.
+you found {d} pieces of gold.	vous trouvez {1} pièces d'or.
+the runes fade from your {n}.	les runes s'effacent : {1b}.
+the enemy will be confused	l'ennemi est désorienté
+{n} dissipates into thin air.	{1} se dissipe dans l'air.
+{n} shatters into tiny pieces	{1} se brise en mille morceaux
+Really drink a potion of {k}?	Boire vraiment une potion {1} ?
+Your {n} ({r}) will not affect {n}.	{1y} ({2}) n'a pas d'effet sur cette créature.
+you remember seeing {n} here.	vous vous souvenez d'avoir vu {1a} ici.
+you feel weak with hunger< and have no food|>.	la faim vous affaiblit.
+{t} with treasure worth {d} gold	{1}, trésors pour {2} d'or
+{n} shatter<s|> from the strain!	{1} se brise sous l'effort !
+The {n} plunge<s|> out of sight!	{1t} disparaît dans les profondeurs !
+<It|If it has no hidden properties, it> has an armor rating of {d}.	Sa protection est de {1}.
+{n} dissipates into thin air	{1} se dissipe dans l'air
+the bolt reflects off of {n}	le rayon se réfléchit, cible : {1b}
+Really read a scroll of {k}?	Lire vraiment un parchemin {1} ?
+Quit on depth {d} with {d} gold	Abandon, profondeur {1}, or {2}
+you found {d} piece<s|> of gold	vous trouvez {1} {1#pièce|pièces} d'or
+the enemy will be slowed	l'ennemi est ralenti
+the enemy will be healed	l'ennemi est soigné
+the enemy will be cloned	l'ennemi est dédoublé
+Your {n} ({r}) will not harm {n}.	{1y} ({2}) ne blessera pas cette créature.
+{n} deals no direct damage.	{1} ne blesse pas directement.
+you are hovering above {n}.	vous flottez, sous vous : {1b}.
+(You found <it|them|this> on depth {d}.)	(Trouvé à la profondeur {1}.)
+the enemy will be flung	l'ennemi est projeté
+The {n} is on your finger.	L'anneau est à votre doigt.
+{n} is bound to your will!	{1} se soumet à votre volonté !
+Now <wielding|wearing> {n} instead of your {n}.	Équipé : {1b}, avant : {2b}.
+{n} is being held captive.	{1} est en captivité.
+you expect {n} to be here.	il devrait y avoir {1} ici.
+you are stuck fast in {n}!	vous voilà coincé : {1b} !
+you feel very confused!	une grande confusion vous envahit !
+Killed by a<n|> {n} on depth {d}.	Mort : {1b}, profondeur {2}.
+{n} plunges out of sight!	{1} disparaît dans les profondeurs !
+Failed(-)  Achieved(+)	Échoué(-)  Réussi(+)
+Killed by a<n|> {n} on depth {d}	Mort : {1b}, profondeur {2}
+Killed by a reflected {n}	Mort : {1b}, par réflexion
+{t} on depth {d} with {d} gold.	{1}, profondeur {2}, or {3}.
+You are wearing the {n}.	Vous portez cet objet.
+{n} <is|are> already labeled ({r}).	{1} porte déjà cette lettre ({2}).
+Your {n} has no charges.	Plus de charges : {1b}.
+{n} begins {r} the fallen {n}.	{1} se penche sur un corps : {3b}.
+{n} looks very confused!	{1} semble très confus !
+[{r}] Hide color effects	[{1}] Sans effets de couleur
+[{r}] Show stealth range	[{1}] Montrer la portée du bruit
+Quit and abandon game	Quitter et abandonner la partie
+{t} on depth {d} with {d} gold	{1}, profondeur {2}, or {3}
+your {n} <was|were> not equipped.	{1y} n'était pas équipé.
+you are no longer <wielding|wearing> {n}.	vous retirez : {1b}.
+{n} looks very confused	{1} semble très confus
+your {n} has recharged.	{1y} a fini de se recharger.
+Quit to title screen	Retour à l'accueil
+{n} gestures ominously!	{1} fait des gestes menaçants !
+you already know {n} <this is|these are|is|are>.	vous connaissez déjà cet objet.
+{n} <is destroyed|dies> when {n} slams into <him|her|it>	{1} meurt, percuté par {2}
+{n} is frozen in place	{1} se fige sur place
+you vomit profusely	vous vomissez abondamment
+{n} is stuck fast in {n}!	{1} reste coincé ({2b}) !
+you zap your {n} at {n}.	vous utilisez {1ya} sur {2}.
+you use your {n} to {r}.	vous utilisez {1ya}.
+Free the captive {n}?	Libérer {1ta} ?
+you are paralyzed!	vous ne pouvez plus bouger !
+{n}: {d}% health, asleep	{1b} : {2} % de santé, dort
+you now have {n} ({r}).	vous avez {1a} ({2}).
+Relabeled {n} as ({r});	Nouvelle lettre : {1b} ({2});
+you can't apply {n}.	cela ne s'utilise pas : {1b}.
+another {n} appears!	un autre apparaît : {1b} !
+{n} <is destroyed|dies> on impact with {n}	{1} meurt sous le choc ({2b})
+{n} vomits profusely	{1} vomit abondamment
+Free the captive?	Libérer la créature captive ?
+you plunge into {n}!	vous plongez : {1b} !
+Check for updates	Mises à jour
+(Your {n} must be {r}.)	(L'objet doit être prêt.)
+{t}, amulet in hand.	{1}, l'amulette en main.
+you now have {n} ({r})	vous avez {1a} ({2})
+{n} looks healthier	{1} semble aller mieux
+you deflect the {n}	vous déviez {1ta}
+{n} incants darkly!	{1} incante sombrement !
+{n} dies of poison.	{1} meurt du poison.
+{n} finished {r} the {n}.	{1} a fini, corps : {3b}.
+Below you lies {t}.	Sous vous : {1}.
+{t}, amulet in hand	{1}, l'amulette en main
+Already at turn {d}	Déjà au tour {1}
+{n} <looks|look> very confused!	{1} semble très confus !
+{n} looks stronger	{1} semble plus fort
+{n} splits in two!	{1} se divise en deux !
+your {n} corrodes!	{1y} se corrode !
+{n} slams against {n}	{1} heurte {2a}
+{n} <is|are> {w}, burning, <over|through|across|in|on> {n}.	{1} brûle et {2} ({3b}).
+you use your {n} {r}.	vous utilisez {1ya}.
+you are hungry< and have no food|>.	vous avez faim.
+Stealth range: {d}	Portée du bruit : {1}
+Quit on depth {d}.	Abandon, profondeur {1}.
+you feel {r}sick.	vous avez la nausée.
+{n} is entranced!	{1} entre en transe !
+{n} deflects the {n}	{1} dévie {2ta}
+Zapping your {n}:	Vous utilisez {1ya} :
+you zap your {n}.	vous utilisez {1ya}.
+{n} is trapped <in|on> {n}.	{1} est pris au piège ({2b}).
+{n} is your ally.	{1} est de votre côté.
+your {n} weakens!	{1y} s'affaiblit !
+{n} is paralyzed!	{1} ne peut plus bouger !
+Quit on depth {d}	Abandon, profondeur {1}
+Str: {d} Armor: {d}?	Force : {1}  Armure : {2} ?
+you feel {r}sick	vous avez la nausée
+the {n} missed {n}.	{1t} manque {2a}.
+You dropped {n}.	Vous posez {1a}.
+Your {r} will <destroy|kill|negate|strip|shatter> {n}{r}.	Votre magie peut détruire ou neutraliser cette cible.
+{n} catches fire	{1} prend feu
+-- Depth: {d} --	-- Profondeur : {1} --
+Str: {d} Armor: {d}	Force : {1}  Armure : {2}
+you ate the {n}.	vous mangez {1ta}.
+inscribe: {n} "	inscrire : {1b} "
+{n} looks {r}sick.	{1} semble mal en point.
+{n} float<s|> away.	{1} part au fil de l'eau.
+Game number {d}	Partie n° {1}
+Killed by a<n|> {n}	Mort : {1b}
+you missed {n}	vous manquez {1a}
+{n} missed you	{1} vous manque
+{n} seizes you	{1} vous saisit
+{n} looks {r}sick	{1} semble mal en point
+{n} slows down	{1} ralentit
+you sense {n}.	vous percevez {1a}.
+{t} on depth {d}.	{1}, profondeur {2}.
+the {n} hits {n}	{1t} touche {2a}
+the {n} hit {n}.	{1t} touche {2a}.
+you hear {n} <die|get destroyed>	vous entendez mourir {1a}
+{n} suddenly <dies|shatters>	{1} meurt soudain
+{n} engulfs {n}.	{1} engloutit {2a}.
+{d}% poisoned	poison {1} %
+{t} on depth {d}	{1}, profondeur {2}
+Killed by {n}	Mort : {1b}
+{n}: {d}% health	{1b} : {2} % de santé
+{n} seizes {n}!	{1} saisit {2a} !
+{n} burn<s|> up!	{1} part en fumée !
+{n} <is|are> {w}<, burning,|> over {n}.	{1} {2} ({3b}).
+you see {n}.	vous voyez {1a}.
+{n} ignore<s|> {n}.	{1} ignore {2a}.
+{n} missed {n}	{1} manque {2a}
+{n} hurls {n}.	{1} lance {2a}.
+<Relabeled|relabeled|R|r> {n} as ({r}).	Nouvelle lettre : {1b} ({2}).
+{n} burns <up|to death>.	{1} périt dans les flammes.
+{n} stole {n}!	{1} vole {2a} !
+{n} appears	{1} apparaît
+{t} (many)	{1} (en nombre)
+{n} <look|looks|feel> <very|fatally> sick	{1} semble mal en point
+Now <wielding|wearing> {n}.	Équipé : {1b}.
+{n} now {l}!	{1} {2} désormais !
+{n} has {n}.	{1} a {2a}.
+{n} dies.	{1} meurt.
+Turn {d}/{d}	Tour {1}/{2}
+Gold: {d}	Or : {1}
+Saved.	Enregistré.
+{n} {v} you	{1} vous {2}
+you {v} {n}	vous {1} {2a}
+{n} <destroyed|killed|dispatched|defeated|destroys|kills> you	{1} vous terrasse
+{n} <is|are> {w}<, burning,|> <over|through|across|in|on> {n}.	{1} {2} ({3b}).
+you <destroyed|destroy> {n}	vous détruisez {1a}
+you <killed|dispatched|defeated|kill> {n}	vous terrassez {1a}
+you <see|sense|hear|find> {n}	vous voyez {1a}
+the {n}	{1t}
+{t} (x{d})	{1} (×{2})
+{r} ({d}%)	{1} ({2} %)
+<You are now|you are now> <wielding|wearing> {n}.	Équipé : {1b}.
+{n} <is destroyed by|dies in> {n}.	{1} meurt ({2b}).
+{n} <destroyed|killed|dispatched|defeated|destroys|kills> {n}	{1} terrasse {2a}
+{n} {v} {n}	{1} {2} {3a}
+<this is|these are> {n}.	C'est {1}.
+{n} {l}.	{1} {2}.
+{n} {p}!	{1} {2} !
+{n} {p}	{1} {2}
+
+[nouns]
+you	p;vous
+your legs	p;vos jambes
+something	n;quelque chose
+it	n;il;lui;le
+he	m;il;lui;le
+him	m;il;lui;le
+she	f;elle;elle;la
+they	p;ils;eux;les
+them	p;ils;eux;les
+itself	n;lui-même
+yourself	p;vous-même
+rat	m;rat
+kobold	m;kobold
+jackal	m;chacal
+eel	f';anguille
+monkey	m;singe
+bloat	f;baudruche
+pit bloat	f;baudruche des fosses
+goblin	m;gobelin
+goblin conjurer	m;gobelin invocateur
+goblin mystic	m;gobelin mystique
+goblin totem	m;totem gobelin
+goblin archer	m;gobelin archer
+pink jelly	f;gelée rose
+toad	m;crapaud
+vampire bat	f;chauve-souris vampire
+arrow turret	f;tourelle à flèches
+acid mound	m;monticule d'acide
+centipede	m;mille-pattes
+ogre	m';ogre
+bog monster	m;monstre des marais
+ogre totem	m;totem ogre
+spider	f';araignée
+spark turret	f;tourelle à étincelles
+wisp	m;feu follet
+will-o-the-wisp	m;feu follet
+wraith	m;spectre
+zombie	m;zombie
+troll	m;troll
+ogre shaman	m';ogre chaman
+naga	m;naga
+salamander	f;salamandre
+explosive bloat	f;baudruche explosive
+dar blademaster	m;bretteur dar
+dar priestess	f;prêtresse dar
+dar battlemage	m;mage de bataille dar
+acidic jelly	f;gelée acide
+acid jelly	f;gelée acide
+centaur	m;centaure
+underworm	m;ver des profondeurs
+sentinel	f;sentinelle
+dart turret	f;tourelle à dards
+kraken	m;kraken
+lich	f;liche
+phylactery	m;phylactère
+pixie	f;fée
+phantom	m;fantôme
+flame turret	f;tourelle de feu
+imp	m;diablotin
+fury	f;furie
+revenant	m;revenant
+tentacle horror	f';horreur à tentacules
+golem	m;golem
+dragon	m;dragon
+goblin warlord	m;gobelin chef de guerre
+black jelly	f;gelée noire
+vampire	m;vampire
+flamedancer	m;danseur de flammes
+spectral blade	f;lame spectrale
+spectral sword	f';épée spectrale
+spectral image	f';image spectrale
+spectral clone	m;clone spectral
+spectral hammer	m;marteau spectral
+spectral pike	f;pique spectrale
+spectral axe	f;hache spectrale
+spectral weapon	f';arme spectrale
+stone guardian	m;gardien
+winged guardian	m;gardien ailé
+guardian spirit	m';esprit gardien
+Warden of Yendor	m;Gardien de Yendor
+Yendor Warden	m;Gardien de Yendor
+mirrored totem	m;totem miroir
+unicorn	f;licorne
+ifrit	m';ifrit
+phoenix	m;phénix
+phoenix egg	m';œuf de phénix
+mangrove dryad	f;dryade de mangrove
+mango	f;mangue;;;mangues
+food	m;repas;;;repas
+ration of food	f;ration;;;rations
+rations of food	p;rations
+scroll	m;parchemin;;;parchemins
+potion	f;potion;;;potions
+wand	f;baguette;;;baguettes
+staff	m;bâton;;;bâtons
+ring	m';anneau;;;anneaux
+charm	m;talisman;;;talismans
+gold piece	f;pièce d'or;;;pièces d'or
+Amulet of Yendor	f';Amulette de Yendor
+amulet of yendor	f';Amulette de Yendor
+lumenstone	f;pierre de lumière;;;pierres de lumière
+door key	f;clé de porte
+cage key	f;clé de cage
+crystal orb	f;sphère de cristal
+unknown item	m';objet inconnu;;;objets inconnus
+dagger	f;dague;;;dagues
+sword	f';épée;;;épées
+broadsword	f;claymore;;;claymores
+whip	m;fouet;;;fouets
+rapier	f;rapière;;;rapières
+flail	m;fléau;;;fléaux
+mace	f;masse;;;masses
+war hammer	m;marteau de guerre;;;marteaux de guerre
+hammer	m;marteau;;;marteaux
+spear	f;lance;;;lances
+war pike	f;pique de guerre;;;piques de guerre
+axe	f;hache;;;haches
+war axe	f;hache de guerre;;;haches de guerre
+dart	m;dard;;;dards
+incendiary dart	m;dard incendiaire;;;dards incendiaires
+javelin	m;javelot;;;javelots
+leather armor	f';armure de cuir;;;armures de cuir
+scale mail	f';armure d'écailles;;;armures d'écailles
+chain mail	f;cotte de mailles;;;cottes de mailles
+banded mail	f';armure à bandes;;;armures à bandes
+splint mail	f';armure lamellaire;;;armures lamellaires
+plate armor	f';armure de plaques;;;armures de plaques
+weapon	f';arme;;;armes
+armor	f';armure;;;armures
+item	m';objet;;;objets
+bolt	m;rayon
+teleportation spell	m;sort de téléportation
+slowing spell	m;sort de lenteur
+polymorph spell	m;sort de métamorphose
+negation magic	f';antimagie
+domination spell	m;sort de domination
+beckoning spell	m;sort d'attraction
+spell of plenty	m;sort d'abondance
+invisibility magic	m;sort d'invisibilité
+empowerment sorcery	m;sort de renforcement
+lightning	m';éclair
+flame	m;jet de feu
+poison ray	m;rayon empoisonné
+tunneling magic	m;sort de tunnel
+blink trajectory	m;trajet de saut
+entrancement ray	m;rayon de transe
+obstruction magic	m;sort d'obstacle
+spell of discord	m;sort de discorde
+conjuration magic	m;sort d'invocation
+healing magic	m;sort de guérison
+haste spell	m;sort de hâte
+protection magic	m;sort de protection
+spiderweb	f;toile d'araignée
+spark	f';étincelle
+dragonfire	m;feu de dragon
+arrow	f;flèche;;;flèches
+poisoned dart	m;dard empoisonné;;;dards empoisonnés
+growing vines	p;ronces rampantes
+here	n;ici
+unknown terrain	m;terrain inconnu
+chilly void	m;vide glacé
+rough granite wall	m;mur de granit brut
+ground	m;sol
+carpet	m;tapis
+marble ground	m;sol de marbre
+stone wall	m;mur de pierre
+wooden door	f;porte en bois
+open door	f;porte ouverte
+locked iron door	f;porte de fer verrouillée
+open iron door	f;porte de fer ouverte
+downward staircase	p;escaliers vers le bas
+upward staircase	p;escaliers vers le haut
+dungeon exit	f;sortie du donjon
+crystal portal	m;portail de cristal
+wall-mounted torch	f;torche murale
+crystal formation	f;formation cristalline
+heavy portcullis	f;lourde grille
+dry wooden barricade	f;barricade de bois sec
+fallen torch	f;torche tombée
+sputtering torch	f;torche crépitante
+lever	m;levier
+inactive lever	m;levier inactif
+marble statue	f;statue de marbre
+cracking statue	f;statue fissurée
+stone archway	f';arche de pierre
+candle-lit altar	m';autel aux bougies
+iron cage	f;cage de fer
+stone pedestal	m;piédestal de pierre
+open cage	f;cage ouverte
+locked iron cage	f;cage de fer verrouillée
+sealed coffin	m;cercueil fermé
+empty coffin	m;cercueil vide
+caustic gas trap	m;piège à gaz corrosif
+trap door	f;trappe
+hole	m;trou
+paralysis trigger	m;déclencheur de paralysie
+inactive gas vent	m';évent inactif
+confusion trap	m;piège de confusion
+fire trap	m;piège à feu
+flood trap	m;piège d'inondation
+net trap	m;piège à filet
+alarm trap	m;piège d'alarme
+gas vent	m';évent à gaz
+steam vent	m';évent à vapeur
+pressure plate	f;dalle de pression
+inactive pressure plate	f;dalle de pression enfoncée
+magical glyph	m;sceau magique
+glowing glyph	m;sceau lumineux
+glass dewar of caustic gas	m;récipient de gaz corrosif
+glass dewar of confusion gas	m;récipient de gaz déroutant
+glass dewar of paralytic gas	m;récipient de gaz paralysant
+glass dewar of methane gas	m;récipient de méthane
+murky waters	f';eau trouble
+shallow water	f';eau peu profonde
+bog	m;marais
+chasm	m;gouffre
+brink of a chasm	m;bord du gouffre
+edge of a chasm	m;bord du gouffre
+crumbling ground	m;sol qui s'effrite
+lava	f;lave
+cooling lava	f;lave qui refroidit
+patch of sunlight	m;coin ensoleillé
+patch of shadows	m;coin d'ombre
+hissing brimstone	m;soufre sifflant
+obsidian ground	m;sol d'obsidienne
+rickety rope bridge	m;pont de corde branlant
+plummeting bridge	m;pont qui s'effondre
+stone bridge	m;pont de pierre
+translucent ground	m;sol translucide
+sloshing water	f';eau clapotante
+grass-like fungus	m;champignon herbeux
+withered fungus	m;champignon flétri
+luminescent fungus	m;champignon lumineux
+deadly lichen	m;lichen mortel
+lichen	m;lichen
+filthy hay	m;foin sale
+pool of blood	f;flaque de sang
+pool of green blood	f;flaque de sang vert
+pool of purple blood	f;flaque de sang violet
+puddle of acid	f;flaque d'acide
+puddle of vomit	f;flaque de vomi
+puddle of urine	f;flaque d'urine
+unicorn poop	m;crottin de licorne
+pool of worm entrails	p;entrailles de ver
+pile of ashes	m;tas de cendre
+burned carpet	m;tapis brûlé
+puddle of water	f;flaque d'eau
+pile of bones	m;tas d'os
+pile of rubble	m;tas de gravats
+pile of filthy effects	m;tas de choses sales
+shattered glass	p;éclats
+ectoplasmic residue	p;restes d'ectoplasme
+sputtering embers	p;braises crépitantes
+net	m;filet
+dense foliage	f;végétation dense
+dead foliage	f;végétation morte
+trampled foliage	f;végétation piétinée
+luminescent fungal forest	f;forêt de champignons lumineux
+trampled fungal foliage	p;champignons piétinés
+green crystal	m;cristal vert
+dissolving crystal	m;cristal qui se dissout
+sacred glyph	m;signe sacré
+iron manacle	p;fers
+blinding light	f;lumière aveuglante
+red glow	f;lueur rouge
+billowing flames	p;flammes tourbillonnantes
+sulfurous flames	p;flammes de soufre
+clouds of infernal flame	p;flammes infernales
+cloud of infernal flame	m;nuage de flammes infernales
+cloud of burning gas	m;nuage de gaz en feu
+violent explosion	f;violente explosion
+flash of fire	m';éclair de feu
+crackling flames	p;flammes crépitantes
+greasy flames	p;flammes grasses
+cloud of caustic gas	m;nuage de gaz corrosif
+cloud of confusion gas	m;nuage de gaz déroutant
+cloud of putrescence	m;nuage de pourriture
+cloud of putrid smoke	m;nuage de fumée putride
+cloud of paralytic gas	m;nuage de gaz paralysant
+cloud of explosive gas	m;nuage de gaz explosif
+cloud of scalding steam	m;nuage de vapeur brûlante
+cloud of supernatural darkness	m;nuage de ténèbres surnaturelles
+cloud of healing spores	m;nuage de spores curatives
+bloodwort stalk	f;tige de sanguinaire
+bloodwort pod	f;gousse de sanguinaire
+abandoned bedroll	f;couche abandonnée
+luminescent waters	f';eau lumineuse
+thorned vines	p;ronces
+tuft of grass	f;touffe d'herbe
+commutation altar	m';autel d'échange
+scorched altar	m';autel noirci
+glowing glass pipes	p;tubes de verre lumineux
+charred glass pipes	p;tubes de verre noircis
+resurrection altar	m';autel de résurrection
+sacrificial altar	m';autel de sacrifice
+sacrifice altar	m';autel de sacrifice
+sacrificial pit	f;fosse de sacrifice
+demonic statue	f;statue de démon
+broken statue	f;statue brisée
+cracking wall	m;mur fissuré
+darkened crystal globe	m;globe de cristal éteint
+shining crystal globe	m;globe de cristal lumineux
+ceremonial brazier	m;foyer rituel
+mud floor	m;sol de terre battue
+mud-covered wall	m;mur couvert de terre
+hanging animal skins	p;peaux de bêtes suspendues
+
+[adj]
+crimson	carmin|carmin|carmin|carmin|carmin
+scarlet	écarlate|écarlate|écarlate|écarlate|écarlates
+orange	orange|orange|orange|orange|orange
+yellow	jaune|jaune|jaune|jaune|jaunes
+green	vert|vert|verte|vert|verts|vertes
+blue	bleu|bleu|bleue|bleu|bleus|bleues
+indigo	indigo|indigo|indigo|indigo|indigo
+violet	violet|violet|violette|violet|violets|violettes
+puce	puce|puce|puce|puce|puce
+mauve	mauve|mauve|mauve|mauve|mauves
+burgundy	bordeaux|bordeaux|bordeaux|bordeaux|bordeaux
+turquoise	turquoise|turquoise|turquoise|turquoise|turquoise
+aquamarine	aigue-marine|aigue-marine|aigue-marine|aigue-marine|aigue-marine
+gray	gris|gris|grise|gris|gris|grises
+pink	rose|rose|rose|rose|roses
+white	blanc|blanc|blanche|blanc|blancs|blanches
+lavender	lavande|lavande|lavande|lavande|lavande
+tan	beige|beige|beige|beige|beiges
+brown	brun|brun|brune|brun|bruns|brunes
+cyan	cyan|cyan|cyan|cyan|cyan
+black	noir|noir|noire|noir|noirs|noires
+teak	>de teck
+oak	>de chêne
+redwood	>de séquoia
+rowan	>de sorbier
+willow	>de saule
+mahogany	>d'acajou
+pinewood	>de pin
+maple	>d'érable
+bamboo	>de bambou
+ironwood	>de bois de fer
+pearwood	>de poirier
+birch	>de bouleau
+cherry	>de cerisier
+eucalyptus	>d'eucalyptus
+walnut	>de noyer
+cedar	>de cèdre
+rosewood	>de palissandre
+yew	>d'if
+sandalwood	>de santal
+hickory	>de caryer
+hemlock	>de genévrier
+bronze	>de bronze
+steel	>d'acier
+brass	>de laiton
+pewter	>d'étain
+nickel	>de nickel
+copper	>de cuivre
+aluminum	>d'aluminium
+tungsten	>de tungstène
+titanium	>de titane
+cobalt	>de cobalt
+chromium	>de chrome
+silver	>d'argent
+diamond	>de diamant
+opal	>d'opale
+garnet	>de grenat
+ruby	>de rubis
+amethyst	>d'améthyste
+topaz	>de topaze
+onyx	>d'onyx
+tourmaline	>de tourmaline
+sapphire	>de saphir
+obsidian	>d'obsidienne
+malachite	>de malachite
+emerald	>d'émeraude
+jade	>de jade
+alexandrite	>d'alexandrite
+agate	>d'agate
+bloodstone	>d'héliotrope
+jasper	>de jaspe
+explosive	explosif|explosif|explosive|explosif|explosifs|explosives
+infested	infesté|infesté|infestée|infesté|infestés|infestées
+agile	agile|agile|agile|agile|agiles
+juggernaut	colossal|colossal|colossale|colossal|colossaux|colossales
+grappling	>à tentacules
+vampiric	>vampirique
+toxic	toxique|toxique|toxique|toxique|toxiques
+reflective	réfléchissant|réfléchissant|réfléchissante|réfléchissant|réfléchissants|réfléchissantes
+spectral	spectral|spectral|spectrale|spectral|spectraux|spectrales
+another	<autre|autre|autre|autre|autres
+your	allié|allié|alliée|allié|alliés|alliées
+
+[kinds]
+life	de vie
+strength	de force
+telepathy	de télépathie
+levitation	de lévitation
+detect magic	de détection de la magie
+speed	de vitesse
+haste self	de hâte
+fire immunity	de résistance au feu
+invisibility	d'invisibilité
+caustic gas	de gaz corrosif
+paralysis	de paralysie
+hallucination	d'hallucination
+confusion	de confusion
+incineration	d'incinération
+darkness	d'obscurité
+descent	de descente
+creeping death	de mort rampante
+enchanting	d'enchantement
+identify	d'identification
+teleportation	de téléportation
+remove curse	de délivrance
+recharging	de recharge
+protect armor	de protection d'armure
+protect weapon	de protection d'arme
+sanctuary	de refuge
+sanctity	de sanctuaire
+magic mapping	de carte magique
+negation	d'antimagie
+shattering	de fracassement
+discord	de discorde
+aggravate monsters	de colère des monstres
+summon monsters	d'appel de monstres
+slowness	de lenteur
+polymorphism	de métamorphose
+polymorph	de métamorphose
+domination	de domination
+beckoning	d'attraction
+plenty	d'abondance
+empowerment	de renforcement
+health	de santé
+protection	de protection
+haste	de hâte
+guardian	de gardien
+fear immunity	d'intrépidité
+quietus	de trépas
+multiplicity	de multiplicité
+slowing	de ralentissement
+force	de force
+slaying	de massacre
+mercy	de pitié
+mutuality	de partage
+absorption	d'absorption
+reprisal	de représailles
+immunity	d'immunité
+reflection	de réflexion
+respiration	de respiration
+dampening	d'amortissement
+burden	de fardeau
+vulnerability	de vulnérabilité
+immolation	d'immolation
+lightning	de foudre
+firebolt	de feu
+fire	de feu
+poison	de poison
+tunneling	de tunnel
+blinking	de saut
+entrancement	de transe
+obstruction	d'obstacle
+conjuration	d'invocation
+healing	de guérison
+clairvoyance	de clairvoyance
+stealth	de discrétion
+regeneration	de régénération
+transference	de transfert
+light	de lumière
+awareness	de vigilance
+wisdom	de sagesse
+reaping	de moisson
+
+[verbs]
+hit	touchez
+punch	cognez
+hits	touche
+scratches	griffe
+bites	mord
+clubs	matraque
+bashes	cogne
+claws	lacère
+mauls	écharpe
+shocks	électrocute
+tweaks	pince
+punches	cogne
+bumps	bouscule
+cuts	coupe
+stabs	poignarde
+skewers	embroche
+thumps	martèle
+whacks	frappe
+wallops	rosse
+slaps	gifle
+kicks	frappe
+smears	englue
+slimes	englue
+drenches	arrose
+slams	percute
+nips	mordille
+drains	vide
+shoots	crible
+burns	brûle
+douses	asperge
+pricks	pique
+stings	pique
+cudgels	matraque
+batters	roue de coups
+squeezes	serre
+strangles	étrangle
+crushes	écrase
+scorches	roussit
+clutches	agrippe
+bludgeons	assomme
+pummels	martèle
+tail-whips	fouette
+lashes	cingle
+grazes	érafle
+slices	entaille
+slashes	taillade
+smites	foudroie
+touches	effleure
+pokes	pique
+drubs	rosse
+fustigates	bâtonne
+castigates	châtie
+backhands	gifle
+buries its fangs in	mord
+buries his fangs in	mord
+buries her fangs in	mord
+singes	roussit
+immolates	embrase
+nicks	entaille
+strikes	frappe
+gores	encorne
+lacerates	lacère
+pecks	picore
+thrashes	rosse
+
+[words]
+embedded	est dans le mur
+trapped	est pris au piège
+shackled in place	est aux fers
+frozen in place	se fige sur place
+entangled	est pris au filet
+hovering	lévite
+flying	vole
+gliding	glisse
+drifting	flotte
+swimming	nage
+struggling	se noie
+suspended in mid-air	pend dans le vide
+staggering	titube
+lying	gît
+resting	se tient là
+sleeping	dort
+wandering	erre
+standing	se tient là
+fleeing	fuit
+charging	attaque
+following you	vous suit
+enclosed	est à l'intérieur
+
+[phrases]
+casts a teleport spell	lance un sort de téléportation
+casts a slowing spell	lance un sort de lenteur
+casts a polymorphism spell	lance un sort de métamorphose
+casts a negation spell	lance une antimagie
+casts a domination spell	lance un sort de domination
+casts a beckoning spell	lance un sort d'attraction
+casts a spell of plenty	lance un sort d'abondance
+casts invisibility magic	lance un sort d'invisibilité
+casts empowerment	lance un sort de renforcement
+casts lightning	lance un éclair
+casts a gout of flame	crache du feu
+casts a poison ray	lance un rayon empoisonné
+casts tunneling	creuse un tunnel par magie
+blinks	bondit
+casts entrancement	lance un sort de transe
+casts obstruction	lance un sort d'obstacle
+casts a spell of discord	lance un sort de discorde
+casts a conjuration bolt	lance un sort d'invocation
+casts healing	lance un sort de guérison
+casts a haste spell	lance un sort de hâte
+casts protection	lance un sort de protection
+launches a sticky web	tire une toile collante
+shoots a spark	tire une étincelle
+breathes a gout of white-hot flame	crache un feu blanc ardent
+shoots an arrow	tire une flèche
+fires a dart	tire un dard
+releases carnivorous vines into the ground	libère des ronces carnivores
+whips	fait claquer son fouet
+attacks quickly	attaque vite
+attacks slowly	attaque lentement
+moves quickly	se déplace vite
+moves slowly	se déplace lentement
+does not regenerate	ne guérit pas
+regenerates quickly	guérit vite
+has a rare mutation	a une mutation rare
+can teleport other creatures	peut téléporter d'autres créatures
+can slow <his|her|its> enemies	peut ralentir ses ennemis
+can polymorph other creatures	peut métamorphoser d'autres créatures
+can cast negation	peut lancer l'antimagie
+can dominate other creatures	peut dominer d'autres créatures
+can cast beckoning	peut attirer d'autres créatures
+can duplicate other creatures	peut dédoubler d'autres créatures
+can turn creatures invisible	peut rendre invisible
+can cast empowerment	peut renforcer d'autres créatures
+can hurl lightning bolts	peut lancer des éclairs
+can hurl gouts of flame	peut cracher du feu
+can cast poisonous bolts	peut lancer du poison
+can tunnel	peut creuser des tunnels
+can blink	peut bondir
+can cast entrancement	peut mettre en transe
+can cast obstruction	peut créer un obstacle
+can cast discord	peut semer la discorde
+can cast conjuration	peut invoquer
+can heal <his|her|its> allies	peut soigner ses alliés
+can haste <his|her|its> allies	peut accélérer ses alliés
+can cast protection	peut protéger
+can launch sticky webs	peut tirer des toiles
+can throw sparks of lightning	peut lancer des étincelles
+can breathe gouts of white-hot flame	peut cracher un feu blanc ardent
+attacks from a distance	attaque à distance
+fires strength-sapping darts	tire des dards affaiblissants
+conjures carnivorous vines	appelle des ronces carnivores
+wields a whip	se bat au fouet
+is invisible	est invisible
+is an inanimate object	est inanimé
+cannot move	ne peut pas bouger
+flees at low health	fuit quand sa santé est basse
+corrodes weapons when hit	corrode les armes qui la touchent
+is immune to weapon damage	ne craint pas les armes
+flies	vole
+moves erratically	se déplace au hasard
+is immune to fire	ne craint pas le feu
+cannot be entangled	ne se prend pas dans les toiles
+can reflect magic spells	peut réfléchir les sorts
+never sleeps	ne dort jamais
+burns unceasingly	brûle sans cesse
+is invulnerable	est invulnérable
+is at home in water	est à l'aise dans l'eau
+cannot venture onto dry land	ne peut pas aller au sec
+submerges	plonge sous l'eau
+keeps <his|her|its> distance	garde ses distances
+is animated purely by magic	ne vit que par la magie
+moves only when activated	ne bouge qu'une fois activé
+can induce hallucinations	peut provoquer des hallucinations
+can steal items	peut voler des objets
+lights enemies on fire when <he|she|it> hits	enflamme ses ennemis en touchant
+can possess <his|her|its> summoned allies	peut entrer dans les alliés appelés
+corrodes armor when <he|she|it> hits	corrode l'armure en touchant
+can summon allies	peut appeler des alliés
+immobilizes <his|her|its> prey	immobilise sa proie
+injects poison when <he|she|it> hits	empoisonne en touchant
+divides in two when struck	se divise en deux quand on la touche
+dies when <he|she|it> attacks	meurt en attaquant
+recovers health when <he|she|it> inflicts damage	se soigne en blessant
+saps strength when <he|she|it> inflicts damage	affaiblit en touchant
+attacks up to two opponents in a line	attaque jusqu'à deux ennemis en ligne
+attacks all adjacent opponents at once	attaque tous ses voisins à la fois
+attacks with a whip	attaque au fouet
+pushes opponents backward when <he|she|it> hits	repousse l'adversaire en touchant
+avoids attacking in corridors in a group	évite les couloirs quand il est en groupe
+reflects magic spells back at the caster	renvoie les sorts à leur auteur
+is telepathically bonded with you	partage un lien télépathique avec vous
+has been immobilized	ne peut pas bouger
+is currently holding <his|her|its> prey immobile	tient une proie
+is submerged	est sous la surface
+is anchored to reality by <his|her|its> summoner	est lié au réel par qui l'a appelé
+is marked for demonic sacrifice	porte la marque du sacrifice
+
+[tails]
+ (unknown runic)	 (rune inconnue)
+ (used {d} times)	 (utilisé {1} fois)
+ (used twice)	 (utilisé deux fois)
+ (used once)	 (utilisé une fois)
+ from depth {d}	 de la profondeur {1}
+ (in hand)	 (en main)
+ entitled 	 –
+ (ready)	 (prêt)
+ called 	 –
+ (worn)	 (porté)
+
+[clauses]
+ with a vicious lunge attack	 d'une fente furieuse
+ while you are paralyzed	 alors que vous ne pouvez pas bouger
+ while <he|she|it> is paralyzed	 en pleine paralysie
+ but does no damage	, mais sans blesser
+, catching <him|her|it|you> unaware	 par surprise
+ while <{n} dangles|you dangle> helplessly	 suspendu sans défense
+ but do no damage	, mais sans blesser
+ in <his|her|its|your> sleep	 en plein sommeil
+
+[articles]
+the	le |le |la |le |les |
+the'	l'|l'|l'|l'|les |
+a	un |un |une |un |des |
+your	votre |votre |votre |votre |vos |
+
+[rules]
+numbers	two
+adjectives	after
+
+[joins]
+ de le	 du
+ de les	 des
+ à le	 au
+ à les	 aux
