@@ -33,7 +33,7 @@ boolean tryParseUint64(char *str, uint64_t *num) {
 }
 
 typedef struct { enum eventTypes type; long a, b; } QueuedEvent;
-enum { QUEUE_SIZE = 64, FLUSH_EVERY = 10, GAME_STACK = 8 * 1024 * 1024 };
+enum { QUEUE_SIZE = 512, FLUSH_EVERY = 10, GAME_STACK = 8 * 1024 * 1024 };
 
 static GameOptions opt;
 static pthread_t thread;
@@ -43,7 +43,8 @@ static QueuedEvent queue[QUEUE_SIZE];
 static int queued;
 static volatile bool stopping;
 static bool waiting, finished, started;
-static bool wholeMap, redraw, examining, exploreAgain;
+static bool wholeMap, redraw, examining;
+static long pressAgain;          // a key that only proposes a place first, and goes there when pressed again
 static int leaveCursor;          // how many times the cursor may still be taken off the map
 static int inputsSinceFlush;
 
@@ -77,6 +78,9 @@ static CellKind kindOf(enum displayGlyph g) {
         case G_WALL: case G_WALL_TOP: case G_GRANITE: return KIND_WALL;
         case G_FLOOR: case G_FLOOR_ALT: case G_CARPET: return KIND_FLOOR;
         case G_LIQUID: return KIND_LIQUID;
+        case G_FIRE: return KIND_FIRE;
+        case G_CHASM: return KIND_CHASM;
+        case G_TRAP: return KIND_TRAP;
         case G_AMULET: case G_ARMOR: case G_BEDROLL: case G_CHARM: case G_DEWAR: case G_EGG: case G_FOOD:
         case G_GEM: case G_BLOODWORT_POD: case G_GOLD: case G_KEY: case G_POTION: case G_RING: case G_SCROLL:
         case G_STAFF: case G_WAND: case G_WEAPON: return KIND_ITEM;
@@ -128,14 +132,38 @@ static void fillStatus(void) {
                  nearest->creatureState == MONSTER_SLEEPING ? ", asleep" : "");
 }
 
+// Lava and gas are told apart only by colour in the game, and what is remembered is all bluish there.
+// Shows nothing that the player has not seen.
+static void markDangers(void) {
+    for (int x = 0; x < MAP_W; x++) {
+        for (int y = 0; y < MAP_H; y++) {
+            const pos loc = {x, y};
+            const pcell *p = pmapAt(loc);
+            const bool seen = playerCanSee(x, y);
+            Cell *c = &screen.cells[MAP_Y + y][MAP_X + x];
+            c->deadly = c->kind == KIND_LIQUID && ((seen ? terrainFlags(loc) : p->rememberedTerrainFlags) & T_LAVA_INSTA_DEATH);
+            c->gas = seen && p->layers[GAS] && p->volume > 0;
+        }
+    }
+}
+
 static void present(void) {
-    for (int y = 0; y < GRID_H; y++)
+    int top = 0;  // only the window on top is shown
+    for (int y = MAP_Y; y < MAP_Y + MAP_H; y++)
+        for (int x = 0; x < GRID_W; x++) top = max(top, OVERLAY_LAYER(displayBuffer.cells[x][y].opacity));
+    for (int y = 0; y < GRID_H; y++) {
         for (int x = 0; x < GRID_W; x++) {
             const char mark = displayBuffer.cells[x][y].opacity;
-            screen.cells[y][x].window = mark == OVERLAY_CELL_MARK || mark == OVERLAY_BLANK_MARK;
-            screen.cells[y][x].blank = mark == OVERLAY_BLANK_MARK;
+            screen.cells[y][x].window = top > 0 && OVERLAY_LAYER(mark) == top;
+            screen.cells[y][x].blank = screen.cells[y][x].window && OVERLAY_BLANK(mark);
         }
+    }
     Rect win;
+    if (top > 0 && windowBounds(&screen, &win)) {  // text written into the window after it was drawn
+        for (int y = win.y + 1; y < win.y + win.h - 1; y++)
+            for (int x = win.x + 1; x < win.x + win.w - 1; x++)
+                if (!displayBuffer.cells[x][y].opacity) screen.cells[y][x].window = true;
+    }
     if (!rogue.gameInProgress && !windowBounds(&screen, &win)) {
         // high scores and the like are written straight on an empty screen: show their text as a window
         for (int y = MAP_Y; y < GRID_H; y++)
@@ -144,6 +172,8 @@ static void present(void) {
     screen.playerX = player.loc.x;
     screen.playerY = player.loc.y;
     screen.wholeMap = wholeMap;
+    screen.question = rogue.gameInProgress && !rogue.playbackMode && !waitingForTurn;
+    markDangers();
     fillStatus();
     Layout l;
     layoutScreen(&screen, opt.width, opt.height, &l);
@@ -210,7 +240,8 @@ void gameInput(InputKind kind, int px, int py) {
     }
     // while the game waits, its thread does not touch `screen`
     const Tap t = tapAt(&layout, px, py);
-    examining = exploreAgain = false;
+    examining = false;
+    pressAgain = 0;
     if (kind == INPUT_ESCAPE) {
         push(KEYSTROKE, ESCAPE_KEY, 0);
     } else if (kind == INPUT_TOGGLE_MAP || (kind == INPUT_TAP && t.kind == TAP_BUTTON && t.button == BUTTON_MAP)) {
@@ -226,9 +257,13 @@ void gameInput(InputKind kind, int px, int py) {
     } else if (t.kind == TAP_OUTSIDE) {
         push(KEYSTROKE, ESCAPE_KEY, 0);
     } else if (t.kind == TAP_BUTTON) {
-        if (t.button == BUTTON_EXPLORE) { push(KEYSTROKE, EXPLORE_KEY, 0); exploreAgain = true; }
+        if (t.button == BUTTON_EXPLORE || t.button == BUTTON_STAIRS) {
+            pressAgain = t.button == BUTTON_EXPLORE ? EXPLORE_KEY : DESCEND_KEY;
+            push(KEYSTROKE, pressAgain, 0);
+        }
         else if (t.button == BUTTON_REST) push(KEYSTROKE, AUTO_REST_KEY, 0);
         else if (t.button == BUTTON_SEARCH) push(KEYSTROKE, SEARCH_KEY, 0);
+        else if (t.button == BUTTON_THROW) push(KEYSTROKE, THROW_KEY, 0);
         else if (t.button == BUTTON_PACK) push(KEYSTROKE, INVENTORY_KEY, 0);
         else clickMenu();
     }
@@ -240,10 +275,76 @@ void gameInput(InputKind kind, int px, int py) {
     pthread_mutex_unlock(&lock);
 }
 
+// Message texts of the game carry colours: an escape character and three bytes.
+static void plainText(const char *from, int length, char *to, int size) {
+    int n = 0;
+    for (int i = 0; i < length && from[i] && n < size - 1; i++) {
+        if (from[i] == COLOR_ESCAPE) i += 3;
+        else to[n++] = from[i];
+    }
+    to[n] = 0;
+}
+
+bool gameAsksText(char *question, int questionSize, char *entry, int entrySize, int *maxLength, bool *numbersOnly) {
+    pthread_mutex_lock(&lock);
+    const bool asks = waiting && !finished && textRequest.active;
+    if (asks) {
+        plainText(textRequest.prompt, 1000, question, questionSize);
+        plainText(textRequest.entry, textRequest.entryLength, entry, entrySize);
+        *maxLength = textRequest.maxLength;
+        *numbersOnly = textRequest.numbersOnly;
+    }
+    pthread_mutex_unlock(&lock);
+    return asks;
+}
+
+void gameText(const char *text) {
+    pthread_mutex_lock(&lock);
+    if (waiting && textRequest.active) {
+        if (text) {
+            for (int i = 0; i < textRequest.entryLength; i++) push(KEYSTROKE, DELETE_KEY, 0);
+            for (int n = 0; *text && n < textRequest.maxLength; text++) {
+                if (*text < ' ' || *text > '~' || (textRequest.numbersOnly && (*text < '0' || *text > '9'))) continue;
+                push(KEYSTROKE, *text, 0);
+                n++;
+            }
+        }
+        push(KEYSTROKE, text ? RETURN_KEY : ESCAPE_KEY, 0);
+        waiting = false;
+        pthread_cond_broadcast(&wake);
+    }
+    pthread_mutex_unlock(&lock);
+}
+
+bool gameFind(const char *text, int *px, int *py) {
+    const int n = (int)strlen(text);
+    bool found = false;
+    pthread_mutex_lock(&lock);
+    const Rect r = layout.shown;
+    for (int y = r.y; waiting && !found && y < r.y + r.h; y++) {
+        for (int x = r.x; !found && x + n <= r.x + r.w; x++) {
+            int i = 0;
+            for (; i < n; i++) {
+                const Cell *c = &screen.cells[y][x + i];
+                if (c->window != layout.window || (c->blank ? ' ' : c->ch) != (unsigned char)text[i]) break;
+            }
+            if (i < n) continue;
+            found = true;
+            *px = layout.originX + (x + n / 2 - r.x) * layout.cellW + layout.cellW / 2;
+            *py = layout.originY + (y - r.y) * layout.cellH + layout.cellH / 2;
+        }
+    }
+    pthread_mutex_unlock(&lock);
+    return found;
+}
+
+bool gameInSync(void) { return !rogue.playbackOOS; }
+
 void gameKey(long key) {
     pthread_mutex_lock(&lock);
     if (waiting) {
-        examining = exploreAgain = false;
+        examining = false;
+        pressAgain = 0;
         push(KEYSTROKE, key, 0);
         waiting = false;
         leaveCursor = 0;
@@ -273,7 +374,7 @@ static void saveAndEnd(void) {
 // open questions and messages are first dismissed, until the game waits for the next command.
 static void closeGame(rogueEvent *e) {
     static int dismissed;
-    if (waitingForTurn || rogue.playbackMode || !rogue.gameInProgress || dismissed >= 300) {
+    if (waitingForTurn || !rogue.recording || rogue.playbackMode || !rogue.gameInProgress || dismissed >= 300) {
         if (dismissed >= 300) say("saving inside a turn");
         saveAndEnd();
     }
@@ -302,10 +403,9 @@ static void pb_nextEvent(rogueEvent *e, boolean textInput, boolean colorsDance) 
     memset(e, 0, sizeof *e);
     pthread_mutex_lock(&lock);
     if (stopping) { closeGame(e); return; }
-    if (!queued && exploreAgain) {
-        // the first press only proposes where to go, the second one goes there
-        exploreAgain = false;
-        if (isPosInMap(rogue.cursorLoc)) push(KEYSTROKE, EXPLORE_KEY, 0);
+    if (!queued && pressAgain) {
+        if (isPosInMap(rogue.cursorLoc)) push(KEYSTROKE, pressAgain, 0);
+        pressAgain = 0;
     }
     if (!queued && leaveCursor > 0 && !examining && !rogue.cursorMode && isPosInMap(rogue.cursorLoc)) {
         // there is no mouse here: do not leave its cursor (and the description under it) on the map
@@ -315,6 +415,10 @@ static void pb_nextEvent(rogueEvent *e, boolean textInput, boolean colorsDance) 
         e->param1 = 0;
         e->param2 = GRID_H - 1;
         return;
+    }
+    if (!queued && textRequest.active && !strncmp(textRequest.prompt, "Save ", 5)) {
+        // names of files are not worth typing on a reader: a game keeps the proposed one, a record is only the last one
+        push(KEYSTROKE, strncmp(textRequest.prompt, "Save recording", 14) ? RETURN_KEY : ESCAPE_KEY, 0);
     }
     static bool lost;
     if (rogue.playbackOOS && !lost) say("the saved game is out of sync at turn %lu", (unsigned long)rogue.playerTurnNumber);

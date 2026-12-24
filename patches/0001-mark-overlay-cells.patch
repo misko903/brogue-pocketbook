@@ -1,5 +1,5 @@
 diff --git a/src/brogue/IO.c b/src/brogue/IO.c
-index 6d4b40c..ca8f806 100644
+index 6d4b40c..47d84a4 100644
 --- a/src/brogue/IO.c
 +++ b/src/brogue/IO.c
 @@ -1801,6 +1801,7 @@ void plotCharWithColor(enum displayGlyph inputChar, windowpos loc, const color *
@@ -10,30 +10,70 @@ index 6d4b40c..ca8f806 100644
  
      restoreRNG;
  }
-@@ -1990,6 +1991,11 @@ void overlayDisplayBuffer(const screenDisplayBuffer *overBuf) {
+@@ -1966,8 +1967,38 @@ void restoreDisplayBuffer(const SavedDisplayBuffer *savedBuf) {
+     displayBuffer = savedBuf->savedScreen;
+ }
+ 
++// Is it a new window, or something (such as its buttons) drawn into the window that is on top now?
++static short layerOfOverlay(const screenDisplayBuffer *overBuf) {
++    short top = 0, count = 0;
++    short x0 = COLS, y0 = ROWS, x1 = -1, y1 = -1;       // the overlay
++    short tx0 = COLS, ty0 = ROWS, tx1 = -1, ty1 = -1;   // the window on top
++    for (int j = MESSAGE_LINES; j < ROWS - 1; j++) {
++        for (int i = 0; i < COLS; i++) {
++            const short layer = OVERLAY_LAYER(displayBuffer.cells[i][j].opacity);
++            if (layer > top) {
++                top = layer;
++                tx0 = COLS; ty0 = ROWS; tx1 = ty1 = -1;
++            }
++            if (layer && layer == top) {
++                tx0 = min(tx0, i); ty0 = min(ty0, j); tx1 = max(tx1, i); ty1 = max(ty1, j);
++            }
++            if (overBuf->cells[i][j].opacity >= OVERLAY_MIN_OPACITY) {
++                count++;
++                x0 = min(x0, i); y0 = min(y0, j); x1 = max(x1, i); y1 = max(y1, j);
++            }
++        }
++    }
++    if (!top) {
++        return 1;
++    }
++    const boolean inside = x0 >= tx0 && y0 >= ty0 && x1 <= tx1 && y1 <= ty1;
++    const boolean solid = count * 10 >= (x1 - x0 + 1) * (y1 - y0 + 1) * 8;
++    return inside || !solid ? top : min(top + 1, OVERLAY_LAYERS_MAX);
++}
++
+ // draws overBuf over the current display with per-cell pseudotransparency as specified in overBuf.
+ void overlayDisplayBuffer(const screenDisplayBuffer *overBuf) {
++    const short layer = layerOfOverlay(overBuf);
+     for (int i=0; i<COLS; i++) {
+         for (int j=0; j<ROWS; j++) {
+             if (overBuf->cells[i][j].opacity != 0) {
+@@ -1990,6 +2021,9 @@ void overlayDisplayBuffer(const screenDisplayBuffer *overBuf) {
                  applyColorAverage(&backColor, &tempColor, 100 - overBuf->cells[i][j].opacity);
  
                  plotCharWithColor(character, (windowpos){ i, j }, &foreColor, &backColor);
-+                // The faint shadow around a window is not a part of it.
 +                if (overBuf->cells[i][j].opacity >= OVERLAY_MIN_OPACITY) {
-+                    displayBuffer.cells[i][j].opacity =
-+                        overBuf->cells[i][j].character == ' ' ? OVERLAY_BLANK_MARK : OVERLAY_CELL_MARK;
++                    displayBuffer.cells[i][j].opacity = 2 * layer + (overBuf->cells[i][j].character == ' ');
 +                }
              }
          }
      }
 diff --git a/src/brogue/Rogue.h b/src/brogue/Rogue.h
-index 4df6e1f..305ed39 100644
+index 4df6e1f..daeb26f 100644
 --- a/src/brogue/Rogue.h
 +++ b/src/brogue/Rogue.h
-@@ -1310,6 +1310,11 @@ enum dungeonLayers {
+@@ -1310,6 +1310,14 @@ enum dungeonLayers {
      NUMBER_TERRAIN_LAYERS
  };
  
-+// In displayBuffer, the opacity of a cell that overlayDisplayBuffer has drawn (a window over the map):
-+#define OVERLAY_CELL_MARK   77  // with a character of the window
-+#define OVERLAY_BLANK_MARK  78  // blank; the character of the map shows through
-+#define OVERLAY_MIN_OPACITY 50
++// In displayBuffer the opacity says which window over the map has drawn the cell: 0 = none, otherwise twice the
++// number of its layer (a later window has a higher one), plus 1 where the window is blank there and the character
++// of the map shows through.
++#define OVERLAY_LAYERS_MAX  20
++#define OVERLAY_LAYER(mark) ((mark) >= 2 && (mark) <= 2 * OVERLAY_LAYERS_MAX + 1 ? (mark) / 2 : 0)
++#define OVERLAY_BLANK(mark) ((mark) % 2 == 1)
++#define OVERLAY_MIN_OPACITY 50  // the faint shadow around a window is not a part of it
 +
  // keeps track of graphics so we only redraw if the cell has changed:
  typedef struct cellDisplayBuffer {

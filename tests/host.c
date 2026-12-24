@@ -1,6 +1,6 @@
 // The game without a reader: plays a script and writes pictures of the display.
 //   host --test ASSETS            self-test in a temporary directory
-//   host ASSETS SAVES SCRIPT OUT  SCRIPT is a list of: x z s i m M(ap) e(scape) tX,Y hX,Y wN (N explores)
+//   host ASSETS SAVES SCRIPT OUT  SCRIPT is a list of: x z s d(own) i T(hrow) m M(ap) e(scape) tX,Y hX,Y wN (N explores)
 #define _GNU_SOURCE
 #include <dirent.h>
 #include <limits.h>
@@ -46,7 +46,7 @@ static void save(const char *dir, int n) {
     fclose(f);
 }
 
-static void button(Button b) { gameInput(INPUT_TAP, W / 6 + b % 3 * W / 3, H - H * 15 / 100 + 30 + b / 3 * H * 75 / 1000); }
+static void button(Button b) { gameInput(INPUT_TAP, W / 8 + b % BUTTON_COLUMNS * W / 4, H - H * 15 / 100 + 30 + b / BUTTON_COLUMNS * H * 75 / 1000); }
 
 static bool start(const char *assets, const char *saves, uint64_t seed) {
     static char full[PATH_MAX];
@@ -55,7 +55,7 @@ static bool start(const char *assets, const char *saves, uint64_t seed) {
     return gameStart(&o) && settle(60);
 }
 
-#define CHECK(x) do { if (!(x)) { printf("FAIL line %d: %s\n", __LINE__, #x); fflush(stdout); _exit(1); } } while (0)
+#define CHECK(x) do { if (!(x)) { save("/tmp", 998); printf("FAIL line %d: %s\n", __LINE__, #x); fflush(stdout); _exit(1); } } while (0)
 
 static int saves(const char *dir) {
     int n = 0;
@@ -136,7 +136,7 @@ static void resumeInSync(const char *assets, const char *dir) {
     const GameOptions o = {W, H, full, dir, NULL, 0, watchLog};
     CHECK(gameStart(&o) && settle(60));
     for (int i = 0; i < 5; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); }
-    CHECK(!screenLost);
+    CHECK(!screenLost && gameInSync());
     CHECK(gameStop(10000));
 }
 
@@ -153,6 +153,84 @@ static void closeInsideTurn(const char *assets, const char *dir) {
     CHECK(gameStop(10000));
 }
 
+// --- a player who only touches what the display shows ---
+
+static bool shown(const char *text) { int x, y; return gameFind(text, &x, &y); }
+
+static bool touch(const char *text) {
+    int x, y;
+    if (!gameFind(text, &x, &y)) { printf("not on the display: %s\n", text); save("/tmp", 998); return false; }
+    gameInput(INPUT_TAP, x, y);
+    return settle(20);
+}
+
+static bool typeText(const char *text) {
+    char question[160], entry[128];
+    int most;
+    bool numbers;
+    if (!gameAsksText(question, sizeof question, entry, sizeof entry, &most, &numbers) || !question[0]) return false;
+    gameText(text);
+    return settle(20) && !gameAsksText(question, sizeof question, entry, sizeof entry, &most, &numbers);
+}
+
+static void confirmMessages(void) {  // --MORE-- is confirmed by a touch anywhere; on the map edge otherwise nothing happens
+    for (int i = 0; i < 3; i++) { gameInput(INPUT_TAP, 536, 20); settle(20); }
+}
+
+static void useThings(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 12345));
+    // throw a dart from the bar, at a place on the map
+    button(BUTTON_THROW); CHECK(settle(20)); CHECK(touch("darts"));
+    CHECK(!shown("darts"));
+    gameInput(INPUT_TAP, 536, 700); CHECK(settle(20)); confirmMessages();
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(shown("14 +0 darts"));
+    // the same from the pack, but cancelled
+    CHECK(touch("darts")); CHECK(touch(" throw ")); gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20)); confirmMessages();
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(shown("14 +0 darts"));
+    // take the armor off
+    CHECK(touch("leather armor")); CHECK(touch(" remove ")); confirmMessages();
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(!shown("(worn)"));
+    gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+    // find a scroll, name it, read it
+    for (int i = 0; i < 25; i++) {
+        button(BUTTON_PACK); CHECK(settle(20));
+        const bool have = shown("scroll");
+        gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+        if (have) break;
+        button(BUTTON_EXPLORE); CHECK(settle(20)); confirmMessages();
+    }
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(touch("scroll")); CHECK(touch(" call "));
+    CHECK(typeText("mo\xC5\xBE" "no mapa")); confirmMessages();   // letters the game does not have are left out
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(shown("mono mapa"));
+    CHECK(touch("mono mapa")); CHECK(touch(" call ")); CHECK(typeText(NULL)); confirmMessages();  // cancelled: keeps the name
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(touch("mono mapa")); CHECK(touch(" apply "));
+    for (int i = 0; i < 4; i++) { gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20)); }
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(!shown("mono mapa"));
+    gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
+    CHECK(gameStop(10000));
+}
+
+static void saveFromMenu(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 5));
+    button(BUTTON_EXPLORE); CHECK(settle(20));
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Save and exit")); CHECK(touch(" Yes "));
+    CHECK(saves(dir) == 1);
+    CHECK(gameStop(10000));
+    CHECK(saves(dir) == 1);
+}
+
+static void quitAndPlaySeed(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 5));
+    memcpy(before, pixels, sizeof before);
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Quit and abandon")); CHECK(touch("Yes"));
+    for (int i = 0; i < 10 && !shown("New Game"); i++) { gameInput(INPUT_TAP, 536, 700); CHECK(settle(20)); }
+    CHECK(touch("Play"));
+    CHECK(touch("eeded Game"));
+    CHECK(typeText("5"));
+    CHECK(!memcmp(before, pixels, sizeof before));   // the same dungeon
+    CHECK(gameStop(10000));
+}
+
 int main(int argc, char **argv) {
     if (argc == 3 && !strcmp(argv[1], "--test")) {
         char dir[] = "/tmp/bp-test-XXXXXX";
@@ -166,8 +244,10 @@ int main(int argc, char **argv) {
             if (code || saves(dir) != 1) return 1;
         }
         struct { const char *name; void (*part)(const char *, const char *); } saving[] = {
-            {"cancelled commands", cancelManyCommands}, {"closed inside a turn", closeInsideTurn}};
-        for (int i = 0; i < 2; i++) {
+            {"cancelled commands", cancelManyCommands}, {"closed inside a turn", closeInsideTurn},
+            {"throw, take off, name, read", useThings}, {"quit, dungeon by number", quitAndPlaySeed},
+            {"save from the menu", saveFromMenu}};
+        for (int i = 0; i < 5; i++) {
             char other[] = "/tmp/bp-test-XXXXXX";
             if (!mkdtemp(other)) return 1;
             int code = child(saving[i].part, argv[2], other);
@@ -205,10 +285,17 @@ int main(int argc, char **argv) {
             for (int i = atoi(s + 1); i > 0 && !gameFinished(); i--) { button(BUTTON_EXPLORE); if (!settle(20)) return 3; }
         } else {
             sscanf(s + 1, "%d,%d", &x, &y);
+            if (*s == ':') {  // :some_text touches "some text"
+                for (char *c = s; *c; c++) if (*c == '_') *c = ' ';
+                touch(s + 1);
+                printf("%d %s\n", n, s);
+                save(out, n++);
+                continue;
+            }
             if (*s == 't') gameInput(INPUT_TAP, x, y);
             else if (*s == 'h') gameInput(INPUT_HOLD, x, y);
             else if (*s == 'e') gameInput(INPUT_ESCAPE, 0, 0);
-            else button(*s == 'x' ? BUTTON_EXPLORE : *s == 'z' ? BUTTON_REST : *s == 's' ? BUTTON_SEARCH : *s == 'i' ? BUTTON_PACK : *s == 'M' ? BUTTON_MAP : BUTTON_MENU);
+            else button(*s == 'x' ? BUTTON_EXPLORE : *s == 'z' ? BUTTON_REST : *s == 's' ? BUTTON_SEARCH : *s == 'i' ? BUTTON_PACK : *s == 'M' ? BUTTON_MAP : *s == 'd' ? BUTTON_STAIRS : *s == 'T' ? BUTTON_THROW : BUTTON_MENU);
             if (!settle(20)) { printf("stuck after %s\n", s); return 3; }
         }
         printf("%d %s %.0f ms\n", n, s, (now() - t0) * 1000);

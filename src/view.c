@@ -11,7 +11,7 @@
 #include "../third_party/stb_truetype.h"
 #pragma GCC diagnostic pop
 
-enum { COLUMNS = 27, WHITE = 255, BLACK = 0, UNKNOWN_SHADE = 150, WALL_SHADE = 60, WATER_SHADE = 180 };
+enum { COLUMNS = 27, WHITE = 255, BLACK = 0, UNKNOWN_SHADE = 150, WALL_SHADE = 60, WATER_SHADE = 180, CHASM_SHADE = 100 };
 
 static int clampInt(int v, int lo, int hi) { return v < lo ? lo : v > hi ? hi : v; }
 
@@ -35,6 +35,12 @@ bool windowBounds(const Screen *s, Rect *out) {
     return true;
 }
 
+static bool asksToContinue(const Screen *s) {
+    char text[1024];
+    messageText(s, text, sizeof text);
+    return strstr(text, "--MORE--") != NULL;
+}
+
 void layoutScreen(const Screen *s, int width, int height, Layout *l) {
     memset(l, 0, sizeof *l);
     l->width = width;
@@ -44,6 +50,9 @@ void layoutScreen(const Screen *s, int width, int height, Layout *l) {
     l->map = (Rect){0, messagesH, width, height - messagesH - statusH - buttonsH};
     l->status = (Rect){0, l->map.y + l->map.h, width, statusH};
     l->buttons = (Rect){0, height - buttonsH, width, buttonsH};
+
+    l->more = asksToContinue(s);
+    l->question = s->question;
 
     Rect win;
     if (windowBounds(s, &win)) {
@@ -69,10 +78,15 @@ void layoutScreen(const Screen *s, int width, int height, Layout *l) {
 Tap tapAt(const Layout *l, int px, int py) {
     Tap t = {TAP_NOTHING, 0, 0, BUTTON_NONE};
     if (px < 0 || py < 0 || px >= l->width || py >= l->height) return t;
+    if (l->more) {
+        t.kind = TAP_OUTSIDE;
+        return t;
+    }
     if (py >= l->buttons.y) {
-        const int col = clampInt(px * 3 / l->width, 0, 2), row = clampInt((py - l->buttons.y) * 2 / l->buttons.h, 0, 1);
-        t.kind = l->window ? TAP_OUTSIDE : TAP_BUTTON;  // with a window open the bar is one Close button
-        t.button = l->window ? BUTTON_NONE : (Button)(row * 3 + col);
+        const int col = clampInt(px * BUTTON_COLUMNS / l->width, 0, BUTTON_COLUMNS - 1), row = clampInt((py - l->buttons.y) * 2 / l->buttons.h, 0, 1);
+        const bool single = l->window || l->question;  // then the bar is one button that closes or cancels
+        t.kind = single ? TAP_OUTSIDE : TAP_BUTTON;
+        t.button = single ? BUTTON_NONE : (Button)(row * BUTTON_COLUMNS + col);
         return t;
     }
     const int dx = px - l->originX, dy = py - l->originY;
@@ -124,6 +138,10 @@ static uint32_t nextUtf8(const char **s) {
 
 void messageText(const Screen *s, char *out, int size) {
     int n = 0;
+    out[0] = 0;
+    for (int y = 0; y < MAP_Y; y++)  // a tall window has drawn over the messages
+        for (int x = MAP_X; x < GRID_W; x++)
+            if (s->cells[y][x].window && !s->cells[y][x].blank) return;
     for (int y = 0; y < MAP_Y; y++) {
         bool pendingSpace = n > 0;
         for (int x = MAP_X; x < GRID_W; x++) {
@@ -287,11 +305,26 @@ static void drawMapCell(const Cell *c, int x, int y, int w, int h) {
             fill(x, y, w, h, paper);
             if (c->ch && c->ch != ' ') fill(x + w / 2 - w / 20, y + h / 2 - w / 20, w / 10 + 1, w / 10 + 1, 120);
             break;
-        case KIND_LIQUID: {
-            // lava and fire kill, water does not: they must not look alike without colour
-            const bool hot = c->back[0] > c->back[2] + 10;
-            fill(x, y, w, h, hot ? BLACK : WATER_SHADE);
-            drawInCell(c->ch, x, y, w, h, size, hot, hot ? WHITE : BLACK);
+        // What kills must not look like the rest of the floor without colours: lava and fire are white on
+        // black, a chasm is dark with light dots, a trap has a frame.
+        case KIND_LIQUID:
+            fill(x, y, w, h, c->deadly ? BLACK : WATER_SHADE);
+            drawInCell(c->deadly ? 0x2248 : c->ch, x, y, w, h, size, c->deadly, c->deadly ? WHITE : BLACK);
+            break;
+        case KIND_FIRE:
+            fill(x, y, w, h, BLACK);
+            drawInCell(c->ch, x, y, w, h, size, 1, WHITE);
+            break;
+        case KIND_CHASM:
+            fill(x, y, w, h, CHASM_SHADE);
+            for (int i = 0; i < 4; i++)
+                fill(x + w * (1 + i % 2 * 2) / 4 - w / 14, y + h * (1 + i / 2 * 2) / 4 - w / 14, w / 7 + 1, w / 7 + 1, WHITE);
+            break;
+        case KIND_TRAP: {
+            const int line = w / 13 + 1;
+            fill(x, y, w, h, BLACK);
+            fill(x + line, y + line, w - 2 * line, h - 2 * line, WHITE);
+            drawInCell(c->ch, x, y, w, h, size, 1, BLACK);
             break;
         }
         case KIND_TERRAIN:
@@ -310,6 +343,14 @@ static void drawMapCell(const Cell *c, int x, int y, int w, int h) {
     }
 }
 
+// Slanted lines over the cell; they continue from one cell to the next.
+static void drawGas(int x, int y, int w, int h) {
+    const int step = w / 3 > 3 ? w / 3 : 3, line = step / 5 + 1;
+    for (int j = y < 0 ? 0 : y; j < y + h && j < canvasH; j++)
+        for (int i = x < 0 ? 0 : x; i < x + w && i < canvasW; i++)
+            if ((i + j) % step < line) canvas[j * canvasW + i] = canvas[j * canvasW + i] < 128 ? 200 : 60;
+}
+
 static void drawWindow(const Screen *s, const Layout *l) {
     const int size = l->cellW * 166 / 100 < l->cellH * 80 / 100 ? l->cellW * 166 / 100 : l->cellH * 80 / 100;
     const int w = l->shown.w * l->cellW, h = l->shown.h * l->cellH;
@@ -320,7 +361,9 @@ static void drawWindow(const Screen *s, const Layout *l) {
             const Cell *c = &s->cells[l->shown.y + j][l->shown.x + i];
             if (!c->window) continue;
             const int x = l->originX + i * l->cellW, y = l->originY + j * l->cellH;
-            if (brightness(c->back) > 25) fill(x, y, l->cellW, l->cellH, 215);  // buttons and marked rows
+            // what can be touched; at the edge it would be only the light of the map
+            const bool edge = !i || !j || i == l->shown.w - 1 || j == l->shown.h - 1;
+            if (!edge && brightness(c->back) > 12) fill(x, y, l->cellW, l->cellH, 215);
             if (!c->blank && c->ch && c->ch != ' ')
                 drawInCell(c->ch, x, y, l->cellW, l->cellH, size, 0, brightness(c->fore) < 30 ? 110 : BLACK);
         }
@@ -328,19 +371,20 @@ static void drawWindow(const Screen *s, const Layout *l) {
 }
 
 static void drawButtons(const Screen *s, const Layout *l) {
-    static const char *const names[BUTTON_COUNT] = {"Explore", "Rest", "Search", "Pack", "Map", "Menu"};
+    static const char *const names[BUTTON_COUNT] = {"Explore", "Rest", "Search", "Stairs", "Pack", "Throw", "Map", "Menu"};
     const Rect b = l->buttons;
-    const int size = b.h / 6;
+    const int size = b.h / 6 < b.w / 34 ? b.h / 6 : b.w / 34;
     fill(b.x, b.y, b.w, 3, BLACK);
-    if (l->window) {
-        drawLine("Close", "Close" + 5, b.x + (b.w - 5 * advance(size)) / 2, b.y + b.h / 2 + size / 3, size, 1, BLACK);
+    if (l->window || l->more || l->question) {
+        const char *name = l->more ? "Continue" : l->window ? "Close" : "Cancel";
+        drawLine(name, name + strlen(name), b.x + (b.w - textLength(name) * advance(size)) / 2, b.y + b.h / 2 + size / 3, size, 1, BLACK);
         return;
     }
     for (int i = 0; i < BUTTON_COUNT; i++) {
         const char *name = i == BUTTON_MAP && s->wholeMap ? "Zoom in" : names[i];
-        const int w = b.w / 3, h = b.h / 2, x = b.x + i % 3 * w, y = b.y + i / 3 * h;
-        if (i % 3) fill(x, y, 2, h, BLACK);
-        if (i / 3) fill(x, y, w, 2, BLACK);
+        const int w = b.w / BUTTON_COLUMNS, h = b.h / 2, x = b.x + i % BUTTON_COLUMNS * w, y = b.y + i / BUTTON_COLUMNS * h;
+        if (i % BUTTON_COLUMNS) fill(x, y, 2, h, BLACK);
+        if (i / BUTTON_COLUMNS) fill(x, y, w, 2, BLACK);
         drawLine(name, name + strlen(name), x + (w - textLength(name) * advance(size)) / 2, y + h / 2 + size / 3, size, 1, BLACK);
     }
 }
@@ -360,10 +404,14 @@ void drawScreen(const Screen *s, const Layout *l, uint8_t *pixels) {
         drawWindow(s, l);
     } else {
         fill(l->map.x, l->map.y, l->map.w, l->map.h, UNKNOWN_SHADE);
-        for (int j = 0; j < l->shown.h; j++)
-            for (int i = 0; i < l->shown.w; i++)
-                drawMapCell(&s->cells[l->shown.y + j][l->shown.x + i], l->originX + i * l->cellW,
-                            l->originY + j * l->cellH, l->cellW, l->cellH);
+        for (int j = 0; j < l->shown.h; j++) {
+            for (int i = 0; i < l->shown.w; i++) {
+                const Cell *c = &s->cells[l->shown.y + j][l->shown.x + i];
+                const int x = l->originX + i * l->cellW, y = l->originY + j * l->cellH;
+                drawMapCell(c, x, y, l->cellW, l->cellH);
+                if (c->gas) drawGas(x, y, l->cellW, l->cellH);
+            }
+        }
     }
 
     fill(l->status.x, l->status.y, l->status.w, 3, BLACK);

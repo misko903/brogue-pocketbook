@@ -19,7 +19,7 @@ enum { POLL_MS = 20, FULL_EVERY = 15, STOP_MS = 8000, LOG_LIMIT = 512 * 1024 };
 
 static uint8_t *pixels;
 static int width, height, partials;
-static bool running, held, polling, testRun, firstShown;
+static bool running, held, keyboardOpen, polling, testRun, firstShown;
 static long inputAt, startedAt;
 
 static long nowMs(void) {
@@ -54,6 +54,26 @@ static void showPicture(void) {
 }
 
 static void poll(void);
+static void startPolling(void);
+static char typed[128];
+
+static void keyboardClosed(char *text) {
+    keyboardOpen = false;
+    if (!running) return;
+    gameText(text);
+    startPolling();
+}
+
+// Opens the keyboard of the reader when the game asks for a name or a number.
+static void offerKeyboard(void) {
+    static char question[160];
+    int maxLength;
+    bool numbers;
+    if (keyboardOpen || !gameAsksText(question, sizeof question, typed, sizeof typed, &maxLength, &numbers)) return;
+    keyboardOpen = true;
+    if (maxLength > (int)sizeof typed - 1) maxLength = sizeof typed - 1;
+    OpenKeyboard(question, typed, maxLength, numbers ? KBD_NUMERIC : KBD_ENTEXT, keyboardClosed);
+}
 
 static void startPolling(void) {
     if (polling) return;
@@ -90,12 +110,16 @@ static void poll(void) {
         CloseApp();
         return;
     }
-    if (waiting) inputAt = 0;
-    else startPolling();
+    if (waiting) {
+        inputAt = 0;
+        offerKeyboard();
+    } else {
+        startPolling();
+    }
 }
 
 static void input(InputKind kind, int x, int y) {
-    if (!running) return;
+    if (!running || keyboardOpen) return;
     if (!inputAt) inputAt = nowMs();
     gameInput(kind, x, y);
     startPolling();

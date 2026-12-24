@@ -7,12 +7,14 @@
 
 enum { GRID_W = 100, GRID_H = 34, MAP_X = 21, MAP_Y = 3, MAP_W = 79, MAP_H = 29 };
 
-typedef enum { KIND_EMPTY, KIND_WALL, KIND_FLOOR, KIND_LIQUID, KIND_TERRAIN, KIND_ITEM, KIND_CREATURE, KIND_PLAYER } CellKind;
+typedef enum { KIND_EMPTY, KIND_WALL, KIND_FLOOR, KIND_LIQUID, KIND_FIRE, KIND_CHASM, KIND_TRAP, KIND_TERRAIN, KIND_ITEM, KIND_CREATURE, KIND_PLAYER } CellKind;
 
 typedef struct {
     uint32_t ch;            // Unicode
     uint8_t fore[3], back[3];  // 0-100
     uint8_t kind;           // CellKind
+    bool deadly;            // lava, seen or remembered
+    bool gas;               // a cloud over the cell
     bool window;            // covered by a window of the game
     bool blank;             // a part of the window without text; `ch` is what shows through
 } Cell;
@@ -22,11 +24,14 @@ typedef struct { int x, y, w, h; } Rect;
 typedef struct {
     Cell cells[GRID_H][GRID_W];
     int playerX, playerY;   // map coordinates
+    bool question;          // the game waits for a place on the map, not for the next move
     bool wholeMap;          // the whole level instead of the cut-out around the player
     char status[2][160];
 } Screen;
 
-typedef enum { BUTTON_NONE = -1, BUTTON_EXPLORE, BUTTON_REST, BUTTON_SEARCH, BUTTON_PACK, BUTTON_MAP, BUTTON_MENU, BUTTON_COUNT } Button;
+enum { BUTTON_COLUMNS = 4 };
+typedef enum { BUTTON_NONE = -1, BUTTON_EXPLORE, BUTTON_REST, BUTTON_SEARCH, BUTTON_STAIRS,
+               BUTTON_PACK, BUTTON_THROW, BUTTON_MAP, BUTTON_MENU, BUTTON_COUNT } Button;
 
 typedef struct {
     int width, height;
@@ -34,6 +39,8 @@ typedef struct {
     Rect shown;             // the part of the grid drawn in `map`, in grid cells
     int cellW, cellH, originX, originY;
     bool window;            // `shown` is a window of the game
+    bool question;          // a place on the map is chosen; the bar cancels it
+    bool more;              // the game waits until its message is read; any touch confirms it
 } Layout;
 
 typedef enum { TAP_NOTHING, TAP_CELL, TAP_BUTTON, TAP_OUTSIDE } TapKind;

@@ -1,0 +1,57 @@
+diff --git a/src/brogue/IO.c b/src/brogue/IO.c
+index 67abaf1..f3cc78e 100644
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -293,7 +293,7 @@ static short actionMenu(short x, boolean playingBack) {
+         if (KEYBOARD_LABELS) {
+             sprintf(buttons[buttonCount].text, "  %s\\: %s[%s] Hide color effects  ",   yellowColorEscape, whiteColorEscape, rogue.trueColorMode ? "X" : " ");
+         } else {
+-            sprintf(buttons[buttonCount].text, "  [%s] Hide color effects  ",   rogue.trueColorMode ? " " : "X");
++            sprintf(buttons[buttonCount].text, "  [%s] Hide color effects  ",   rogue.trueColorMode ? "X" : " ");
+         }
+         buttons[buttonCount].hotkey[0] = TRUE_COLORS_KEY;
+         takeActionOurselves[buttonCount] = true;
+@@ -585,7 +585,7 @@ void mainInputLoop(void) {
+         const pos originLoc = player.loc;
+ 
+         if (playingBack && rogue.cursorMode) {
+-            temporaryMessage("Examine what? (<hjklyubn>, mouse, or <tab>)", 0);
++            temporaryMessage("Examine what? (touch a place)", 0);
+         }
+ 
+         if (!playingBack
+diff --git a/src/brogue/Items.c b/src/brogue/Items.c
+index ed3a99a..21d622d 100644
+--- a/src/brogue/Items.c
++++ b/src/brogue/Items.c
+@@ -6372,7 +6372,7 @@ void throwCommand(item *theItem, boolean autoThrow) {
+     //
+     // Ask location to throw
+     //
+-    sprintf(buf, "Throw %s %s where? (<hjklyubn>, mouse, or <tab>)",
++    sprintf(buf, "Throw %s %s where? (touch a place)",
+             (theItem->quantity > 1 ? "a" : "your"),
+             theName);
+     temporaryMessage(buf, REFRESH_SIDEBAR);
+@@ -6594,7 +6594,7 @@ static boolean useStaffOrWand(item *theItem) {
+         messageWithColor(buf, &itemMessageColor, 0);
+         return false;
+     }
+-    temporaryMessage("Direction? (<hjklyubn>, mouse, or <tab>; <return> to confirm)", REFRESH_SIDEBAR);
++    temporaryMessage("Direction? (touch a place)", REFRESH_SIDEBAR);
+     itemName(theItem, buf2, false, false, NULL);
+     sprintf(buf, "Zapping your %s:", buf2);
+     printString(buf, mapToWindowX(0), 1, &itemMessageColor, &black, NULL);
+diff --git a/src/brogue/Rogue.h b/src/brogue/Rogue.h
+index 2d7d023..3777e05 100644
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -83,7 +83,7 @@
+ #define DELETE_SAVE_FILE_AFTER_LOADING  true
+ 
+ // set to false to disable references to keystrokes (e.g. for a tablet port)
+-#define KEYBOARD_LABELS true
++#define KEYBOARD_LABELS false
+ 
+ //#define AUDIT_RNG             // VERY slow, but sometimes necessary to debug out-of-sync recording errors
+ //#define GENERATE_FONT_FILES   // Displays font in grid upon startup, which can be screen-captured into font files for PC.

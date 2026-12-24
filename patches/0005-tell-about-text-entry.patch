@@ -1,0 +1,50 @@
+diff --git a/src/brogue/IO.c b/src/brogue/IO.c
+index ec709c5..f9ac56e 100644
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -2736,6 +2736,8 @@ void executeKeystroke(signed long keystroke, boolean controlKey, boolean shiftKe
+     rogue.cautiousMode = false;
+ }
+ 
++textRequestInfo textRequest;
++
+ boolean getInputTextString(char *inputText,
+                            const char *prompt,
+                            short maxLength,
+@@ -2795,6 +2797,7 @@ boolean getInputTextString(char *inputText,
+         strcpy(suffix, promptSuffix);
+     }
+ 
++    textRequest = (textRequestInfo) { true, prompt, inputText, charNum, maxLength - promptSuffixLen, textEntryType == TEXT_INPUT_NUMBERS };
+     do {
+         printString(suffix, charNum + x, y, &gray, &black, 0);
+         plotCharWithColor((suffix[0] ? suffix[0] : ' '), (windowpos){ x + charNum, y }, &black, &white);
+@@ -2842,6 +2845,7 @@ boolean getInputTextString(char *inputText,
+         }
+ #endif
+     } while (keystroke != RETURN_KEY && keystroke != ESCAPE_KEY);
++    textRequest.active = false;
+ 
+     if (useDialogBox) {
+         restoreDisplayBuffer(&rbuf);
+diff --git a/src/brogue/Rogue.h b/src/brogue/Rogue.h
+index 348e3be..aa3c80d 100644
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -3049,6 +3049,16 @@ extern "C" {
+     short wrapText(char *to, const char *sourceText, short width);
+     short printStringWithWrapping(const char *theString, short x, short y, short width, const color *foreColor,
+                                   const color *backColor, screenDisplayBuffer *dbuf);
++    // Set while getInputTextString waits, so that a platform without keys can offer its own keyboard.
++    typedef struct textRequestInfo {
++        boolean active;
++        const char *prompt;
++        const char *entry;      // `entryLength` characters, not terminated
++        short entryLength;
++        short maxLength;
++        boolean numbersOnly;
++    } textRequestInfo;
++    extern textRequestInfo textRequest;
+     boolean getInputTextString(char *inputText,
+                                const char *prompt,
+                                short maxLength,

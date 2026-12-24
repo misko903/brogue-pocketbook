@@ -20,7 +20,14 @@ typedef enum { INPUT_TAP, INPUT_HOLD, INPUT_TOGGLE_MAP, INPUT_ESCAPE } InputKind
 
 bool gameStart(const GameOptions *options);  // false: a file is missing
 void gameInput(InputKind kind, int px, int py);
-void gameKey(long key);       // a key of Brogue; used by the tests
+// The game wants a text: true with its question and the present entry. Answer with gameText.
+bool gameAsksText(char *question, int questionSize, char *entry, int entrySize, int *maxLength, bool *numbersOnly);
+void gameText(const char *text);  // NULL = cancelled; only printable ASCII is passed on
+
+// For the tests:
+void gameKey(long key);                            // a key of Brogue
+bool gameFind(const char *text, int *px, int *py);  // where the display shows a text of the game
+bool gameInSync(void);
 bool gameWaiting(void);      // the game has handled all input and waits for more
 bool gameFinished(void);     // the player has quit the game
 // Copies the newest picture when it differs from the one taken last; `changed` is the area to redraw.
