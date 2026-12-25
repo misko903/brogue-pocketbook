@@ -26,8 +26,10 @@ no account and shows no advertisements.
 
 ## Installation
 
-You need a PocketBook with firmware 6.x. The game is tested on the Verse Pro (PB634); other models with the same
-platform may work. If you try one, please [tell how it went](https://github.com/misko903/brogue-pocketbook/issues).
+You need a PocketBook with firmware 6.x. One package fits all: it holds a program for readers with an Allwinner
+processor and one for readers with the RK3566 (InkPad One, Verta, PocketBook Q), and picks the right one at the start.
+The game is tested on the Verse Pro (PB634). The program for the RK3566 has only been run in an emulator, never on a
+real reader. If you try another model, please [tell how it went](https://github.com/misko903/brogue-pocketbook/issues).
 
 ### With Market, straight from the reader
 
@@ -93,8 +95,8 @@ cd brogue-pocketbook
 cmake -B build && cmake --build build && ctest --test-dir build
 ```
 
-This builds and tests the game on a PC. The build for the reader is in
-[.github/workflows/build.yml](.github/workflows/build.yml). The engine is Brogue CE, a submodule in `engine`; the
+This builds and tests the game on a PC. The two builds for the readers, with the SDK of PocketBook for Allwinner and
+with the compiler of Zig for the RK3566, are in [.github/workflows/build.yml](.github/workflows/build.yml). The engine is Brogue CE, a submodule in `engine`; the
 changes for the reader are in `patches`.
 
 ## Thanks and licenses

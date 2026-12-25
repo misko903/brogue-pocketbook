@@ -208,7 +208,7 @@ static void start(void) {
     height = ScreenHeight();
     pixels = malloc((size_t)width * (size_t)height);
     startedAt = nowMs();
-    logf_("start %s, reader %s, firmware %s, display %dx%d", BP_VERSION,
+    logf_("start %s (" BP_PLATFORM "), reader %s, firmware %s, display %dx%d", BP_VERSION,
           GetDeviceModel() ? GetDeviceModel() : "?", GetSoftwareVersion() ? GetSoftwareVersion() : "?", width, height);
     mkdir(SAVES_DIR, 0755);
     static char language[3];
@@ -267,7 +267,8 @@ static int handler(int type, int par1, int par2) {
     return 0;
 }
 
-int main(void) {
+int main(int argc, char **argv) {
+    if (argc == 2 && !strcmp(argv[1], "--check")) return 0;  // assets/brogue.sh asks if the libraries load
     InkViewMain(handler);
     return 0;
 }

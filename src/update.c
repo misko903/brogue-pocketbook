@@ -17,6 +17,9 @@
 #define TOP       "applications/"
 #define HOST      "https://github.com/misko903/brogue-pocketbook/"
 
+// PROGRAM is a script that starts one of the others, see assets/brogue.sh; up to 0.3.4 it was the program itself.
+static const char *const PROGRAMS[] = {PROGRAM, PROGRAM "-allwinner", PROGRAM "-rk3566"};
+enum { PROGRAM_COUNT = sizeof PROGRAMS / sizeof *PROGRAMS };
 enum { PATH_SIZE = 512, MAX_FILES = 200, MAX_BYTES = 64 * 1024 * 1024 };
 
 int compareVersions(const char *a, const char *b) {
@@ -138,6 +141,34 @@ static bool writeFile(const char *path, const void *data, size_t size) {
     return ok;
 }
 
+static void programPath(char path[PATH_SIZE], const char *root, int i, const char *ending) {
+    snprintf(path, PATH_SIZE, "%s/%s%s", root, PROGRAMS[i], ending);
+}
+
+// The previous programs, if there are any, stand in for the new ones again.
+static void returnPrograms(const char *root) {
+    char path[PATH_SIZE], old[PATH_SIZE];
+    for (int i = PROGRAM_COUNT - 1; i >= 0; i--) {
+        programPath(path, root, i, "");
+        programPath(old, root, i, ".old");
+        if (!access(old, F_OK)) rename(old, path);
+    }
+}
+
+static bool keepPrograms(const char *root) {
+    char path[PATH_SIZE], old[PATH_SIZE];
+    for (int i = 0; i < PROGRAM_COUNT; i++) {  // those of an update long ago must not come back
+        programPath(old, root, i, ".old");
+        remove(old);
+    }
+    for (int i = 0; i < PROGRAM_COUNT; i++) {
+        programPath(path, root, i, "");
+        programPath(old, root, i, ".old");
+        if (!access(path, F_OK) && rename(path, old)) return false;
+    }
+    return true;
+}
+
 bool installPackage(const char *path, const char *root, char *error, int errorSize) {
     char target[PATH_SIZE], fresh[PATH_SIZE + 8];
     static char names[MAX_FILES][256];
@@ -176,19 +207,14 @@ bool installPackage(const char *path, const char *root, char *error, int errorSi
         snprintf(error, (size_t)errorSize, "the package has no program");
         ok = false;
     }
-    char old[PATH_SIZE + 8], pending[PATH_SIZE];
-    snprintf(target, sizeof target, "%s/" PROGRAM, root);
-    snprintf(old, sizeof old, "%s.old", target);
+    char pending[PATH_SIZE];
     snprintf(pending, sizeof pending, "%s/applications/brogue/update.pending", root);
-    if (ok) {
-        // from here on the launcher returns the old program when anything goes wrong
-        remove(old);
-        if ((!access(target, F_OK) && rename(target, old)) || !writeFile(pending, "", 0)) {
-            snprintf(error, (size_t)errorSize, "%s", strerror(errno));
-            ok = false;
-            if (access(target, F_OK)) rename(old, target);
-        }
+    if (ok && (!keepPrograms(root) || !writeFile(pending, "", 0))) {
+        snprintf(error, (size_t)errorSize, "%s", strerror(errno));
+        returnPrograms(root);
+        ok = false;
     }
+    // from here on the launcher returns the old programs when anything goes wrong
     for (int i = 0; i < count; i++) {
         snprintf(target, sizeof target, "%s/%.255s", root, names[i]);
         snprintf(fresh, sizeof fresh, "%s.new", target);
@@ -196,8 +222,7 @@ bool installPackage(const char *path, const char *root, char *error, int errorSi
         else if (rename(fresh, target)) {
             snprintf(error, (size_t)errorSize, "%s: %s", names[i], strerror(errno));
             ok = false;
-            snprintf(target, sizeof target, "%s/" PROGRAM, root);
-            rename(old, target);
+            returnPrograms(root);
             remove(pending);
         }
     }
@@ -206,9 +231,10 @@ bool installPackage(const char *path, const char *root, char *error, int errorSi
 }
 
 void confirmUpdate(const char *directory) {
-    static const char *const names[] = {"update.pending", "update.tried", "brogue.old"};  // in this order
+    static const char *const names[] = {"update.pending", "update.tried", "brogue.old", "brogue-allwinner.old",
+                                        "brogue-rk3566.old"};  // in this order
     char path[PATH_SIZE];
-    for (int i = 0; i < 3; i++) {
+    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
         snprintf(path, sizeof path, "%s/%s", directory, names[i]);
         remove(path);
     }

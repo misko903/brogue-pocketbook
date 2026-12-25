@@ -15,8 +15,8 @@ int compareVersions(const char *a, const char *b);
 bool newestRelease(const char *json, Release *out);
 bool sha256File(const char *path, char out[65]);
 // Unpacks the package over the application: nothing is replaced until every file is unpacked. `root` is the
-// memory of the reader. The previous program stays as brogue.old until confirmUpdate; if the new one does not
-// start, assets/brogue.app returns the old one.
+// memory of the reader. The previous programs stay as *.old until confirmUpdate; if the new one does not start,
+// assets/brogue.app returns the old ones.
 bool installPackage(const char *zip, const char *root, char *error, int errorSize);
 void confirmUpdate(const char *directory);
 

@@ -53,6 +53,10 @@ jobs:
           cmake -B build-arm -DBP_DEVICE=ON -DBP_VERSION="$VERSION" \
             -DCMAKE_TOOLCHAIN_FILE="$SDK/SDK-B288/share/cmake/arm_conf.cmake"
           cmake --build build-arm -j
+          pip install --break-system-packages ziglang==0.15.2
+          cmake -B build-rk3566 -DBP_DEVICE=ON -DBP_VERSION="$VERSION" -DCMAKE_BUILD_TYPE=Release \
+            -DCMAKE_TOOLCHAIN_FILE="$PWD/cmake/rk3566.cmake" -DPB_SDK="$SDK/SDK-B288"
+          cmake --build build-rk3566 -j
           sh tools/package.sh
       - uses: actions/upload-artifact@v4
         with:

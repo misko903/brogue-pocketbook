@@ -86,6 +86,40 @@ int main(void) {
     CHECK(!system(command) && has("applications/brogue/brogue", "exit 1\n") && has("applications/brogue/update.tried", ""));
     CHECK(!system(command) && has("applications/brogue/brogue", "two") && has("applications/brogue/brogue.old", NULL));
     CHECK(has("applications/brogue/update.pending", NULL) && has("applications/brogue/update.tried", NULL));
+
+    // from one program (up to 0.3.4) to a script with two programs, and between two such packages
+    pack("applications/brogue/brogue-allwinner", "script 1");
+    CHECK(installPackage(in("p.zip"), root, error, sizeof error));
+    CHECK(has("applications/brogue/brogue.old", "two") && has("applications/brogue/brogue-allwinner", "text") && has("applications/brogue/brogue-allwinner.old", NULL));
+    confirmUpdate(in("applications/brogue"));
+    put("applications/brogue/brogue-allwinner", "allwinner 1");
+    put("applications/brogue/brogue-rk3566", "rk3566 1");
+    pack("applications/brogue/brogue-allwinner", "script 2");
+    mz_zip_add_mem_to_archive_file_in_place(in("p.zip"), "applications/brogue/brogue-rk3566", "text", 4, NULL, 0, 6);
+    CHECK(installPackage(in("p.zip"), root, error, sizeof error));
+    CHECK(has("applications/brogue/brogue", "script 2") && has("applications/brogue/brogue-rk3566", "text") && has("applications/brogue/brogue-rk3566.old", "rk3566 1"));
+    snprintf(command, sizeof command, "sh %s/run && sh %s/run", root, root);
+    CHECK(!system(command));  // not confirmed: all three return
+    CHECK(has("applications/brogue/brogue", "script 1") && has("applications/brogue/brogue-allwinner", "allwinner 1") && has("applications/brogue/brogue-rk3566", "rk3566 1"));
+    CHECK(has("applications/brogue/brogue.old", NULL) && has("applications/brogue/brogue-allwinner.old", NULL) && has("applications/brogue/update.pending", NULL));
+    CHECK(installPackage(in("p.zip"), root, error, sizeof error));
+    remove(in("applications/brogue/brogue-rk3566"));  // the power went off in the middle
+    snprintf(command, sizeof command, "sh %s/run", root);
+    CHECK(!system(command) && has("applications/brogue/brogue", "script 1") && has("applications/brogue/brogue-rk3566", "rk3566 1"));
+    CHECK(installPackage(in("p.zip"), root, error, sizeof error));
+    confirmUpdate(in("applications/brogue"));
+    CHECK(has("applications/brogue/brogue-allwinner.old", NULL) && has("applications/brogue/brogue-rk3566.old", NULL) && !system(command) && has("applications/brogue/brogue", "script 2"));
+
+    // the choice of the program: assets/brogue.sh
+    put("applications/brogue/brogue-allwinner", "#!/bin/sh\necho allwinner\n");
+    put("applications/brogue/brogue-rk3566", "#!/bin/sh\n[ \"$1\" = --check ] || echo rk3566\n");
+    static const char *const cases[][2] = {{"a", "rk3566\n"}, {"nothing", "allwinner\n"}};
+    for (int i = 0; i < 3; i++) {
+        if (i == 2) put("applications/brogue/brogue-rk3566", "#!/bin/sh\nexit 127\n");  // its libraries are missing
+        snprintf(command, sizeof command, "chmod 755 %s/applications/brogue/brogue-*; sed 's|^D=.*|D=%s/applications/brogue|; s|/lib/ld-linux-armhf.so.3|%s/%s|' brogue.sh > %s/choose && sh %s/choose > %s/chosen",
+                 root, root, root, cases[i % 2][0], root, root, root);
+        CHECK(!system(command) && has("chosen", i == 2 ? "allwinner\n" : cases[i][1]));
+    }
     snprintf(command, sizeof command, "rm -r %s", root);
     CHECK(!system(command));
     puts("update: ok");
