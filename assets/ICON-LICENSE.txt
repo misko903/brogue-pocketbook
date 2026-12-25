@@ -2,4 +2,4 @@ The icon of the game (icon.svg, icon.bmp, icon_f.bmp) is "Brogue CE" from Arctic
 https://github.com/Arcticons-Team/Arcticons (icons/black/brogue_ce.svg), by the Arcticons team and contributors.
 License: Creative Commons Attribution-ShareAlike 4.0 International,
 https://creativecommons.org/licenses/by-sa/4.0/
-Changes in the bitmaps: the empty border is cut off, the lines are thicker, icon_f.bmp is inverted.
+Changes in the bitmaps: the empty border is cut off, icon_f.bmp is inverted.
