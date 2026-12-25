@@ -104,4 +104,3 @@ by PocketBook. License: AGPL-3.0 (`LICENSE`).
 
 Font: DejaVu Sans Mono (`assets/DejaVu-LICENSE.txt`). Font rendering: stb_truetype (public domain). Zip: miniz (MIT).
 Certificates: Mozilla's list from curl.se (MPL-2.0).
-Icon: "sword-cross" from Material Design Icons (Apache 2.0, `assets/MDI-LICENSE.txt`).
