@@ -614,11 +614,11 @@ But great power comes at a great price -- specifically, a 90% income tax rate.	V
 The evil dissipates, hissing, from the air around you.	Zlo sa so syčaním rozplýva vo vzduchu okolo teba.
 Wizard Mode	Režim čarodejníka
 Easy Mode	Ľahký režim
-Classic Brogue. The endlessly captivating masterpiece of dungeon adventuring.\n\n	Klasický Brogue. Nekonečne pútavé majstrovské dielo o putovaní podzemím.
-Die faster and more often in this quarter-length version of the classic game!\n\n	Umieraj rýchlejšie a častejšie v štvrtinovej verzii klasickej hry!
-No time? Death wish? Bullet Brogue is for you. Not best for new players!\n\n	Nemáš čas? Túžiš po smrti? Bullet Brogue je pre teba. Pre nováčikov sa nehodí!
-Punishingly difficult. Maliciously alluring. Perfectly normal.\n\n	Trestuhodne ťažké. Zlomyseľne lákavé. Úplne normálne.
-Succumb to temptation and transform into a powerful demon, taking 20% as much damage. But great power comes at a great price -- you keep only 10% of your score.\n\n	Podľahni pokušeniu a premeň sa na mocného démona, ktorý utŕži len 20 % zranení. Veľká moc má však veľkú cenu: ostane ti iba 10 % skóre.
+Classic Brogue. The endlessly captivating masterpiece of dungeon adventuring.	Klasický Brogue. Nekonečne pútavé majstrovské dielo o putovaní podzemím.
+Die faster and more often in this quarter-length version of the classic game!	Umieraj rýchlejšie a častejšie v štvrtinovej verzii klasickej hry!
+No time? Death wish? Bullet Brogue is for you. Not best for new players!	Nemáš čas? Túžiš po smrti? Bullet Brogue je pre teba. Pre nováčikov sa nehodí!
+Punishingly difficult. Maliciously alluring. Perfectly normal.	Trestuhodne ťažké. Zlomyseľne lákavé. Úplne normálne.
+Succumb to temptation and transform into a powerful demon, taking 20% as much damage. But great power comes at a great price -- you keep only 10% of your score.	Podľahni pokušeniu a premeň sa na mocného démona, ktorý utŕži len 20 % zranení. Veľká moc má však veľkú cenu: ostane ti iba 10 % skóre.
 Play as an invincible wizard that starts with legendary items and is magically reborn after every death. Summon monsters and make them friend or foe. Conjure any item out of thin air. (Your score is not saved.)	Hraj za nezraniteľného čarodejníka, ktorý začína s legendárnymi predmetmi a po každej smrti sa magicky znovu narodí. Privolávaj príšery ako priateľov či nepriateľov. Vyčaruj hocijaký predmet zo vzduchu. (Skóre sa neukladá.)
 No applicable files found.	Žiadne vhodné súbory sa nenašli.
 -- GAME STATS --	-- ŠTATISTIKY --

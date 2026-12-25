@@ -1,0 +1,129 @@
+--- a/src/brogue/Buttons.c
++++ b/src/brogue/Buttons.c
+@@ -158,6 +158,57 @@
+     strncpy(button->text, textBuf, BUTTON_TEXT_SIZE - 1);
+ }
+ 
++// The label of a button without the spaces around it. The symbol of a menu, " *", is told separately.
++static void bareLabel(const brogueButton *button, char label[BUTTON_TEXT_SIZE], boolean *symbol) {
++    const char *text = button->text;
++    size_t colors = 0; // escapes of colors may stand before the spaces; they stay
++    *symbol = false;
++    while (*text == ' ' || *text == '*' || *text == COLOR_ESCAPE) {
++        if (*text == COLOR_ESCAPE) {
++            memcpy(label + colors, text, 4);
++            colors += 4;
++            text += 4;
++        } else {
++            *symbol = *symbol || *text == '*';
++            text++;
++        }
++    }
++    snprintf(label + colors, BUTTON_TEXT_SIZE - colors, "%s", text);
++    for (size_t length = strlen(label); length > 0 && label[length - 1] == ' '; length--) {
++        label[length - 1] = '\0';
++    }
++}
++
++// The width that all the visible buttons need for their labels in the language of the player.
++short widestButton(const brogueButton *buttons, short buttonCount) {
++    char label[BUTTON_TEXT_SIZE];
++    boolean symbol;
++    short widest = 0;
++    for (short i = 0; i < buttonCount; i++) {
++        if (buttons[i].flags & B_DRAW) {
++            bareLabel(&buttons[i], label, &symbol);
++            widest = max(widest, strLenWithoutEscapes(label) + (symbol ? 6 : 4));
++        }
++    }
++    return widest;
++}
++
++// Pads the labels of the visible buttons to the same width, with the text in the middle.
++void makeButtonsEven(brogueButton *buttons, short buttonCount, short width) {
++    char label[BUTTON_TEXT_SIZE];
++    boolean symbol;
++    for (short i = 0; i < buttonCount; i++) {
++        if (buttons[i].flags & B_DRAW) {
++            bareLabel(&buttons[i], label, &symbol);
++            const short spaces = max(0, width - strLenWithoutEscapes(label)), before = spaces / 2;
++            snprintf(buttons[i].text, BUTTON_TEXT_SIZE, "%*s%s%*s", before, "", label, spaces - before, "");
++            if (symbol && before > 2) {
++                buttons[i].text[1] = '*';
++            }
++        }
++    }
++}
++
+ void drawButtonsInState(buttonState *state, screenDisplayBuffer *dbuf) {
+     // Draw the buttons to the dbuf:
+     for (int i=0; i < state->buttonCount; i++) {
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -5174,6 +5174,24 @@
+         padLines = 2;
+         bx = x2 + width;
+         by = y2 + lineCount + 1;
++
++        // Columns of equally wide buttons. A list, whose buttons are as wide as the box, stays as it is.
++        short visible = 0, given = 0;
++        for (i=0; i<buttonCount; i++) {
++            if (buttons[i].flags & B_DRAW) {
++                visible++;
++                given = max(given, strLenWithoutEscapes(buttons[i].text));
++            }
++        }
++        if (visible > 1 && given + 2 < width) {
++            const short widest = widestButton(buttons, buttonCount);
++            short columns = clamp(width / (widest + 2), 1, visible);
++            if (visible == 4 && columns == 3) {
++                columns = 2;
++            }
++            makeButtonsEven(buttons, buttonCount, max(widest, min(width / columns - 2, 30)));
++        }
++
+         for (i=0; i<buttonCount; i++) {
+             if (buttons[i].flags & B_DRAW) {
+                 bx -= strLenWithoutEscapes(buttons[i].text) + 2;
+--- a/src/brogue/MainMenu.c
++++ b/src/brogue/MainMenu.c
+@@ -350,6 +350,9 @@
+ /// @param shadowBuf The display buffer object for the background/shadow
+ static void initializeMainMenu(buttonState *menu, brogueButton *buttons, windowpos position, screenDisplayBuffer *shadowBuf) {
+     initializeMainMenuButtons(buttons);
++    const short width = max(20, widestButton(buttons, MAIN_MENU_BUTTON_COUNT));
++    makeButtonsEven(buttons, MAIN_MENU_BUTTON_COUNT, width);
++    position.window_x = min(position.window_x, COLS - 1 - width);
+     stackButtons(buttons, MAIN_MENU_BUTTON_COUNT, position, 2, false);
+ 
+     initializeMenu(menu, buttons, MAIN_MENU_BUTTON_COUNT, shadowBuf);
+@@ -382,6 +385,9 @@
+         return;
+     }
+ 
++    const short width = max(20, widestButton(buttons, buttonCount));
++    makeButtonsEven(buttons, buttonCount, width);
++    position.window_x = min(position.window_x, COLS - 21 - width); // not over the main menu
+     stackButtons(buttons, buttonCount, position, 2, false);
+     initializeMenu(menu, buttons, buttonCount, shadowBuf);
+ }
+@@ -531,7 +537,7 @@
+     blackOutScreen();
+ 
+     // Initialize the main menu with buttons stacked on top of the quit button
+-    windowpos quitButtonPosition = {COLS - 20, ROWS - 3};
++    windowpos quitButtonPosition = {COLS - 20, ROWS - 5};
+     initializeMainMenu(&mainMenu, mainButtons, quitButtonPosition, &mainShadowBuf);
+ 
+     // Display the title and flames
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -3575,6 +3575,8 @@
+     int printSeedCatalog(uint64_t startingSeed, uint64_t numberOfSeedsToScan, unsigned int scanThroughDepth, boolean isCsvFormat, char *errorMessage);
+ 
+     void initializeButton(brogueButton *button);
++    short widestButton(const brogueButton *buttons, short buttonCount);
++    void makeButtonsEven(brogueButton *buttons, short buttonCount, short width);
+     void drawButtonsInState(buttonState *state, screenDisplayBuffer *button_dbuf);
+     void initializeButtonState(buttonState *state,
+                                brogueButton *buttons,

@@ -570,11 +570,11 @@ But great power comes at a great price -- specifically, a 90% income tax rate.	P
 The evil dissipates, hissing, from the air around you.	El mal se disipa silbando a tu alrededor.
 Wizard Mode	Modo mago
 Easy Mode	Modo fácil
-Classic Brogue. The endlessly captivating masterpiece of dungeon adventuring.\n\n	El Brogue clásico. La obra maestra sin fin de las aventuras en mazmorras.\n\n
-Die faster and more often in this quarter-length version of the classic game!\n\n	¡Muere más rápido y más a menudo en esta versión cuatro veces más corta!\n\n
-No time? Death wish? Bullet Brogue is for you. Not best for new players!\n\n	¿Sin tiempo? ¿Con ganas de morir? Bullet Brogue es para ti. ¡No apto para principiantes!\n\n
-Punishingly difficult. Maliciously alluring. Perfectly normal.\n\n	Durísimo. Pérfidamente tentador. Totalmente normal.\n\n
-Succumb to temptation and transform into a powerful demon, taking 20% as much damage. But great power comes at a great price -- you keep only 10% of your score.\n\n	Cede a la tentación y conviértete en un poderoso demonio que solo sufre el 20 % de las heridas. Pero un gran poder tiene un gran precio: solo te queda el 10 % de la puntuación.\n\n
+Classic Brogue. The endlessly captivating masterpiece of dungeon adventuring.	El Brogue clásico. La obra maestra sin fin de las aventuras en mazmorras.
+Die faster and more often in this quarter-length version of the classic game!	¡Muere más rápido y más a menudo en esta versión cuatro veces más corta!
+No time? Death wish? Bullet Brogue is for you. Not best for new players!	¿Sin tiempo? ¿Con ganas de morir? Bullet Brogue es para ti. ¡No apto para principiantes!
+Punishingly difficult. Maliciously alluring. Perfectly normal.	Durísimo. Pérfidamente tentador. Totalmente normal.
+Succumb to temptation and transform into a powerful demon, taking 20% as much damage. But great power comes at a great price -- you keep only 10% of your score.	Cede a la tentación y conviértete en un poderoso demonio que solo sufre el 20 % de las heridas. Pero un gran poder tiene un gran precio: solo te queda el 10 % de la puntuación.
 Play as an invincible wizard that starts with legendary items and is magically reborn after every death. Summon monsters and make them friend or foe. Conjure any item out of thin air. (Your score is not saved.)	Juega como un mago invencible que empieza con objetos legendarios y renace por magia tras cada muerte. Llama a monstruos amigos o enemigos y crea cualquier objeto. (La puntuación no se guarda.)
 No applicable files found.	No hay archivos adecuados.
 -- GAME STATS --	-- ESTADÍSTICAS --
