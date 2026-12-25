@@ -104,5 +104,6 @@ changes for the reader are in `patches`.
 Brogue is by Brian Walker, Brogue CE by its maintainers and contributors. This port is not made or endorsed by them or
 by PocketBook. License: AGPL-3.0 (`LICENSE`).
 
-Font: DejaVu Sans Mono (`assets/DejaVu-LICENSE.txt`). Font rendering: stb_truetype (public domain). Zip: miniz (MIT).
+Icon: Brogue CE from [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, adapted
+(`assets/ICON-LICENSE.txt`). Font: DejaVu Sans Mono (`assets/DejaVu-LICENSE.txt`). Font rendering: stb_truetype (public domain). Zip: miniz (MIT).
 Certificates: Mozilla's list from curl.se (MPL-2.0).
