@@ -4,7 +4,7 @@
 [text]
 How to play	Cómo jugar
 Bring the Amulet of Yendor from depth 26 back to the surface. When you die, the game is over and a new dungeon awaits.	Trae el Amuleto de Yendor de la profundidad 26 a la superficie. Si mueres, la partida termina y te espera una nueva mazmorra.
-Explore walks on its own and picks up items. Stairs takes you to the way down.	Explorar avanza solo y recoge objetos. Escaleras te lleva al camino hacia abajo.
+Explore walks on its own and picks up items. Stairs takes you to the way down. The next page key explores too.	Explorar avanza solo y recoge objetos. Escaleras te lleva al camino hacia abajo. La tecla de avance también explora.
 Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is.	Toca un lugar para ir allí y un monstruo para atacarlo. Mantén el dedo sobre algo para saber qué es.
 Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near.	Toca un objeto de la mochila para usarlo, equiparlo o lanzarlo. Prueba pociones y pergaminos desconocidos cuando no haya monstruos cerca.
 When you are hurt, choose "Rest until better" in the menu. This guide is there too.	Si te hieren, elige «Descansar hasta curarte» en el menú. Allí está también esta guía.

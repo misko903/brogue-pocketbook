@@ -42,9 +42,19 @@ static void addIcon(cJSON *entry, const char *key, const char *path) {
     cJSON_AddStringToObject(cJSON_AddObjectToObject(entry, key), "path", path);  // icons need a relative path
 }
 
-// The entry of the game is listed in some group: where the firmware had it, or in "@General", or in the first one.
+static cJSON *groupApps(const cJSON *groups, const char *name) {
+    const cJSON *group;
+    cJSON_ArrayForEach(group, groups) {
+        const cJSON *title = item(group, "title");
+        cJSON *list = item(group, "apps");
+        if (cJSON_IsArray(list) && cJSON_IsString(title) && !strcmp(title->valuestring, name)) return list;
+    }
+    return NULL;
+}
+
+// The entry of the game is listed in some group: where the firmware had it, or in "@Games", "@General", or the first one.
 static bool listGame(cJSON *groups) {
-    cJSON *group, *target = NULL;
+    cJSON *group;
     cJSON_ArrayForEach(group, groups) if (indexOf(item(group, "apps"), GAME) >= 0) return false;
     cJSON_ArrayForEach(group, groups) {
         cJSON *list = item(group, "apps");
@@ -53,16 +63,25 @@ static bool listGame(cJSON *groups) {
             cJSON_ReplaceItemInArray(list, i, cJSON_CreateString(GAME));
             return true;
         }
-        const cJSON *title = item(group, "title");
-        if (!target && cJSON_IsArray(list) && cJSON_IsString(title) && !strcmp(title->valuestring, "@General")) target = list;
     }
+    cJSON *target = groupApps(groups, "@Games");
+    if (!target) target = groupApps(groups, "@General");
     if (!target) target = item(cJSON_GetArrayItem(groups, 0), "apps");
     if (!cJSON_IsArray(target)) return false;
     cJSON_AddItemToArray(target, cJSON_CreateString(GAME));
     return true;
 }
 
-char *menuWithGame(const char *viewJson) {
+static bool moveToGames(cJSON *groups) {
+    cJSON *games = groupApps(groups, "@Games"), *general = groupApps(groups, "@General");
+    const int i = indexOf(general, GAME);
+    if (!games || i < 0) return false;
+    cJSON_AddItemToArray(games, cJSON_DetachItemFromArray(general, i));
+    return true;
+}
+
+char *menuWithGame(const char *viewJson, bool move, bool *hasGames) {
+    *hasGames = false;
     cJSON *root = cJSON_Parse(viewJson);
     cJSON *apps = item(root, "applications"), *groups = item(item(root, "view"), "groups");
     char *out = NULL;
@@ -83,6 +102,8 @@ char *menuWithGame(const char *viewJson) {
         }
         changed |= listGame(groups);
         changed |= takeOut(apps, groups, FOUND_GAME);  // or the game would be shown twice
+        if (move) changed |= moveToGames(groups);
+        *hasGames = groupApps(groups, "@Games") != NULL;
         if (changed) out = cJSON_Print(root);
     }
     cJSON_Delete(root);
@@ -121,11 +142,17 @@ static bool writeText(const char *path, const char *text) {
     return false;
 }
 
-bool fixMenu(const char *path) {
+bool fixMenu(const char *path, const char *movedMark) {
     char backup[512];
-    char *text = readText(path), *changed = text ? menuWithGame(text) : NULL;
+    bool hasGames = false;
+    const bool move = access(movedMark, F_OK) != 0;
+    char *text = readText(path), *changed = text ? menuWithGame(text, move, &hasGames) : NULL;
     snprintf(backup, sizeof backup, "%s.brogue.bak", path);
     const bool ok = changed && (!access(backup, F_OK) || writeText(backup, text)) && writeText(path, changed);
+    if (move && hasGames && (ok || !changed)) {
+        FILE *mark = fopen(movedMark, "w");
+        if (mark) fclose(mark);
+    }
     free(changed);
     free(text);
     return ok;

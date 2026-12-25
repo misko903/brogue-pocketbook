@@ -4,7 +4,7 @@
 [text]
 How to play	Spielanleitung
 Bring the Amulet of Yendor from depth 26 back to the surface. When you die, the game is over and a new dungeon awaits.	Bring das Amulett von Yendor aus Ebene 26 zurück an die Oberfläche. Stirbst du, ist das Spiel vorbei und ein neues Verlies wartet.
-Explore walks on its own and picks up items. Stairs takes you to the way down.	Erkunden läuft von selbst und sammelt Gegenstände ein. Treppe bringt dich zum Weg nach unten.
+Explore walks on its own and picks up items. Stairs takes you to the way down. The next page key explores too.	Erkunden läuft von selbst und sammelt Gegenstände ein. Treppe bringt dich zum Weg nach unten. Auch die Vorwärts-Taste erkundet.
 Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is.	Tippe auf eine Stelle, um hinzugehen, und auf ein Monster, um anzugreifen. Halte den Finger auf etwas, um zu erfahren, was es ist.
 Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near.	Tippe im Gepäck auf einen Gegenstand, um ihn zu benutzen, anzulegen oder zu werfen. Probiere unbekannte Tränke und Schriftrollen, wenn kein Monster in der Nähe ist.
 When you are hurt, choose "Rest until better" in the menu. This guide is there too.	Bist du verletzt, wähle im Menü „Bis zur Genesung ruhen“. Dort findest du auch diese Anleitung.

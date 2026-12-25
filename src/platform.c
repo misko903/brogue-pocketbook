@@ -245,6 +245,25 @@ static void clickMenu(void) {
     }
 }
 
+static void toggleMap(void) {
+    wholeMap = !wholeMap;
+    redraw = true;
+}
+
+static void pressTwice(long key) {
+    pressAgain = key;
+    push(KEYSTROKE, key, 0);
+}
+
+// The page keys turn pages and go through the items of the pack; on the map the next page explores and the
+// previous one shows the whole level. A place to throw at is only touched.
+static void pageKey(bool next) {
+    if (layout.more) push(KEYSTROKE, ESCAPE_KEY, 0);
+    else if (layout.window) push(KEYSTROKE, next ? DOWN_ARROW : UP_ARROW, 0);
+    else if (!next) toggleMap();
+    else if (!layout.question) pressTwice(EXPLORE_KEY);
+}
+
 void gameInput(InputKind kind, int px, int py) {
     pthread_mutex_lock(&lock);
     if (!waiting) {  // still busy: one more touch only interrupts a long walk
@@ -258,9 +277,11 @@ void gameInput(InputKind kind, int px, int py) {
     pressAgain = 0;
     if (kind == INPUT_ESCAPE) {
         push(KEYSTROKE, ESCAPE_KEY, 0);
-    } else if (kind == INPUT_TOGGLE_MAP || (kind == INPUT_TAP && t.kind == TAP_BUTTON && t.button == BUTTON_MAP)) {
-        wholeMap = !wholeMap;
-        redraw = true;
+    } else if (kind == INPUT_NEXT || kind == INPUT_PREVIOUS) {
+        pageKey(kind == INPUT_NEXT);
+    } else if (kind == INPUT_MENU) {
+        if (layout.window || layout.question || layout.more) push(KEYSTROKE, ESCAPE_KEY, 0);
+        else clickMenu();
     } else if (kind == INPUT_HOLD) {
         if (t.kind == TAP_CELL && !layout.window) {
             examining = true;
@@ -271,10 +292,9 @@ void gameInput(InputKind kind, int px, int py) {
     } else if (t.kind == TAP_OUTSIDE) {
         push(KEYSTROKE, ESCAPE_KEY, 0);
     } else if (t.kind == TAP_BUTTON) {
-        if (t.button == BUTTON_EXPLORE || t.button == BUTTON_STAIRS) {
-            pressAgain = t.button == BUTTON_EXPLORE ? EXPLORE_KEY : DESCEND_KEY;
-            push(KEYSTROKE, pressAgain, 0);
-        }
+        if (t.button == BUTTON_EXPLORE) pressTwice(EXPLORE_KEY);
+        else if (t.button == BUTTON_STAIRS) pressTwice(DESCEND_KEY);
+        else if (t.button == BUTTON_MAP) toggleMap();
         else if (t.button == BUTTON_REST) push(KEYSTROKE, AUTO_REST_KEY, 0);
         else if (t.button == BUTTON_SEARCH) push(KEYSTROKE, SEARCH_KEY, 0);
         else if (t.button == BUTTON_THROW) push(KEYSTROKE, THROW_KEY, 0);

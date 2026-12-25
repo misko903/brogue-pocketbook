@@ -233,6 +233,32 @@ static void quitToTitle(const char *assets, const char *dir) {
     CHECK(gameStop(10000));
 }
 
+static bool key(InputKind kind) {
+    gameInput(kind, 0, 0);
+    return settle(20);
+}
+
+// The keys of the reader: they turn pages in windows; on the map they explore and show the whole level.
+static void keys(const char *assets, const char *dir) {
+    CHECK(start(assets, dir, 5));
+    CHECK(key(INPUT_MENU)); CHECK(shown("Save and exit")); CHECK(key(INPUT_MENU)); CHECK(!shown("Save and exit"));
+    CHECK(key(INPUT_MENU)); CHECK(touch("How to play")); CHECK(key(INPUT_NEXT)); CHECK(shown("potion"));
+    CHECK(key(INPUT_NEXT)); CHECK(shown("deadly lava")); CHECK(key(INPUT_NEXT)); CHECK(shown("goblin"));
+    CHECK(key(INPUT_PREVIOUS)); CHECK(shown("deadly lava")); CHECK(key(INPUT_PREVIOUS)); CHECK(key(INPUT_PREVIOUS)); CHECK(shown("dragon"));
+    CHECK(key(INPUT_ESCAPE)); CHECK(!shown("dragon"));
+    button(BUTTON_PACK); CHECK(settle(20)); CHECK(key(INPUT_NEXT)); CHECK(shown(" drop "));   // the first item, then the second
+    static uint8_t before[W * H];
+    memcpy(before, pixels, sizeof before);
+    CHECK(key(INPUT_NEXT)); CHECK(shown(" drop ")); CHECK(memcmp(before, pixels, sizeof before));
+    CHECK(key(INPUT_PREVIOUS)); CHECK(!memcmp(before, pixels, sizeof before));
+    CHECK(key(INPUT_ESCAPE)); CHECK(key(INPUT_ESCAPE)); CHECK(!shown(" drop "));
+    memcpy(before, pixels, sizeof before);
+    CHECK(key(INPUT_PREVIOUS)); CHECK(memcmp(before, pixels, sizeof before));  // the whole level
+    CHECK(key(INPUT_PREVIOUS)); CHECK(!memcmp(before, pixels, sizeof before)); // and back
+    CHECK(key(INPUT_NEXT)); CHECK(memcmp(before, pixels, sizeof before));      // explores
+    CHECK(gameStop(10000)); CHECK(saves(dir) == 1);
+}
+
 static bool chooseLanguage(const char *label, const char *name) {
     button(BUTTON_MENU);
     if (!settle(20) || !touch(label) || !touch(name)) return false;
@@ -320,8 +346,8 @@ int main(int argc, char **argv) {
         struct { const char *name; void (*part)(const char *, const char *); } saving[] = {
             {"cancelled commands", cancelManyCommands}, {"closed inside a turn", closeInsideTurn},
             {"throw, take off, name, read", useThings}, {"quit, dungeon by number", quitAndPlaySeed},
-            {"save from the menu", saveFromMenu}, {"quit from the title", quitToTitle}};
-        for (int i = 0; i < 6; i++) {
+            {"save from the menu", saveFromMenu}, {"quit from the title", quitToTitle}, {"keys of the reader", keys}};
+        for (int i = 0; i < 7; i++) {
             char other[] = "/tmp/bp-test-XXXXXX";
             if (!mkdtemp(other)) return 1;
             int code = child(saving[i].part, argv[2], other);
@@ -381,6 +407,8 @@ int main(int argc, char **argv) {
             if (*s == 't') gameInput(INPUT_TAP, x, y);
             else if (*s == 'h') gameInput(INPUT_HOLD, x, y);
             else if (*s == 'e') gameInput(INPUT_ESCAPE, 0, 0);
+            else if (*s == '+') gameInput(INPUT_NEXT, 0, 0);
+            else if (*s == '-') gameInput(INPUT_PREVIOUS, 0, 0);
             else button(*s == 'x' ? BUTTON_EXPLORE : *s == 'z' ? BUTTON_REST : *s == 's' ? BUTTON_SEARCH : *s == 'i' ? BUTTON_PACK : *s == 'M' ? BUTTON_MAP : *s == 'd' ? BUTTON_STAIRS : *s == 'T' ? BUTTON_THROW : BUTTON_MENU);
             if (!settle(20)) { printf("stuck after %s\n", s); return 3; }
         }

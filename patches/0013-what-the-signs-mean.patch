@@ -10,7 +10,7 @@
          }
          if (!playingBack && languageName()) {
              snprintf(buttons[buttonCount].text, BUTTON_TEXT_SIZE, "  %s: %s  ", tr("Language"), languageName());
-@@ -477,14 +480,101 @@
+@@ -477,24 +480,115 @@
      if (chosen >= 0 && chosen != current) setLanguage(chosen);
  }
  
@@ -78,6 +78,8 @@
 +        const short second = min(max(first, buttonWidth), width - last); // where the second column begins
 +        const short height = rows + 6, x = (COLS - width) / 2, y = (ROWS - height) / 2;
 +        makeButtonsEven(buttons, PAGES, buttonWidth - 2);
++        buttons[(page + 1) % PAGES].hotkey[0] = DOWN_ARROW; // the page keys of the reader
++        buttons[(page + PAGES - 1) % PAGES].hotkey[0] = UP_ARROW;
 +
 +        clearDisplayBuffer(&dbuf);
 +        printString(names[page], x, y, &white, &interfaceBoxColor, &dbuf);
@@ -112,10 +114,13 @@
 +    strcpy(buttons[0].text, "     Play     ");
 +    initializeButton(&(buttons[1]));
 +    strcpy(buttons[1].text, "  What the signs mean  ");
++    buttons[1].hotkey[0] = DOWN_ARROW;
      snprintf(text, sizeof text, "%s\n\n%s\n\n%s\n\n%s\n\n%s\n\n%s", tr("How to play"),
               tr("Bring the Amulet of Yendor from depth 26 back to the surface. When you die, the game is over and a new dungeon awaits."),
-              tr("Explore walks on its own and picks up items. Stairs takes you to the way down."),
-@@ -493,8 +583,9 @@
+-             tr("Explore walks on its own and picks up items. Stairs takes you to the way down."),
++             tr("Explore walks on its own and picks up items. Stairs takes you to the way down. The next page key explores too."),
+              tr("Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is."),
+              tr("Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near."),
               tr("When you are hurt, choose \"Rest until better\" in the menu. This guide is there too."));
  
      SavedDisplayBuffer rbuf = saveDisplayBuffer();
@@ -126,7 +131,7 @@
  }
  
  #define MAX_MENU_BUTTON_COUNT 5
-@@ -2734,6 +2825,9 @@
+@@ -2734,6 +2828,9 @@
          case BROGUE_HELP_KEY:
              showGuide();
              break;

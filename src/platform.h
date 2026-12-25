@@ -19,7 +19,8 @@ typedef struct {
     void (*log)(const char *line);
 } GameOptions;
 
-typedef enum { INPUT_TAP, INPUT_HOLD, INPUT_TOGGLE_MAP, INPUT_ESCAPE } InputKind;
+typedef enum { INPUT_TAP, INPUT_HOLD, INPUT_ESCAPE,
+               INPUT_NEXT, INPUT_PREVIOUS, INPUT_MENU } InputKind;  // the keys of the reader
 
 bool gameStart(const GameOptions *options);  // false: a file is missing
 void gameInput(InputKind kind, int px, int py);

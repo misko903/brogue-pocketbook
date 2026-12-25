@@ -176,7 +176,7 @@ static void poll(void) {
             firstShown = true;
             confirmUpdate(APP_DIR);
             removeTestApplication();
-            if (fixMenu(VIEW_PATH)) logLine("menu: changed");
+            if (fixMenu(VIEW_PATH, APP_DIR "/menu.moved")) logLine("menu: changed");
             logf_("ready after %ld ms", done - startedAt);
         } else if (waiting && inputAt) {
             logf_("touch: game %ld ms, drawing %ld ms, area %dx%d", computed - inputAt, done - computed, r.w, r.h);
@@ -223,6 +223,18 @@ static void start(void) {
     startPolling();
 }
 
+static void key(int code) {
+    logf_("key 0x%02x", code);
+    switch (code) {
+        case IV_KEY_HOME: CloseApp(); break;
+        case IV_KEY_BACK: input(INPUT_ESCAPE, 0, 0); break;
+        case IV_KEY_MENU: input(INPUT_MENU, 0, 0); break;
+        case IV_KEY_NEXT: case IV_KEY_NEXT2: case IV_KEY_RIGHT: case IV_KEY_DOWN: input(INPUT_NEXT, 0, 0); break;
+        case IV_KEY_PREV: case IV_KEY_PREV2: case IV_KEY_LEFT: case IV_KEY_UP: input(INPUT_PREVIOUS, 0, 0); break;
+        default: break;
+    }
+}
+
 static int handler(int type, int par1, int par2) {
     switch (type) {
         case EVT_INIT:
@@ -250,10 +262,7 @@ static int handler(int type, int par1, int par2) {
             held = false;
             break;
         case EVT_KEYPRESS:
-            if (par1 == IV_KEY_HOME) CloseApp();
-            else if (par1 == IV_KEY_BACK || par1 == IV_KEY_MENU) input(INPUT_ESCAPE, 0, 0);
-            else if (par1 == IV_KEY_PREV || par1 == IV_KEY_NEXT || par1 == IV_KEY_LEFT || par1 == IV_KEY_RIGHT)
-                input(INPUT_TOGGLE_MAP, 0, 0);
+            key(par1);
             break;
         case EVT_EXIT:
             if (running) {

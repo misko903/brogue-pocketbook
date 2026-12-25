@@ -70,10 +70,20 @@ Your saved game stays in all three cases.
 | Explore the level and pick up items | **Explore** |
 | Go to the way down | **Stairs** |
 | Use, equip, drop or throw an item | **Pack**, then tap the item |
-| Switch between the close view and the whole level | **Map** or the page buttons |
+| Switch between the close view and the whole level | **Map** |
 | Recover from wounds | **Menu > Rest until better** |
 | Close a window | **Close** or the Back button |
 | Save and quit | **Menu > Save and exit** or the Home button |
+
+The keys of the reader work too:
+
+| Key | On the map | In a window |
+|---|---|---|
+| Next page | Explore | Next page, or next item in the pack |
+| Previous page | The whole level and back | Previous page or item |
+| Menu | Opens the menu | Closes it |
+| Back | | Closes it |
+| Home | Saves and quits | Saves and quits |
 
 A short guide opens in the first new game. Later it is in **Menu > How to play**.
 
