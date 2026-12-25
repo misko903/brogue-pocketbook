@@ -148,7 +148,7 @@ static void markDangers(void) {
             const pcell *p = pmapAt(loc);
             const bool seen = playerCanSee(x, y);
             Cell *c = &screen.cells[MAP_Y + y][MAP_X + x];
-            c->deadly = c->kind == KIND_LIQUID && ((seen ? terrainFlags(loc) : p->rememberedTerrainFlags) & T_LAVA_INSTA_DEATH);
+            c->deadly = c->kind == KIND_LIQUID && ((seen ? terrainFlags(loc) : memoryAt(loc)->rememberedTerrainFlags) & T_LAVA_INSTA_DEATH);
             c->gas = seen && p->layers[GAS] && p->volume > 0;
         }
     }

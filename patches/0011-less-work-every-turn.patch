@@ -1,5 +1,28 @@
 --- a/src/brogue/Architect.c
 +++ b/src/brogue/Architect.c
+@@ -2780,14 +2780,14 @@
+             pmap[i][j].layers[GAS] = NOTHING;
+             pmap[i][j].layers[SURFACE] = NOTHING;
+             pmap[i][j].machineNumber = 0;
+-            pmap[i][j].rememberedTerrain = NOTHING;
+-            pmap[i][j].rememberedTerrainFlags = (T_OBSTRUCTS_EVERYTHING);
+-            pmap[i][j].rememberedTMFlags = 0;
+-            pmap[i][j].rememberedCellFlags = 0;
+-            pmap[i][j].rememberedItemCategory = 0;
+-            pmap[i][j].rememberedItemKind = 0;
+-            pmap[i][j].rememberedItemQuantity = 0;
+-            pmap[i][j].rememberedItemOriginDepth = 0;
++            mapMemory[i][j].rememberedTerrain = NOTHING;
++            mapMemory[i][j].rememberedTerrainFlags = (T_OBSTRUCTS_EVERYTHING);
++            mapMemory[i][j].rememberedTMFlags = 0;
++            mapMemory[i][j].rememberedCellFlags = 0;
++            mapMemory[i][j].rememberedItemCategory = 0;
++            mapMemory[i][j].rememberedItemKind = 0;
++            mapMemory[i][j].rememberedItemQuantity = 0;
++            mapMemory[i][j].rememberedItemOriginDepth = 0;
+             pmap[i][j].flags = 0;
+             pmap[i][j].volume = 0;
+         }
 @@ -3017,7 +3017,7 @@
              }
          }
@@ -116,7 +139,7 @@
 -        | tileCatalog[pmapAt(p)->layers[SURFACE]].flags
 -        | tileCatalog[pmapAt(p)->layers[GAS]].flags
 -    );
-+    const enum tileType *layers = pmapAt(p)->layers;
++    const uint16_t *layers = pmapAt(p)->layers;
 +    return tileFlags[layers[DUNGEON]] | tileFlags[layers[LIQUID]] | tileFlags[layers[SURFACE]] | tileFlags[layers[GAS]];
  }
  
@@ -127,13 +150,111 @@
 -        | tileCatalog[pmapAt(loc)->layers[SURFACE]].mechFlags
 -        | tileCatalog[pmapAt(loc)->layers[GAS]].mechFlags
 -    );
-+    const enum tileType *layers = pmapAt(loc)->layers;
++    const uint16_t *layers = pmapAt(loc)->layers;
 +    return tileMechFlags[layers[DUNGEON]] | tileMechFlags[layers[LIQUID]] | tileMechFlags[layers[SURFACE]] | tileMechFlags[layers[GAS]];
  }
  
  
+--- a/src/brogue/GlobalsBase.c
++++ b/src/brogue/GlobalsBase.c
+@@ -29,6 +29,7 @@
+ 
+ tcell tmap[DCOLS][DROWS];                       // grids with info about the map
+ pcell pmap[DCOLS][DROWS];
++cellMemory mapMemory[DCOLS][DROWS];
+ short **scentMap;
+ screenDisplayBuffer displayBuffer;    // used to optimize plotCharWithColor
+ short terrainRandomValues[DCOLS][DROWS][8];
+--- a/src/brogue/GlobalsBase.h
++++ b/src/brogue/GlobalsBase.h
+@@ -24,6 +24,7 @@
+ 
+ extern tcell tmap[DCOLS][DROWS];                        // grids with info about the map
+ extern pcell pmap[DCOLS][DROWS];                        // grids with info about the map
++extern cellMemory mapMemory[DCOLS][DROWS];              // what the player remembers of them
+ 
+ // Returns a pointer to the `tcell` at the given position. The position must be in-bounds.
+ static inline tcell* tmapAt(pos p) {
+@@ -36,6 +37,11 @@
+   return &pmap[p.x][p.y];
+ }
+ 
++// Returns a pointer to the `cellMemory` at the given position. The position must be in-bounds.
++static inline cellMemory* memoryAt(pos p) {
++    return &mapMemory[p.x][p.y];
++}
++
+ extern const short nbDirs[8][2];
+ 
+ // Returns the `pos` which is one cell away in the provided direction.
 --- a/src/brogue/IO.c
 +++ b/src/brogue/IO.c
+@@ -1196,9 +1196,9 @@
+         && (pmapAt(loc)->flags & STABLE_MEMORY)) {
+ 
+         // restore memory
+-        cellChar = pmapAt(loc)->rememberedAppearance.character;
+-        cellForeColor = colorFromComponents(pmapAt(loc)->rememberedAppearance.foreColorComponents);
+-        cellBackColor = colorFromComponents(pmapAt(loc)->rememberedAppearance.backColorComponents);
++        cellChar = memoryAt(loc)->rememberedAppearance.character;
++        cellForeColor = colorFromComponents(memoryAt(loc)->rememberedAppearance.foreColorComponents);
++        cellBackColor = colorFromComponents(memoryAt(loc)->rememberedAppearance.backColorComponents);
+     } else {
+         // Find the highest-priority fore color, back color and character.
+         bestFCPriority = bestBCPriority = bestCharPriority = 10000;
+@@ -1351,18 +1351,18 @@
+                 cellChar = theItem->displayChar;
+                 cellForeColor = *(theItem->foreColor);
+                 // Remember the item was here
+-                pmapAt(loc)->rememberedItemCategory = theItem->category;
+-                pmapAt(loc)->rememberedItemKind = theItem->kind;
+-                pmapAt(loc)->rememberedItemQuantity = theItem->quantity;
+-                pmapAt(loc)->rememberedItemOriginDepth = theItem->originDepth;
++                memoryAt(loc)->rememberedItemCategory = theItem->category;
++                memoryAt(loc)->rememberedItemKind = theItem->kind;
++                memoryAt(loc)->rememberedItemQuantity = theItem->quantity;
++                memoryAt(loc)->rememberedItemOriginDepth = theItem->originDepth;
+             }
+         } else if (playerCanSeeOrSense(loc.x, loc.y) || (pmapAt(loc)->flags & (DISCOVERED | MAGIC_MAPPED))) {
+             // just don't want these to be plotted as black
+             // Also, ensure we remember there are no items here
+-            pmapAt(loc)->rememberedItemCategory = 0;
+-            pmapAt(loc)->rememberedItemKind = 0;
+-            pmapAt(loc)->rememberedItemQuantity = 0;
+-            pmapAt(loc)->rememberedItemOriginDepth = 0;
++            memoryAt(loc)->rememberedItemCategory = 0;
++            memoryAt(loc)->rememberedItemKind = 0;
++            memoryAt(loc)->rememberedItemQuantity = 0;
++            memoryAt(loc)->rememberedItemOriginDepth = 0;
+         } else {
+             *returnChar = ' ';
+             *returnForeColor = black;
+@@ -1400,11 +1400,11 @@
+             && (!monst || !monsterRevealed(monst)) && !monsterWithDetectedItem) {
+ 
+             pmapAt(loc)->flags |= STABLE_MEMORY;
+-            pmapAt(loc)->rememberedAppearance.character = cellChar;
++            memoryAt(loc)->rememberedAppearance.character = cellChar;
+ 
+             // store memory
+-            storeColorComponents(pmapAt(loc)->rememberedAppearance.foreColorComponents, &cellForeColor);
+-            storeColorComponents(pmapAt(loc)->rememberedAppearance.backColorComponents, &cellBackColor);
++            storeColorComponents(memoryAt(loc)->rememberedAppearance.foreColorComponents, &cellForeColor);
++            storeColorComponents(memoryAt(loc)->rememberedAppearance.backColorComponents, &cellBackColor);
+ 
+             applyColorAugment(&lightMultiplierColor, &basicLightColor, 100);
+             applyColorMultiplier(&cellForeColor, &lightMultiplierColor);
+@@ -1414,8 +1414,8 @@
+             bakeTerrainColors(&cellForeColor, &cellBackColor, loc.x, loc.y);
+ 
+             // Then restore, so that it looks the same on this pass as it will when later refreshed.
+-            cellForeColor = colorFromComponents(pmapAt(loc)->rememberedAppearance.foreColorComponents);
+-            cellBackColor = colorFromComponents(pmapAt(loc)->rememberedAppearance.backColorComponents);
++            cellForeColor = colorFromComponents(memoryAt(loc)->rememberedAppearance.foreColorComponents);
++            cellBackColor = colorFromComponents(memoryAt(loc)->rememberedAppearance.backColorComponents);
+         }
+     }
+ 
 @@ -1571,6 +1571,15 @@
      color foreColor, backColor;
      brogueAssert(isPosInMap(loc));
@@ -150,6 +271,48 @@
      getCellAppearance(loc, &cellChar, &foreColor, &backColor);
      plotCharWithColor(cellChar, mapToWindow(loc), &foreColor, &backColor);
  }
+@@ -1920,6 +1929,7 @@
+ void dumpLevelToScreen(void) {
+     short i, j;
+     pcell backup;
++    cellMemory memoryBackup;
+ 
+     assureCosmeticRNG;
+     for (i=0; i<DCOLS; i++) {
+@@ -1928,12 +1938,14 @@
+                 || (pmap[i][j].flags & DISCOVERED)) {
+ 
+                 backup = pmap[i][j];
++                memoryBackup = mapMemory[i][j];
+                 pmap[i][j].flags |= (VISIBLE | DISCOVERED);
+                 tmap[i][j].light[0] = 100;
+                 tmap[i][j].light[1] = 100;
+                 tmap[i][j].light[2] = 100;
+                 refreshDungeonCell((pos){ i, j });
+                 pmap[i][j] = backup;
++                mapMemory[i][j] = memoryBackup;
+             } else {
+                 plotCharWithColor(' ', mapToWindow((pos){ i, j }), &white, &black);
+             }
+--- a/src/brogue/Items.c
++++ b/src/brogue/Items.c
+@@ -6977,12 +6977,12 @@
+ 
+ static void magicMapCell(short x, short y) {
+     pmap[x][y].flags |= MAGIC_MAPPED;
+-    pmap[x][y].rememberedTerrainFlags = tileCatalog[pmap[x][y].layers[DUNGEON]].flags | tileCatalog[pmap[x][y].layers[LIQUID]].flags;
+-    pmap[x][y].rememberedTMFlags = tileCatalog[pmap[x][y].layers[DUNGEON]].mechFlags | tileCatalog[pmap[x][y].layers[LIQUID]].mechFlags;
++    mapMemory[x][y].rememberedTerrainFlags = tileCatalog[pmap[x][y].layers[DUNGEON]].flags | tileCatalog[pmap[x][y].layers[LIQUID]].flags;
++    mapMemory[x][y].rememberedTMFlags = tileCatalog[pmap[x][y].layers[DUNGEON]].mechFlags | tileCatalog[pmap[x][y].layers[LIQUID]].mechFlags;
+     if (pmap[x][y].layers[LIQUID] && tileCatalog[pmap[x][y].layers[LIQUID]].drawPriority < tileCatalog[pmap[x][y].layers[DUNGEON]].drawPriority) {
+-        pmap[x][y].rememberedTerrain = pmap[x][y].layers[LIQUID];
++        mapMemory[x][y].rememberedTerrain = pmap[x][y].layers[LIQUID];
+     } else {
+-        pmap[x][y].rememberedTerrain = pmap[x][y].layers[DUNGEON];
++        mapMemory[x][y].rememberedTerrain = pmap[x][y].layers[DUNGEON];
+     }
+ }
+ 
 --- a/src/brogue/Light.c
 +++ b/src/brogue/Light.c
 @@ -51,18 +51,129 @@
@@ -422,6 +585,65 @@
  
 --- a/src/brogue/Movement.c
 +++ b/src/brogue/Movement.c
+@@ -245,21 +245,21 @@
+ 
+     if (!playerCanSeeOrSense(x, y)) {
+         if (pmap[x][y].flags & DISCOVERED) { // memory
+-            if (pmap[x][y].rememberedItemCategory) {
++            if (mapMemory[x][y].rememberedItemCategory) {
+                 if (player.status[STATUS_HALLUCINATING] && !rogue.playbackOmniscience) {
+                     describeHallucinatedItem(object);
+                 } else {
+-                    describedItemBasedOnParameters(pmap[x][y].rememberedItemCategory, pmap[x][y].rememberedItemKind,
+-                                                   pmap[x][y].rememberedItemQuantity, pmap[x][y].rememberedItemOriginDepth, object);
++                    describedItemBasedOnParameters(mapMemory[x][y].rememberedItemCategory, mapMemory[x][y].rememberedItemKind,
++                                                   mapMemory[x][y].rememberedItemQuantity, mapMemory[x][y].rememberedItemOriginDepth, object);
+                 }
+             } else {
+-                strcpy(object, tileCatalog[pmap[x][y].rememberedTerrain].description);
++                strcpy(object, tileCatalog[mapMemory[x][y].rememberedTerrain].description);
+             }
+             sprintf(buf, "you remember seeing %s here.", object);
+             restoreRNG;
+             return;
+         } else if (pmap[x][y].flags & MAGIC_MAPPED) { // magic mapped
+-            sprintf(buf, "you expect %s to be here.", tileCatalog[pmap[x][y].rememberedTerrain].description);
++            sprintf(buf, "you expect %s to be here.", tileCatalog[mapMemory[x][y].rememberedTerrain].description);
+             restoreRNG;
+             return;
+         }
+@@ -1765,13 +1765,13 @@
+         && !playerCanSee(x, y)) {
+ 
+         if (tFlags) {
+-            *tFlags = pmap[x][y].rememberedTerrainFlags;
++            *tFlags = mapMemory[x][y].rememberedTerrainFlags;
+         }
+         if (TMFlags) {
+-            *TMFlags = pmap[x][y].rememberedTMFlags;
++            *TMFlags = mapMemory[x][y].rememberedTMFlags;
+         }
+         if (cellFlags) {
+-            *cellFlags = pmap[x][y].rememberedCellFlags;
++            *cellFlags = mapMemory[x][y].rememberedCellFlags;
+         }
+     } else {
+         if (tFlags) {
+@@ -2262,10 +2262,10 @@
+ }
+ 
+ void storeMemories(const short x, const short y) {
+-    pmap[x][y].rememberedTerrainFlags = terrainFlags((pos){ x, y });
+-    pmap[x][y].rememberedTMFlags = terrainMechFlags((pos){ x, y });
+-    pmap[x][y].rememberedCellFlags = pmap[x][y].flags;
+-    pmap[x][y].rememberedTerrain = pmap[x][y].layers[highestPriorityLayer(x, y, false)];
++    mapMemory[x][y].rememberedTerrainFlags = terrainFlags((pos){ x, y });
++    mapMemory[x][y].rememberedTMFlags = terrainMechFlags((pos){ x, y });
++    mapMemory[x][y].rememberedCellFlags = pmap[x][y].flags;
++    mapMemory[x][y].rememberedTerrain = pmap[x][y].layers[highestPriorityLayer(x, y, false)];
+ }
+ 
+ void updateFieldOfViewDisplay(boolean updateDancingTerrain, boolean refreshDisplay) {
 @@ -2411,31 +2411,29 @@
      }
  }
@@ -611,7 +833,48 @@
  unsigned long terrainMechFlags(pos loc);
  
  boolean cellHasTerrainFlag(pos loc, unsigned long flagMask);
-@@ -3205,9 +3211,9 @@
+@@ -1333,11 +1339,19 @@
+     cellDisplayBuffer cells[COLS][ROWS];
+ } screenDisplayBuffer;
+ 
+-typedef struct pcell {                              // permanent cell; have to remember this stuff to save levels
+-    enum tileType layers[NUMBER_TERRAIN_LAYERS];    // terrain
+-    unsigned long flags;                            // non-terrain cell flags
++// permanent cell; have to remember this stuff to save levels
++// Many passes over the whole map every turn read it, so it is kept in 16 bytes: a map then almost fits into the first
++// cache of the processor of a reader.
++typedef struct pcell {
++    uint16_t layers[NUMBER_TERRAIN_LAYERS];         // terrain, enum tileType
++    uint32_t flags;                                 // non-terrain cell flags
+     unsigned short volume;                          // quantity of gas in cell
+     unsigned char machineNumber;
++    unsigned char exposedToFire;                    // number of times the tile has been exposed to fire since the last environment update
++} pcell;
++
++// what the player remembers of a cell; saved with levels too, but seldom read
++typedef struct cellMemory {
+     cellDisplayBuffer rememberedAppearance;         // how the player remembers the cell to look
+     enum itemCategory rememberedItemCategory;       // what category of item the player remembers lying there
+     short rememberedItemKind;                       // what kind of item the player remembers lying there
+@@ -1347,8 +1361,7 @@
+     unsigned long rememberedCellFlags;              // map cell flags the player remembers from that spot
+     unsigned long rememberedTerrainFlags;           // terrain flags the player remembers from that spot
+     unsigned long rememberedTMFlags;                // TM flags the player remembers from that spot
+-    short exposedToFire;                            // number of times the tile has been exposed to fire since the last environment update
+-} pcell;
++} cellMemory;
+ 
+ typedef struct tcell {          // transient cell; stuff we don't need to remember between levels
+     short light[3];             // RGB components of lighting
+@@ -2583,6 +2596,7 @@
+ typedef struct levelData {
+     boolean visited;
+     pcell mapStorage[DCOLS][DROWS];
++    cellMemory memoryStorage[DCOLS][DROWS];
+     struct item *items;
+     struct creatureList monsters;
+     struct creatureList dormantMonsters;
+@@ -3205,9 +3219,9 @@
  
      void getFOVMask(char grid[DCOLS][DROWS], short xLoc, short yLoc, fixpt maxRadius,
                      unsigned long forbiddenTerrain, unsigned long forbiddenFlags, boolean cautiousOnWalls);
@@ -624,7 +887,7 @@
  
      creature *generateMonster(short monsterID, boolean itemPossible, boolean mutationPossible);
      void initializeMonster(creature *monst, boolean itemPossible);
-@@ -3581,6 +3587,7 @@
+@@ -3581,6 +3595,7 @@
                            rogueEvent *returnEvent);
  
      void dijkstraScan(short **distanceMap, short **costMap, boolean useDiagonals);
@@ -655,6 +918,56 @@
              }
              for (layer = 0; layer < NUMBER_TERRAIN_LAYERS; layer++) {
                  levels[oldLevelNumber - 1].mapStorage[i][j].layers[layer] = pmap[i][j].layers[layer];
+@@ -652,15 +659,15 @@
+             levels[oldLevelNumber - 1].mapStorage[i][j].volume = pmap[i][j].volume;
+             levels[oldLevelNumber - 1].mapStorage[i][j].flags = (pmap[i][j].flags & PERMANENT_TILE_FLAGS);
+             levels[oldLevelNumber - 1].mapStorage[i][j].machineNumber = pmap[i][j].machineNumber;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedAppearance = pmap[i][j].rememberedAppearance;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedItemCategory = pmap[i][j].rememberedItemCategory;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedItemKind = pmap[i][j].rememberedItemKind;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedItemQuantity = pmap[i][j].rememberedItemQuantity;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedItemOriginDepth = pmap[i][j].rememberedItemOriginDepth;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedTerrain = pmap[i][j].rememberedTerrain;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedCellFlags = pmap[i][j].rememberedCellFlags;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedTerrainFlags = pmap[i][j].rememberedTerrainFlags;
+-            levels[oldLevelNumber - 1].mapStorage[i][j].rememberedTMFlags = pmap[i][j].rememberedTMFlags;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedAppearance = mapMemory[i][j].rememberedAppearance;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedItemCategory = mapMemory[i][j].rememberedItemCategory;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedItemKind = mapMemory[i][j].rememberedItemKind;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedItemQuantity = mapMemory[i][j].rememberedItemQuantity;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedItemOriginDepth = mapMemory[i][j].rememberedItemOriginDepth;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedTerrain = mapMemory[i][j].rememberedTerrain;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedCellFlags = mapMemory[i][j].rememberedCellFlags;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedTerrainFlags = mapMemory[i][j].rememberedTerrainFlags;
++            levels[oldLevelNumber - 1].memoryStorage[i][j].rememberedTMFlags = mapMemory[i][j].rememberedTMFlags;
+         }
+     }
+ 
+@@ -790,15 +797,15 @@
+                 pmap[i][j].volume = levels[rogue.depthLevel - 1].mapStorage[i][j].volume;
+                 pmap[i][j].flags = (levels[rogue.depthLevel - 1].mapStorage[i][j].flags & PERMANENT_TILE_FLAGS);
+                 pmap[i][j].machineNumber = levels[rogue.depthLevel - 1].mapStorage[i][j].machineNumber;
+-                pmap[i][j].rememberedAppearance = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedAppearance;
+-                pmap[i][j].rememberedItemCategory = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedItemCategory;
+-                pmap[i][j].rememberedItemKind = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedItemKind;
+-                pmap[i][j].rememberedItemQuantity = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedItemQuantity;
+-                pmap[i][j].rememberedItemOriginDepth = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedItemOriginDepth;
+-                pmap[i][j].rememberedTerrain = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedTerrain;
+-                pmap[i][j].rememberedCellFlags = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedCellFlags;
+-                pmap[i][j].rememberedTerrainFlags = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedTerrainFlags;
+-                pmap[i][j].rememberedTMFlags = levels[rogue.depthLevel - 1].mapStorage[i][j].rememberedTMFlags;
++                mapMemory[i][j].rememberedAppearance = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedAppearance;
++                mapMemory[i][j].rememberedItemCategory = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedItemCategory;
++                mapMemory[i][j].rememberedItemKind = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedItemKind;
++                mapMemory[i][j].rememberedItemQuantity = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedItemQuantity;
++                mapMemory[i][j].rememberedItemOriginDepth = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedItemOriginDepth;
++                mapMemory[i][j].rememberedTerrain = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedTerrain;
++                mapMemory[i][j].rememberedCellFlags = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedCellFlags;
++                mapMemory[i][j].rememberedTerrainFlags = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedTerrainFlags;
++                mapMemory[i][j].rememberedTMFlags = levels[rogue.depthLevel - 1].memoryStorage[i][j].rememberedTMFlags;
+             }
+         }
+ 
 --- a/src/brogue/Time.c
 +++ b/src/brogue/Time.c
 @@ -1261,6 +1261,16 @@
