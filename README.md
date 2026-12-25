@@ -66,6 +66,7 @@ Your saved game stays in all three cases.
 | Walk | Tap a place |
 | Attack | Tap a monster |
 | Learn what something is | Hold a finger on it |
+| See what all the signs on the map mean | **Menu > What the signs mean** |
 | Explore the level and pick up items | **Explore** |
 | Go to the way down | **Stairs** |
 | Use, equip, drop or throw an item | **Pack**, then tap the item |

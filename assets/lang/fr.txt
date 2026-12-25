@@ -8,6 +8,38 @@ Explore walks on its own and picks up items. Stairs takes you to the way down.	E
 Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is.	Touchez un lieu pour y aller, un monstre pour l'attaquer. Gardez le doigt sur une chose pour savoir ce que c'est.
 Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near.	Touchez un objet du sac pour l'utiliser, l'équiper ou le lancer. Essayez potions et parchemins inconnus quand aucun monstre n'est proche.
 When you are hurt, choose "Rest until better" in the menu. This guide is there too.	En cas de blessure, choisissez « Se reposer jusqu'à guérison » dans le menu. Ce guide s'y trouve aussi.
+What the signs mean	Légende des signes
+Items	Objets
+Places	Lieux
+Creatures a-w	Créatures a-w
+Creatures B-Z	Créatures B-Z
+gem	gemme
+something useful	objet utile
+something harmful	objet nuisible
+you	vous
+way down	escalier vers le bas
+way up	escalier vers le haut
+exit or passage	sortie ou passage
+door	porte
+open door	porte ouverte
+wall	mur
+torch or gate	torche ou grille
+grass	herbe
+dense bushes	buissons épais
+water	eau
+bog	marécage
+deadly lava	lave mortelle
+fire	feu
+hole to fall down	trou vers le bas
+trap	piège
+web, net or vine	toile, filet ou liane
+bridge or vent	pont ou évent
+rubble or bones	gravats ou os
+altar or cage	autel ou cage
+lever	levier
+statue	statue
+healing pod	fruit guérisseur
+totem	totem
 Pure Mage	Mage pur
 Ascend without using a weapon.	Remontez à la surface sans utiliser d'arme.
 Pure Warrior	Guerrier pur

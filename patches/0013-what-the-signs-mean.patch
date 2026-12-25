@@ -1,0 +1,148 @@
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -310,6 +310,9 @@
+             strcpy(buttons[buttonCount].text, "  How to play  ");
+             buttons[buttonCount].hotkey[0] = BROGUE_HELP_KEY;
+             buttonCount++;
++            strcpy(buttons[buttonCount].text, "  What the signs mean  ");
++            buttons[buttonCount].hotkey[0] = SIGNS_KEY;
++            buttonCount++;
+         }
+         if (!playingBack && languageName()) {
+             snprintf(buttons[buttonCount].text, BUTTON_TEXT_SIZE, "  %s: %s  ", tr("Language"), languageName());
+@@ -477,14 +480,101 @@
+     if (chosen >= 0 && chosen != current) setLanguage(chosen);
+ }
+ 
++typedef struct { enum displayGlyph glyph; const char *name; } mapSign;
++
++static const mapSign itemSigns[] = {
++    {G_POTION, "potion"}, {G_SCROLL, "scroll"}, {G_FOOD, "food"}, {G_GOLD, "gold"}, {G_WEAPON, "weapon"},
++    {G_ARMOR, "armor"}, {G_STAFF, "staff"}, {G_WAND, "wand"}, {G_RING, "ring"}, {G_CHARM, "charm"}, {G_KEY, "key"},
++    {G_GEM, "gem"}, {G_AMULET, "Amulet of Yendor"}, {G_GOOD_MAGIC, "something useful"},
++    {G_BAD_MAGIC, "something harmful"}, {0, NULL}
++};
++
++static const mapSign placeSigns[] = {
++    {G_PLAYER, "you"}, {G_DOWN_STAIRS, "way down"}, {G_UP_STAIRS, "way up"}, {G_DOORWAY, "exit or passage"},
++    {G_CLOSED_DOOR, "door"}, {G_OPEN_DOOR, "open door"}, {G_WALL, "wall"}, {G_TORCH, "torch or gate"},
++    {G_GRASS, "grass"}, {G_FOLIAGE, "dense bushes"}, {G_LIQUID, "water"}, {G_BOG, "bog"},
++    {TEXT_GLYPH + 0x2248, "deadly lava"}, {G_FIRE, "fire"}, {G_CHASM, "hole to fall down"}, {G_TRAP, "trap"},
++    {G_WEB, "web, net or vine"}, {G_BRIDGE, "bridge or vent"}, {G_RUBBLE, "rubble or bones"},
++    {G_ALTAR, "altar or cage"}, {G_LEVER, "lever"}, {G_STATUE, "statue"}, {G_BLOODWORT_POD, "healing pod"}, {0, NULL}
++};
++
++static const mapSign smallCreatureSigns[] = {
++    {G_MOUND, "acid mound"}, {G_BLOAT, "bloat"}, {G_CENTIPEDE, "centipede"}, {G_DAR_BLADEMASTER, "dar"}, {G_EEL, "eel"},
++    {G_FURY, "fury"}, {G_GOBLIN, "goblin"}, {G_IMP, "imp"}, {G_JACKAL, "jackal"}, {G_KOBOLD, "kobold"},
++    {G_MONKEY, "monkey"}, {G_PIXIE, "pixie"}, {G_RAT, "rat"}, {G_SPIDER, "spider"}, {G_TOAD, "toad"},
++    {G_BAT, "vampire bat"}, {G_WISP, "will-o-the-wisp"}, {0, NULL}
++};
++
++static const mapSign bigCreatureSigns[] = {
++    {G_BOG_MONSTER, "bog monster"}, {G_CENTAUR, "centaur"},
++    {G_DRAGON, "dragon"}, {G_FLAMEDANCER, "flamedancer"}, {G_GOLEM, "golem"}, {G_TENTACLE_HORROR, "tentacle horror"},
++    {G_IFRIT, "ifrit"}, {G_JELLY, "jelly"}, {G_KRAKEN, "kraken"}, {G_LICH, "lich"}, {G_ANCIENT_SPIRIT, "mangrove dryad"},
++    {G_NAGA, "naga"}, {G_OGRE, "ogre"}, {G_PHANTOM, "phantom"}, {G_PHOENIX, "phoenix"}, {G_REVENANT, "revenant"},
++    {G_SALAMANDER, "salamander"}, {G_TROLL, "troll"}, {G_UNDERWORM, "underworm"}, {G_UNICORN, "unicorn"},
++    {G_VAMPIRE, "vampire"}, {G_WRAITH, "wraith"}, {G_WARDEN, "Warden of Yendor"}, {G_ZOMBIE, "zombie"},
++    {G_GUARDIAN, "stone guardian"}, {G_TOTEM, "totem"}, {G_TURRET, "turret"}, {0, NULL}
++};
++
++// What the signs on the map mean: a page in two columns for each button. The signs are drawn like on the map.
++static void showSigns(void) {
++    enum { PAGES = 4, COLUMNS = 2, SIGN_WIDTH = 3 };
++    static const mapSign *const pages[PAGES] = {itemSigns, placeSigns, smallCreatureSigns, bigCreatureSigns};
++    static const char *const names[PAGES] = {"Items", "Places", "Creatures a-w", "Creatures B-Z"};
++    short page = 0;
++
++    do {
++        const mapSign *signs = pages[page];
++        brogueButton buttons[PAGES];
++        screenDisplayBuffer dbuf;
++        short count = 0, longest[COLUMNS] = {0};
++
++        while (signs[count].name) {
++            count++;
++        }
++        const short rows = (count + COLUMNS - 1) / COLUMNS;
++        for (short i = 0; i < count; i++) {
++            longest[i / rows] = max(longest[i / rows], strLenWithoutEscapes(tr(signs[i].name)));
++        }
++        for (short i = 0; i < PAGES; i++) {
++            initializeButton(&(buttons[i]));
++            snprintf(buttons[i].text, BUTTON_TEXT_SIZE, "  %s  ", names[i]);
++        }
++        const short first = SIGN_WIDTH + longest[0] + 2, last = SIGN_WIDTH + longest[1] + 1, needed = first + last;
++        const short buttonWidth = max((needed + 1) / COLUMNS, widestButton(buttons, PAGES) + 2), width = COLUMNS * buttonWidth;
++        const short second = min(max(first, buttonWidth), width - last); // where the second column begins
++        const short height = rows + 6, x = (COLS - width) / 2, y = (ROWS - height) / 2;
++        makeButtonsEven(buttons, PAGES, buttonWidth - 2);
++
++        clearDisplayBuffer(&dbuf);
++        printString(names[page], x, y, &white, &interfaceBoxColor, &dbuf);
++        for (short i = 0; i < count; i++) {
++            const short left = x + i / rows * second, top = y + 2 + i % rows;
++            plotCharToBuffer(signs[i].glyph, (windowpos){ left, top }, &white, &interfaceBoxColor, &dbuf);
++            printString(signs[i].name, left + SIGN_WIDTH, top, &white, &interfaceBoxColor, &dbuf);
++        }
++        for (short i = 0; i < PAGES; i++) {
++            buttons[i].x = x + 1 + i % COLUMNS * buttonWidth;
++            buttons[i].y = y + rows + 3 + i / COLUMNS * 2;
++        }
++        rectangularShading(x, y, width, height, &interfaceBoxColor, INTERFACE_OPACITY, &dbuf);
++
++        SavedDisplayBuffer rbuf = saveDisplayBuffer();
++        overlayDisplayBuffer(&dbuf);
++        page = buttonInputLoop(buttons, PAGES, x, y, width, height, NULL);
++        restoreDisplayBuffer(&rbuf);
++    } while (page >= 0);
++}
++
+ // The first steps; shown once by itself in the first new game, later from the menu.
+ static void showGuide(void) {
+     enum { WIDTH = 50 };
+-    brogueButton button;
++    brogueButton buttons[2];
+     char text[COLS * 40];
+ 
+-    initializeButton(&button);
+-    strcpy(button.text, "     Play     ");
++    initializeButton(&(buttons[0]));
++    strcpy(buttons[0].text, "     Play     ");
++    initializeButton(&(buttons[1]));
++    strcpy(buttons[1].text, "  What the signs mean  ");
+     snprintf(text, sizeof text, "%s\n\n%s\n\n%s\n\n%s\n\n%s\n\n%s", tr("How to play"),
+              tr("Bring the Amulet of Yendor from depth 26 back to the surface. When you die, the game is over and a new dungeon awaits."),
+              tr("Explore walks on its own and picks up items. Stairs takes you to the way down."),
+@@ -493,8 +583,9 @@
+              tr("When you are hurt, choose \"Rest until better\" in the menu. This guide is there too."));
+ 
+     SavedDisplayBuffer rbuf = saveDisplayBuffer();
+-    printTextBox(text, (COLS - WIDTH) / 2, 4, WIDTH, &white, &interfaceBoxColor, &button, 1);
++    const short chosen = printTextBox(text, (COLS - WIDTH) / 2, 4, WIDTH, &white, &interfaceBoxColor, buttons, 2);
+     restoreDisplayBuffer(&rbuf);
++    if (chosen == 1) showSigns();
+ }
+ 
+ #define MAX_MENU_BUTTON_COUNT 5
+@@ -2734,6 +2825,9 @@
+         case BROGUE_HELP_KEY:
+             showGuide();
+             break;
++        case SIGNS_KEY:
++            showSigns();
++            break;
+         case FEATS_KEY:
+             displayFeatsScreen();
+             break;
+--- a/src/brogue/Rogue.h
++++ b/src/brogue/Rogue.h
+@@ -1237,6 +1237,7 @@
+ 
+ #define LANGUAGE_KEY        '*'
+ #define UPDATE_KEY          '%'
++#define SIGNS_KEY           '='
+ 
+ #define UNKNOWN_KEY         (128+19)
+ 

@@ -107,6 +107,7 @@ static void pb_plotChar(enum displayGlyph g, short x, short y, short fr, short f
     if ((int)g >= TEXT_GLYPH) c->ch = (uint32_t)g - TEXT_GLYPH;
     else c->ch = g < 128 ? (uint32_t)g : replaceMissing(glyphToUnicode(g));
     c->kind = (uint8_t)((int)g >= TEXT_GLYPH ? KIND_TERRAIN : kindOf(g));
+    if ((int)g == TEXT_GLYPH + 0x2248) c->kind = KIND_FIRE;  // lava among the explained signs: white on black as on the map
     if (c->kind == KIND_EMPTY && br + bg + bb > 0) c->kind = KIND_FLOOR;  // seen, but with nothing to draw
     c->fore[0] = (uint8_t)fr; c->fore[1] = (uint8_t)fg; c->fore[2] = (uint8_t)fb;
     c->back[0] = (uint8_t)br; c->back[1] = (uint8_t)bg; c->back[2] = (uint8_t)bb;

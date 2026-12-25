@@ -248,6 +248,9 @@ static void firstGame(const char *assets, const char *dir) {
     button(BUTTON_EXPLORE); CHECK(settle(20)); CHECK(!shown("How to play"));
     button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("How to play")); CHECK(shown("Amulet of Yendor"));
     CHECK(touch(" Play "));
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("How to play")); CHECK(touch("What the signs mean")); CHECK(shown("scroll"));
+    CHECK(touch(" Places ")); CHECK(shown("deadly lava")); CHECK(touch(" Creatures a-w ")); CHECK(shown("goblin"));
+    CHECK(touch(" Creatures B-Z ")); CHECK(shown("dragon")); gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20)); CHECK(!shown("dragon"));
     CHECK(gameStop(10000));
 }
 
@@ -269,6 +272,8 @@ static void playInSlovak(const char *assets, const char *dir) {
     CHECK(touch("dýka")); CHECK(shown("odložiť")); gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
     gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
     for (int i = 0; i < 30; i++) { button(BUTTON_EXPLORE); CHECK(settle(20)); confirmMessages(); }
+    button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Vysvetlivky znakov")); CHECK(touch("Tvory a-w")); CHECK(shown("ropucha"));
+    CHECK(touch("Tvory B-Z")); CHECK(shown("drak")); gameInput(INPUT_ESCAPE, 0, 0); CHECK(settle(20));
     CHECK(!gameWantsUpdate());
     button(BUTTON_MENU); CHECK(settle(20)); CHECK(touch("Aktualizácie")); CHECK(gameWantsUpdate()); CHECK(!gameWantsUpdate());
     // another language and back from the list in the menu; the choice is kept

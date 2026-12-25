@@ -454,7 +454,10 @@ static void drawWindow(const Screen *s, const Layout *l) {
             // a highlighted line; at the edge it would be only the light of the map
             const bool edge = !i || !j || i == l->shown.w - 1 || j == l->shown.h - 1;
             if (!edge && !button && brightness(c->back) > 12) fill(x, y, l->cellW, rowH, 215);
-            if (!c->blank && c->ch && c->ch != ' ')
+            // the explained signs of the map; texts are KIND_TERRAIN
+            if (!c->blank && (c->kind == KIND_WALL || (c->kind >= KIND_LIQUID && c->kind <= KIND_TRAP) || c->kind == KIND_PLAYER))
+                drawMapCell(c, x, y, l->cellW, rowH);
+            else if (!c->blank && c->ch && c->ch != ' ')
                 drawInCell(c->ch, x - left, y, l->cellW, rowH, size, button, !button && brightness(c->fore) < 30 ? 110 : BLACK);
         }
     }

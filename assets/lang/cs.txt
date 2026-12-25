@@ -8,6 +8,38 @@ Explore walks on its own and picks up items. Stairs takes you to the way down.	Z
 Tap a place to walk there and a monster to attack it. Hold your finger on anything to learn what it is.	Ťukni na místo a půjdeš tam, ťukni na příšeru a zaútočíš. Podrž prst na čemkoli a dozvíš se, co to je.
 Tap an item in the pack to use, equip or throw it. Try unknown potions and scrolls when no monster is near.	Ťukni na předmět v batohu a můžeš ho použít, nasadit nebo hodit. Neznámé lektvary a svitky zkoušej, když není poblíž žádná příšera.
 When you are hurt, choose "Rest until better" in the menu. This guide is there too.	Po zranění zvol v menu „Odpočívat do uzdravení“. Najdeš tam i tento návod.
+What the signs mean	Vysvětlivky znaků
+Items	Předměty
+Places	Místa
+Creatures a-w	Tvorové a-w
+Creatures B-Z	Tvorové B-Z
+gem	drahokam
+something useful	něco užitečného
+something harmful	něco škodlivého
+you	ty
+way down	schody dolů
+way up	schody nahoru
+exit or passage	východ či průchod
+door	dveře
+open door	otevřené dveře
+wall	zeď
+torch or gate	pochodeň či mříž
+grass	tráva
+dense bushes	husté křoví
+water	voda
+bog	bažina
+deadly lava	smrtící láva
+fire	oheň
+hole to fall down	díra do hlubiny
+trap	past
+web, net or vine	pavučina či síť
+bridge or vent	most či průduch
+rubble or bones	suť či kosti
+altar or cage	oltář či klec
+lever	páka
+statue	socha
+healing pod	léčivý plod
+totem	totem
 Pure Mage	Čistý mág
 Ascend without using a weapon.	Vystup nahoru bez použití zbraně.
 Pure Warrior	Čistý válečník
