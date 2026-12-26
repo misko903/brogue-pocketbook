@@ -10,7 +10,7 @@
          }
          if (!playingBack && languageName()) {
              snprintf(buttons[buttonCount].text, BUTTON_TEXT_SIZE, "  %s: %s  ", tr("Language"), languageName());
-@@ -477,24 +480,115 @@
+@@ -477,24 +480,124 @@
      if (chosen >= 0 && chosen != current) setLanguage(chosen);
  }
  
@@ -54,21 +54,30 @@
 +    enum { PAGES = 4, COLUMNS = 2, SIGN_WIDTH = 3 };
 +    static const mapSign *const pages[PAGES] = {itemSigns, placeSigns, smallCreatureSigns, bigCreatureSigns};
 +    static const char *const names[PAGES] = {"Items", "Places", "Creatures a-w", "Creatures B-Z"};
-+    short page = 0;
++    short page = 0, mostRows = 0, longest[COLUMNS] = {0};
++
++    for (short p = 0; p < PAGES; p++) {  // all the pages are equally large
++        short count = 0;
++        while (pages[p][count].name) {
++            count++;
++        }
++        const short rows = (count + COLUMNS - 1) / COLUMNS;
++        mostRows = max(mostRows, rows);
++        for (short i = 0; i < count; i++) {
++            longest[i / rows] = max(longest[i / rows], strLenWithoutEscapes(tr(pages[p][i].name)));
++        }
++    }
 +
 +    do {
 +        const mapSign *signs = pages[page];
 +        brogueButton buttons[PAGES];
 +        screenDisplayBuffer dbuf;
-+        short count = 0, longest[COLUMNS] = {0};
++        short count = 0;
 +
 +        while (signs[count].name) {
 +            count++;
 +        }
 +        const short rows = (count + COLUMNS - 1) / COLUMNS;
-+        for (short i = 0; i < count; i++) {
-+            longest[i / rows] = max(longest[i / rows], strLenWithoutEscapes(tr(signs[i].name)));
-+        }
 +        for (short i = 0; i < PAGES; i++) {
 +            initializeButton(&(buttons[i]));
 +            snprintf(buttons[i].text, BUTTON_TEXT_SIZE, "  %s  ", names[i]);
@@ -76,7 +85,7 @@
 +        const short first = SIGN_WIDTH + longest[0] + 2, last = SIGN_WIDTH + longest[1] + 1, needed = first + last;
 +        const short buttonWidth = max((needed + 1) / COLUMNS, widestButton(buttons, PAGES) + 2), width = COLUMNS * buttonWidth;
 +        const short second = min(max(first, buttonWidth), width - last); // where the second column begins
-+        const short height = rows + 6, x = (COLS - width) / 2, y = (ROWS - height) / 2;
++        const short height = mostRows + 6, x = (COLS - width) / 2, y = (ROWS - height) / 2;
 +        makeButtonsEven(buttons, PAGES, buttonWidth - 2);
 +        buttons[(page + 1) % PAGES].hotkey[0] = DOWN_ARROW; // the page keys of the reader
 +        buttons[(page + PAGES - 1) % PAGES].hotkey[0] = UP_ARROW;
@@ -90,7 +99,7 @@
 +        }
 +        for (short i = 0; i < PAGES; i++) {
 +            buttons[i].x = x + 1 + i % COLUMNS * buttonWidth;
-+            buttons[i].y = y + rows + 3 + i / COLUMNS * 2;
++            buttons[i].y = y + mostRows + 3 + i / COLUMNS * 2;
 +        }
 +        rectangularShading(x, y, width, height, &interfaceBoxColor, INTERFACE_OPACITY, &dbuf);
 +
@@ -131,7 +140,7 @@
  }
  
  #define MAX_MENU_BUTTON_COUNT 5
-@@ -2734,6 +2828,9 @@
+@@ -2734,6 +2837,9 @@
          case BROGUE_HELP_KEY:
              showGuide();
              break;
