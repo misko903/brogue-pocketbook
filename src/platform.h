@@ -34,6 +34,8 @@ void gameKey(long key);                            // a key of Brogue
 bool gameFind(const char *text, int *px, int *py);  // where the display shows a text of the game
 bool gameInSync(void);
 bool gameWaiting(void);      // the game has handled all input and waits for more
+bool gameWaitDone(int ms);    // waits at most this long for gameWaiting()
+long gameCpuMs(void);        // how long the processor has worked for the game
 bool gameFinished(void);     // the player has quit the game
 // Copies the newest picture when it differs from the one taken last; `changed` is the area to redraw.
 bool gameTakeFrame(uint8_t *pixels, Rect *changed, bool *newLevel);

@@ -649,6 +649,29 @@ bool gameWaiting(void) {
     return w;
 }
 
+bool gameWaitDone(int ms) {
+    struct timespec until;
+    clock_gettime(CLOCK_MONOTONIC, &until);
+    until.tv_nsec += ms * 1000000L;
+    until.tv_sec += until.tv_nsec / 1000000000L;
+    until.tv_nsec %= 1000000000L;
+    pthread_mutex_lock(&lock);
+    int error = 0;
+    while (!waiting && !finished && !error) error = pthread_cond_timedwait(&wake, &lock, &until);
+    const bool w = waiting;
+    pthread_mutex_unlock(&lock);
+    return w;
+}
+
+long gameCpuMs(void) {
+    clockid_t clock;
+    struct timespec t;
+    pthread_mutex_lock(&lock);  // the thread is joined only after it has finished
+    const bool known = started && !finished && !pthread_getcpuclockid(thread, &clock) && !clock_gettime(clock, &t);
+    pthread_mutex_unlock(&lock);
+    return known ? t.tv_sec * 1000L + t.tv_nsec / 1000000L : 0;
+}
+
 bool gameFinished(void) {
     pthread_mutex_lock(&lock);
     const bool f = finished;

@@ -24,12 +24,13 @@
 #define LOG_PATH  "/mnt/ext1/system/brogue.log"
 #define VIEW_PATH "/mnt/ext1/system/config/desktop/view.json"
 
-enum { POLL_MS = 20, FULL_EVERY = 15, STOP_MS = 8000, LOG_LIMIT = 512 * 1024 };
+enum { POLL_MS = 1, WAIT_MS = 60, FULL_EVERY = 15, STOP_MS = 8000, LOG_LIMIT = 512 * 1024 };
 
 static uint8_t *pixels;
 static int width, height, partials;
 static bool running, held, keyboardOpen, polling, firstShown;
-static long inputAt, startedAt;
+static long inputAt, startedAt, cpuAt;
+static int sleepMode;
 
 static long nowMs(void) {
     struct timespec t;
@@ -142,9 +143,18 @@ static void lookForUpdate(void) {
     Dialog(ICON_QUESTION, "Brogue", text, yes, no, updateAnswer);
 }
 
+// While this thread waits for events, the reader lets the processor sleep or run slowly, and the thread of the game with
+// it. So the reader stays awake and this thread waits for the game, as long as the game works.
+static void stayAwake(bool awake) {
+    static bool now;
+    if (awake != now) iv_sleepmode(awake ? 0 : sleepMode);
+    now = awake;
+}
+
 static void startPolling(void) {
     if (polling) return;
     polling = true;
+    stayAwake(true);
     SetHardTimer("brogue_poll", poll, POLL_MS);
 }
 
@@ -159,7 +169,7 @@ static void removeTestApplication(void) {
 static void poll(void) {
     polling = false;
     if (!running) return;
-    const bool waiting = gameWaiting();  // asked first: then its last picture is ready
+    const bool waiting = gameWaitDone(WAIT_MS);  // asked first: then its last picture is ready
     Rect r;
     bool newLevel = false;
     if (gameTakeFrame(pixels, &r, &newLevel)) {
@@ -179,7 +189,7 @@ static void poll(void) {
             if (fixMenu(VIEW_PATH, APP_DIR "/menu.moved")) logLine("menu: changed");
             logf_("ready after %ld ms", done - startedAt);
         } else if (waiting && inputAt) {
-            logf_("touch: game %ld ms, drawing %ld ms, area %dx%d", computed - inputAt, done - computed, r.w, r.h);
+            logf_("touch: game %ld ms, processor %ld ms, drawing %ld ms, area %dx%d", computed - inputAt, gameCpuMs() - cpuAt, done - computed, r.w, r.h);
         }
     }
     if (gameFinished()) {
@@ -188,6 +198,7 @@ static void poll(void) {
         return;
     }
     if (waiting) {
+        stayAwake(false);
         inputAt = 0;
         offerKeyboard();
         if (gameWantsUpdate()) lookForUpdate();
@@ -198,9 +209,30 @@ static void poll(void) {
 
 static void input(InputKind kind, int x, int y) {
     if (!running || keyboardOpen) return;
-    if (!inputAt) inputAt = nowMs();
+    if (!inputAt) {
+        inputAt = nowMs();
+        cpuAt = gameCpuMs();
+    }
     gameInput(kind, x, y);
     startPolling();
+}
+
+// How fast the processor may run, for the log.
+static void logClock(void) {
+    static const char *const names[] = {"scaling_governor", "scaling_min_freq", "scaling_max_freq", "scaling_cur_freq"};
+    char text[160];
+    int n = snprintf(text, sizeof text, "sleep mode %d, processor", sleepMode);
+    for (int i = 0; i < 4; i++) {
+        char path[80], value[24] = "?";
+        snprintf(path, sizeof path, "/sys/devices/system/cpu/cpu0/cpufreq/%s", names[i]);
+        FILE *f = fopen(path, "r");
+        if (f) {
+            if (fscanf(f, "%23s", value) != 1) strcpy(value, "?");
+            fclose(f);
+        }
+        n += snprintf(text + n, sizeof text - (size_t)n, " %s", value);
+    }
+    logLine(text);
 }
 
 static void start(void) {
@@ -210,6 +242,8 @@ static void start(void) {
     startedAt = nowMs();
     logf_("start %s (" BP_PLATFORM "), reader %s, firmware %s, display %dx%d", BP_VERSION,
           GetDeviceModel() ? GetDeviceModel() : "?", GetSoftwareVersion() ? GetSoftwareVersion() : "?", width, height);
+    sleepMode = GetSleepmode();
+    logClock();
     mkdir(SAVES_DIR, 0755);
     static char language[3];
     snprintf(language, sizeof language, "%.2s", currentLang() ? currentLang() : "en");
@@ -267,6 +301,7 @@ static int handler(int type, int par1, int par2) {
         case EVT_EXIT:
             if (running) {
                 running = false;
+                stayAwake(false);
                 logLine(gameStop(STOP_MS) ? "exit" : "exit without waiting for the game");
             }
             break;

@@ -1,0 +1,43 @@
+--- a/src/brogue/IO.c
++++ b/src/brogue/IO.c
+@@ -2204,6 +2204,11 @@
+     }
+ }
+ 
++// A reader shows a picture only when the game waits for the player. The pictures of an animation are not even computed.
++static boolean animationsAreSeen(void) {
++    return !rogue.gameInProgress || rogue.playbackMode;
++}
++
+ // Takes a list of locations, a color and a list of strengths and flashes the foregrounds of those locations.
+ // Strengths are percentages measuring how hard the color flashes at its peak.
+ void flashForeground(short *x, short *y, const color **flashColor, short *flashStrength, short count, short frames) {
+@@ -2230,7 +2235,7 @@
+         bakeColor(&bColor[i]);
+     }
+ 
+-    for (j=frames; j>= 0; j--) {
++    for (j = (animationsAreSeen() ? frames : 0); j>= 0; j--) {
+         for (i=0; i<count; i++) {
+             percent = flashStrength[i] * j / frames;
+             newColor = fColor[i];
+@@ -2575,7 +2580,9 @@
+ }
+ 
+ boolean pauseBrogue(short milliseconds, PauseBehavior behavior) {
+-    commitDraws();
++    if (animationsAreSeen()) {
++        commitDraws();  // otherwise before the game waits, in nextBrogueEvent()
++    }
+     if (rogue.playbackMode && rogue.playbackFastForward) {
+         return true;
+     }
+@@ -3079,7 +3086,7 @@
+     short oldRNG;
+     const int stepInMs = 16;
+ 
+-    if (rogue.playbackFastForward) {
++    if (rogue.playbackFastForward || !animationsAreSeen()) {
+         return;
+     }
+ 
