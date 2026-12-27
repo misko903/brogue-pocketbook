@@ -932,6 +932,7 @@ Ancient ogres versed in the eldritch arts have assembled this totem and imbued <
 Often hunting in packs, leathery wings and keen senses guide the vampire bat unerringly to <his|her|its> prey.	Upírie netopiere často lovia v kŕdľoch. Kožovité krídla a ostré zmysly ich neomylne vedú ku koristi.
 This monstrous centipede's incisors are imbued with a horrible venom that will slowly kill <his|her|its> prey.	Hryzadlá obrovskej stonožky sú plné strašného jedu, ktorý jej korisť pomaly zabíja.
 <he|she|it> has been infested by deadly lichen spores; poisonous fungus will spread from <his|her|its> corpse when <he|she|it> dies.	Napadli ho smrteľné výtrusy lišajníka. Keď zomrie, z mŕtvoly sa rozšíri jedovatá huba.
+(If the {n} is enchanted, {d} image<s|> will appear {d}% of the time, and will last {d} turn<s|>.)	(Po vylepšení: {3} % zásahov, zbraní {2}, ťahov {4}.)
 (If the {n} is enchanted, the chance will increase to {d}% and the duration will increase to {d} turns.)	(Po vylepšení stúpne pravdepodobnosť na {2} % a trvanie na {3} ťahov.)
 A spectral outline of a knight carrying a battleaxe casts an ethereal light on <his|her|its> surroundings.	Prízračný obrys rytiera s bojovou sekerou vrhá na okolie éterické svetlo.
 The acid mound squelches softly across the ground, leaving a trail of hissing goo in <his|her|its> path.	Kyselinová kopa mľaskavo lezie po zemi a necháva za sebou stopu syčiaceho slizu.
@@ -1199,6 +1200,15 @@ Already at turn {d}	Už je ťah {1}
 {n} splits in two!	{1} sa delí na dvoje!
 your {n} corrodes!	{1} hrdzavie!
 {n} slams against {n}	{1} naráža ({2})
+you are {w}<, burning,|> over {n} <in|on> {n}.	pod sebou máš {2a}.
+you are {w}<, burning,|> over {n}.	pod sebou máš {2a}.
+you are {w}<, burning,|> <through|across|in|on> {n}.	si tu: {2}.
+(It must have been {n}.)	(Musí to byť {1}.)
+(It must be {n}.)	(Musí to byť {1}.)
+you already know <it's|they're> {n}.	už vieš, že je to {1}.
+{n} shoots a spark	{1} vystreľuje iskru
+{n} shoots an arrow	{1} strieľa šíp
+the {n} hits you	{1} ťa zasahuje
 {n} <is|are> {w}, burning, <over|through|across|in|on> {n}.	{1} horí a {2} ({3}).
 you use your {n} {r}.	používaš {1a}.
 you are hungry< and have no food|>.	máš hlad.
@@ -1798,6 +1808,7 @@ clutches	zviera
 bludgeons	mláti
 pummels	mláti päsťami
 tail-whips	šľahá chvostom
+whips	šľahá
 lashes	šľahá
 grazes	škrabne
 slices	seká

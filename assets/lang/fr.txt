@@ -888,6 +888,7 @@ Ancient ogres versed in the eldritch arts have assembled this totem and imbued <
 Often hunting in packs, leathery wings and keen senses guide the vampire bat unerringly to <his|her|its> prey.	Les chauves-souris vampires chassent souvent en bande. Leurs ailes de cuir et leurs sens aiguisés les mènent droit à leur proie.
 This monstrous centipede's incisors are imbued with a horrible venom that will slowly kill <his|her|its> prey.	Les crocs de ce mille-pattes géant portent un venin horrible qui tue lentement sa proie.
 <he|she|it> has been infested by deadly lichen spores; poisonous fungus will spread from <his|her|its> corpse when <he|she|it> dies.	Des spores de lichen mortelles l'ont infesté. À sa mort, un champignon venimeux sortira du cadavre.
+(If the {n} is enchanted, {d} image<s|> will appear {d}% of the time, and will last {d} turn<s|>.)	(Après amélioration : {3} % des touches, armes : {2}, tours : {4}.)
 (If the {n} is enchanted, the chance will increase to {d}% and the duration will increase to {d} turns.)	(Après amélioration : {2} % de chances et {3} tours.)
 A spectral outline of a knight carrying a battleaxe casts an ethereal light on <his|her|its> surroundings.	La silhouette spectrale d'un chevalier à la hache de guerre répand une lumière éthérée.
 The acid mound squelches softly across the ground, leaving a trail of hissing goo in <his|her|its> path.	Le monticule d'acide rampe mollement sur le sol et laisse une traînée de bave sifflante.
@@ -1130,7 +1131,7 @@ you use your {n} to {r}.	vous utilisez {1ya}.
 Free the captive {n}?	Libérer {1ta} ?
 you are paralyzed!	vous ne pouvez plus bouger !
 {n}: {d}% health, asleep	{1b} : {2} % de santé, dort
-you now have {n} ({r}).	vous avez {1a} ({2}).
+you now have {n} ({r}).	vous avez {1a}.
 Relabeled {n} as ({r});	Nouvelle lettre : {1b} ({2});
 you can't apply {n}.	cela ne s'utilise pas : {1b}.
 another {n} appears!	un autre apparaît : {1b} !
@@ -1141,7 +1142,7 @@ you plunge into {n}!	vous plongez : {1b} !
 Check for updates	Mises à jour
 (Your {n} must be {r}.)	(L'objet doit être prêt.)
 {t}, amulet in hand.	{1}, l'amulette en main.
-you now have {n} ({r})	vous avez {1a} ({2})
+you now have {n} ({r})	vous avez {1a}
 {n} looks healthier	{1} semble aller mieux
 you deflect the {n}	vous déviez {1ta}
 {n} incants darkly!	{1} incante sombrement !
@@ -1155,6 +1156,15 @@ Already at turn {d}	Déjà au tour {1}
 {n} splits in two!	{1} se divise en deux !
 your {n} corrodes!	{1y} se corrode !
 {n} slams against {n}	{1} heurte {2a}
+you are {w}<, burning,|> over {n} <in|on> {n}.	sous vos pieds : {2}.
+you are {w}<, burning,|> over {n}.	sous vos pieds : {2}.
+you are {w}<, burning,|> <through|across|in|on> {n}.	vous êtes ici : {2b}.
+(It must have been {n}.)	(C'était sûrement {1}.)
+(It must be {n}.)	(C'est sûrement {1}.)
+you already know <it's|they're> {n}.	vous savez déjà ce que c'est : {1b}.
+{n} shoots a spark	{1t} tire une étincelle
+{n} shoots an arrow	{1t} tire une flèche
+the {n} hits you	{1t} vous touche
 {n} <is|are> {w}, burning, <over|through|across|in|on> {n}.	{1} brûle et {2} ({3b}).
 you use your {n} {r}.	vous utilisez {1ya}.
 you are hungry< and have no food|>.	vous avez faim.
@@ -1754,6 +1764,7 @@ clutches	agrippe
 bludgeons	assomme
 pummels	martèle
 tail-whips	fouette
+whips	fouette
 lashes	cingle
 grazes	érafle
 slices	entaille

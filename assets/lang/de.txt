@@ -888,6 +888,7 @@ Ancient ogres versed in the eldritch arts have assembled this totem and imbued <
 Often hunting in packs, leathery wings and keen senses guide the vampire bat unerringly to <his|her|its> prey.	Vampirfledermäuse jagen oft in Schwärmen. Lederne Flügel und scharfe Sinne führen sie unfehlbar zu ihrer Beute.
 This monstrous centipede's incisors are imbued with a horrible venom that will slowly kill <his|her|its> prey.	Die Kiefer dieses riesigen Tausendfüßlers sind voller furchtbaren Gifts, das seine Beute langsam tötet.
 <he|she|it> has been infested by deadly lichen spores; poisonous fungus will spread from <his|her|its> corpse when <he|she|it> dies.	Tödliche Flechtensporen haben es befallen. Stirbt es, breitet sich von der Leiche giftiger Pilz aus.
+(If the {n} is enchanted, {d} image<s|> will appear {d}% of the time, and will last {d} turn<s|>.)	(Nach Verbesserung: {3} % der Treffer, {2} Waffen, {4} Züge.)
 (If the {n} is enchanted, the chance will increase to {d}% and the duration will increase to {d} turns.)	(Nach Verzauberung: {2} % Wahrscheinlichkeit, {3} Züge.)
 A spectral outline of a knight carrying a battleaxe casts an ethereal light on <his|her|its> surroundings.	Der geisterhafte Umriss eines Ritters mit Streitaxt wirft ein ätherisches Licht auf die Umgebung.
 The acid mound squelches softly across the ground, leaving a trail of hissing goo in <his|her|its> path.	Der Säurehügel schmatzt leise über den Boden und hinterlässt eine Spur zischenden Schleims.
@@ -1155,6 +1156,15 @@ Already at turn {d}	Bereits bei Zug {1}
 {n} splits in two!	{1} teilt sich in zwei!
 your {n} corrodes!	{1y} rostet!
 {n} slams against {n}	{1} prallt gegen {2a}
+you are {w}<, burning,|> over {n} <in|on> {n}.	zu deinen Füßen: {2}.
+you are {w}<, burning,|> over {n}.	zu deinen Füßen: {2}.
+you are {w}<, burning,|> <through|across|in|on> {n}.	du bist hier: {2b}.
+(It must have been {n}.)	(Das muss {1} gewesen sein.)
+(It must be {n}.)	(Das muss {1} sein.)
+you already know <it's|they're> {n}.	du weißt bereits, was das ist: {1b}.
+{n} shoots a spark	{1t} schießt einen Funken
+{n} shoots an arrow	{1t} schießt einen Pfeil ab
+the {n} hits you	{1t} trifft dich
 {n} <is|are> {w}, burning, <over|through|across|in|on> {n}.	{1} brennt und {2} ({3b}).
 you use your {n} {r}.	du benutzt {1ya}.
 you are hungry< and have no food|>.	du bist hungrig.
@@ -1754,6 +1764,7 @@ clutches	umklammert
 bludgeons	knüppelt
 pummels	verdrischt
 tail-whips	peitscht
+whips	peitscht
 lashes	peitscht
 grazes	streift
 slices	schneidet

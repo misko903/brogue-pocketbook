@@ -11,7 +11,7 @@
 
 enum {
     ESCAPE = 25, ESCAPE_BYTES = 4,  // a colour of the engine
-    BUCKETS = 4096, CACHE = 1024, GRAVES = 16, MAX_TEXT = 16384, MAX_PHRASE = 512,
+    BUCKETS = 4096, CACHE = 1024, ANSWERS = 16384, GRAVES = 16, MAX_TEXT = 16384, MAX_PHRASE = 512,
     MAX_CAPTURES = 10, MAX_SEGMENTS = 160, MAX_COLORS = 200, RUN_EXACT = 8, RUN_PATTERN = 4
 };
 enum { S_TEXT, S_PATTERNS, S_NOUNS, S_ADJ, S_KINDS, S_VERBS, S_WORDS, S_PHRASES, S_TAILS, S_CLAUSES, S_ARTICLES, S_RULES, S_JOINS, S_COUNT };
@@ -507,7 +507,22 @@ static bool translateList(const char *s, int len, char *out, int size, int depth
     return n > 0;
 }
 
-static bool fits(const Capture *c, int depth) {
+// A free text stays within one sentence, so that a pattern never swallows the sentences between two others.
+static bool oneSentence(const char *s, int len) {
+    for (int i = 0; i + 2 < len; i++) {
+        if (s[i] == '\n') return false;
+        if (strchr(".!?", s[i]) && s[i + 1] == ' ' && (isupper((unsigned char)s[i + 2]) || s[i + 2] == ' ' || s[i + 2] == '(')) return false;
+    }
+    return true;
+}
+
+// Many patterns ask about the same piece of the same text, so the answers for the text being translated are kept.
+typedef struct { unsigned text; int from, len; char kind, depth; bool fits; } Answer;
+static Answer answers[ANSWERS];
+static char plain[MAX_TEXT];  // the text being translated, without its colours
+static unsigned plainNumber;
+
+static bool fitsAnew(const Capture *c, int depth) {
     const char *s = c->at;
     const int len = c->len;
     if (!len) return c->kind == 'r';
@@ -526,8 +541,18 @@ static bool fits(const Capture *c, int depth) {
         case 'j': return find(S_ADJ, s, len) != NULL;
         case 'k': return find(S_KINDS, s, len) != NULL;
         case 'p': case 'l': { char out[1024]; return translateList(s, len, out, sizeof out, depth); }
-        default: return true;
+        default: return oneSentence(s, len);
     }
+}
+
+static bool fits(const Capture *c, int depth) {
+    if ((c->kind != 'n' && c->kind != 'p' && c->kind != 'l') || c->at < plain || c->at >= plain + sizeof plain) return fitsAnew(c, depth);
+    const int from = (int)(c->at - plain);
+    Answer *a = &answers[((unsigned)from * 31u + (unsigned)c->len * 1009u + (unsigned)depth * 7u + (c->kind == 'n')) % ANSWERS];
+    if (a->text == plainNumber && a->from == from && a->len == c->len && a->kind == c->kind && a->depth == depth) return a->fits;
+    const bool answer = fitsAnew(c, depth);
+    *a = (Answer){plainNumber, from, c->len, c->kind, (char)depth, answer};
+    return answer;
 }
 
 typedef struct { const char *s, *end; Capture captures[MAX_CAPTURES]; const char *pattern; int depth; } Match;
@@ -561,7 +586,7 @@ static bool match(Match *m, const char *p, const char *s, const char *after) {
                 if (literal && (e == m->end || *e != next)) continue;
                 Capture c = {s, (int)(e - s), p[1]};
                 if (p[1] == 'd' && e > s && !strchr("+-.0123456789", e[-1])) return false;
-                if (c.kind != 'r' && !fits(&c, m->depth + 1)) continue;
+                if (!fits(&c, m->depth + 1)) continue;
                 if (!match(m, p + 3, e, after)) continue;
                 m->captures[i] = c;
                 return true;
@@ -628,7 +653,7 @@ static void compose(const char *t, const Match *m, char *out, int size) {
             appendText(text, sizeof text, find(c->kind == 'v' ? S_VERBS : c->kind == 'w' ? S_WORDS : S_KINDS, s, len)->value);
         } else if (c->kind == 'p' || c->kind == 'l') {
             translateList(s, len, text, sizeof text, m->depth);
-        } else if (c->kind != 'r' || !translatePhrase(s, len, text, sizeof text, m->depth + 1)) {
+        } else if ((c->kind != 'r' && c->kind != 't') || !translatePhrase(s, len, text, sizeof text, m->depth + 1)) {
             append(text, sizeof text, s, len);
         }
         appendText(out, size, text);
@@ -650,6 +675,10 @@ static bool tryPatterns(int section, const char *s, int len, char *out, int size
     if (depth > 4) return false;
     for (int i = 0; i < lists[section].count; i++) {
         const Pattern *p = &lists[section].items[i];
+        if (len > 1 && *p->en != '{' && *p->en != '<') {  // most of them begin otherwise
+            if (tolower((unsigned char)*p->en) != tolower((unsigned char)*s)) continue;
+            if (p->en[1] && p->en[1] != '{' && p->en[1] != '<' && p->en[1] != s[1]) continue;
+        }
         if (p->needleLen > len || (p->needleLen && !contains(s, len, p->needle, p->needleLen))) continue;
         Match m = {.s = s, .end = s + len, .pattern = p->en, .depth = depth};
         if (!match(&m, p->en, s, NULL)) continue;
@@ -750,7 +779,7 @@ static int cut(const char *s, int from, int len, Segment *out) {
 typedef struct { int at; char bytes[ESCAPE_BYTES]; } Color;
 
 static bool translate(const char *text, char *out, int size) {
-    static char plain[MAX_TEXT], piece[MAX_TEXT];
+    static char piece[MAX_TEXT];
     static Color colors[MAX_COLORS];
     int len = 0, colorCount = 0;
     for (const char *s = text; *s;) {
@@ -766,12 +795,13 @@ static bool translate(const char *text, char *out, int size) {
         }
     }
     plain[len] = 0;
+    plainNumber++;
 
     // what stands before the text: spaces, bullets, the letter of an item
     int start = 0;
-    while (start < len && strchr(" *~\n", plain[start])) start++;
-    if (start + 2 < len && isalnum((unsigned char)plain[start]) && plain[start + 1] == ')') start += 2;
-    while (start < len && strchr(" *~\n", plain[start])) start++;
+    while (start < len && strchr(" *~}\n", plain[start])) start++;
+    if (start + 2 < len && isalnum((unsigned char)plain[start]) && strchr(")}", plain[start + 1])) start += 2;  // } for a protected one
+    while (start < len && strchr(" *~}\n", plain[start])) start++;
     if (!hasLetters(plain + start, len - start)) return false;
 
     static Segment segments[MAX_SEGMENTS];

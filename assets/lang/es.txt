@@ -888,6 +888,7 @@ Ancient ogres versed in the eldritch arts have assembled this totem and imbued <
 Often hunting in packs, leathery wings and keen senses guide the vampire bat unerringly to <his|her|its> prey.	Los murciélagos vampiro suelen cazar en grupo. Sus alas de cuero y sus sentidos agudos los llevan sin fallo a la presa.
 This monstrous centipede's incisors are imbued with a horrible venom that will slowly kill <his|her|its> prey.	Los colmillos de este ciempiés gigante llevan un veneno horrible que mata despacio a su presa.
 <he|she|it> has been infested by deadly lichen spores; poisonous fungus will spread from <his|her|its> corpse when <he|she|it> dies.	Lo han infestado mortales esporas de liquen. Al morir, un hongo venenoso brotará de su cadáver.
+(If the {n} is enchanted, {d} image<s|> will appear {d}% of the time, and will last {d} turn<s|>.)	(Tras mejorarla: {3} % de los aciertos, armas: {2}, turnos: {4}.)
 (If the {n} is enchanted, the chance will increase to {d}% and the duration will increase to {d} turns.)	(Al mejorarlo: {2} % de probabilidad y {3} turnos.)
 A spectral outline of a knight carrying a battleaxe casts an ethereal light on <his|her|its> surroundings.	La silueta espectral de un caballero con hacha de guerra da una luz etérea.
 The acid mound squelches softly across the ground, leaving a trail of hissing goo in <his|her|its> path.	El montículo ácido se arrastra blandamente por el suelo y deja un rastro de baba siseante.
@@ -1130,7 +1131,7 @@ you use your {n} to {r}.	usas {1ya}.
 Free the captive {n}?	¿Liberar {1ta}?
 you are paralyzed!	¡no puedes moverte!
 {n}: {d}% health, asleep	{1b}: {2} % de salud, duerme
-you now have {n} ({r}).	tienes {1a} ({2}).
+you now have {n} ({r}).	tienes {1a}.
 Relabeled {n} as ({r});	Nueva letra: {1b} ({2});
 you can't apply {n}.	esto no se puede usar: {1b}.
 another {n} appears!	¡aparece otra criatura: {1b}!
@@ -1141,7 +1142,7 @@ you plunge into {n}!	¡caes: {1b}!
 Check for updates	Actualizaciones
 (Your {n} must be {r}.)	(El objeto debe estar listo.)
 {t}, amulet in hand.	{1}, con el amuleto.
-you now have {n} ({r})	tienes {1a} ({2})
+you now have {n} ({r})	tienes {1a}
 {n} looks healthier	{1} tiene mejor aspecto
 you deflect the {n}	desvías {1ta}
 {n} incants darkly!	¡{1} conjura sombríamente!
@@ -1155,6 +1156,15 @@ Already at turn {d}	Ya es el turno {1}
 {n} splits in two!	¡{1} se divide en dos!
 your {n} corrodes!	¡{1y} se corroe!
 {n} slams against {n}	{1} choca con {2}
+you are {w}<, burning,|> over {n} <in|on> {n}.	bajo tus pies: {2}.
+you are {w}<, burning,|> over {n}.	bajo tus pies: {2}.
+you are {w}<, burning,|> <through|across|in|on> {n}.	estás aquí: {2b}.
+(It must have been {n}.)	(Debía de ser {1}.)
+(It must be {n}.)	(Debe de ser {1}.)
+you already know <it's|they're> {n}.	ya sabes qué es: {1b}.
+{n} shoots a spark	{1t} dispara una chispa
+{n} shoots an arrow	{1t} dispara una flecha
+the {n} hits you	{1t} te alcanza
 {n} <is|are> {w}, burning, <over|through|across|in|on> {n}.	{1} arde y {2} ({3b}).
 you use your {n} {r}.	usas {1ya}.
 you are hungry< and have no food|>.	tienes hambre.
@@ -1754,6 +1764,7 @@ clutches	aferra
 bludgeons	aporrea
 pummels	machaca
 tail-whips	azota
+whips	azota
 lashes	fustiga
 grazes	roza
 slices	raja
