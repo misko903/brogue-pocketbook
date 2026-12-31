@@ -62,10 +62,10 @@ int main(void) {
     mkdir(in("applications"), 0755);
     mkdir(in("applications/brogue"), 0755);
     put("applications/brogue/brogue", "one");
-    pack("applications/brogue/lang/xx.txt", "two");
+    pack("applications/brogue/lang/xx.lang", "two");
     CHECK(installPackage(in("p.zip"), root, error, sizeof error));
     CHECK(has("applications/brogue/brogue", "two") && has("applications/brogue/brogue.old", "one"));
-    CHECK(has("applications/brogue/lang/xx.txt", "text") && has("applications/brogue/lang/xx.txt.new", NULL));
+    CHECK(has("applications/brogue/lang/xx.lang", "text") && has("applications/brogue/lang/xx.lang.new", NULL));
     CHECK(has("applications/brogue/update.pending", ""));
     confirmUpdate(in("applications/brogue"));
     CHECK(has("applications/brogue/brogue.old", NULL) && has("applications/brogue/update.pending", NULL));

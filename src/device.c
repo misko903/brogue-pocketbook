@@ -20,7 +20,7 @@
 #define APP_DIR   "/mnt/ext1/applications/brogue"
 #define SAVES_DIR "/mnt/ext1/system/brogue"
 #define TEST_DIR  "/mnt/ext1/system/brogue-test"
-#define ZIP_PATH  APP_DIR "/update.zip"
+#define ZIP_PATH  APP_DIR "/update.part"
 #define CA_PATH   APP_DIR "/cacert.pem"
 #define LOG_PATH  "/mnt/ext1/system/brogue.log"
 #define VIEW_PATH "/mnt/ext1/system/config/desktop/view.json"
@@ -166,6 +166,18 @@ static void removeTestApplication(void) {
     rmdir(TEST_DIR);  // only when nothing else is there
 }
 
+// Up to 0.3.12 these had names of texts, so the reader showed them among the books. Packages only add files.
+static void removeOldTexts(void) {
+    static const char *const names[] = {"lang/sk", "lang/cs", "lang/de", "lang/fr", "lang/es", "DejaVu-LICENSE", "ICON-LICENSE", "README"};
+    for (int i = 0; i < 8; i++) {
+        char path[120], fresh[120];
+        snprintf(fresh, sizeof fresh, APP_DIR "/%s%s", names[i], i < 5 ? ".lang" : "");
+        snprintf(path, sizeof path, APP_DIR "/%s%s", names[i], i < 7 ? ".txt" : ".md");
+        if (!access(fresh, F_OK) && !remove(path)) logf_("removed %s", path);
+    }
+    remove(APP_DIR "/update.zip");
+}
+
 // Only while the game works; a waiting game costs no battery.
 static void poll(void) {
     polling = false;
@@ -187,6 +199,7 @@ static void poll(void) {
             firstShown = true;
             confirmUpdate(APP_DIR);
             removeTestApplication();
+            removeOldTexts();
             if (fixMenu(VIEW_PATH, APP_DIR "/menu.moved")) logLine("menu: changed");
             logf_("ready after %ld ms", done - startedAt);
         } else if (waiting && inputAt) {
