@@ -20,7 +20,7 @@
 #define APP_DIR   "/mnt/ext1/applications/brogue"
 #define SAVES_DIR "/mnt/ext1/system/brogue"
 #define TEST_DIR  "/mnt/ext1/system/brogue-test"
-#define ZIP_PATH  APP_DIR "/update.zip"
+#define ZIP_PATH  APP_DIR "/update.download"  // not .zip, which can be a book for the reader
 #define CA_PATH   APP_DIR "/cacert.pem"
 #define LOG_PATH  "/mnt/ext1/system/brogue.log"
 #define VIEW_PATH "/mnt/ext1/system/config/desktop/view.json"
@@ -187,6 +187,7 @@ static void poll(void) {
             firstShown = true;
             confirmUpdate(APP_DIR);
             removeTestApplication();
+            removeFalseBooks(APP_DIR);
             if (fixMenu(VIEW_PATH, APP_DIR "/menu.moved")) logLine("menu: changed");
             logf_("ready after %ld ms", done - startedAt);
         } else if (waiting && inputAt) {

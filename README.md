@@ -93,7 +93,7 @@ When the reader is in its dark mode (firmware 6.8 or newer), the game is dark to
 
 ## Questions
 
-**How do I change the language?** Menu > Language. A new language is one text file, see
+**How do I change the language?** Menu > Language. A new language is one text file with the ending `.lang`, see
 [docs/translating.md](docs/translating.md). Corrections of the present ones are welcome too.
 
 **Where are my games?** In `system/brogue/` on the reader. The log is `system/brogue.log`; please attach it when you
@@ -117,5 +117,5 @@ Brogue is by Brian Walker, Brogue CE by its maintainers and contributors. This p
 by PocketBook. License: AGPL-3.0 (`LICENSE`).
 
 Icon: Brogue CE from [Arcticons](https://github.com/Arcticons-Team/Arcticons), CC BY-SA 4.0, adapted
-(`assets/ICON-LICENSE.txt`). Font: DejaVu Sans Mono (`assets/DejaVu-LICENSE.txt`). Font rendering: stb_truetype (public domain). Zip: miniz (MIT).
+(`assets/ICON-LICENSE`). Font: DejaVu Sans Mono (`assets/DejaVu-LICENSE`). Font rendering: stb_truetype (public domain). Zip: miniz (MIT).
 Certificates: Mozilla's list from curl.se (MPL-2.0).

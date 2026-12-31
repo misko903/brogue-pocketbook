@@ -1,4 +1,4 @@
-"""Draws the icon for the menu of the reader from assets/icon.svg (Brogue CE from Arcticons, see assets/ICON-LICENSE.txt):
+"""Draws the icon for the menu of the reader from assets/icon.svg (Brogue CE from Arcticons, see assets/ICON-LICENSE):
 assets/icon.bmp and assets/icon_f.bmp (selected). The empty border is cut off, so the lines of the original are
 2.5 of 100 points thick, a little thinner than in the menu of PocketBook: the small signs need it.
 The market shows the same picture: python tools/make_icon.py pocketbook-market/catalog/icons/brogue.png

@@ -19,5 +19,8 @@ bool sha256File(const char *path, char out[65]);
 // assets/brogue.app returns the old ones.
 bool installPackage(const char *zip, const char *root, char *error, int errorSize);
 void confirmUpdate(const char *directory);
+// Up to 0.3.11 the dictionaries and licenses were *.txt and the reader showed them among the books. Removes those files;
+// a dictionary the player added is renamed to *.lang. Only after confirmUpdate: the previous program needs them.
+void removeFalseBooks(const char *directory);
 
 #endif

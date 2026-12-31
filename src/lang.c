@@ -126,7 +126,7 @@ bool langLoad(const char *directory, const char *wanted) {
     if (!strcmp(wanted, "en")) return true;
     if (strlen(wanted) >= sizeof code || strpbrk(wanted, "/.")) return false;
     char path[512];
-    snprintf(path, sizeof path, "%s/%s.txt", directory, wanted);
+    snprintf(path, sizeof path, "%s/%s.lang", directory, wanted);
     FILE *f = fopen(path, "rb");
     if (!f) return false;
     fseek(f, 0, SEEK_END);
@@ -170,7 +170,7 @@ int langList(const char *directory, Language *out, int most) {
     DIR *d = opendir(directory);
     for (struct dirent *e; d && count < most && (e = readdir(d));) {
         const size_t n = strcspn(e->d_name, ".");
-        if (!n || n >= sizeof out[0].code || strcmp(e->d_name + n, ".txt")) continue;
+        if (!n || n >= sizeof out[0].code || strcmp(e->d_name + n, ".lang")) continue;
         char path[512], line[64] = "";
         snprintf(path, sizeof path, "%s/%s", directory, e->d_name);
         FILE *f = fopen(path, "rb");

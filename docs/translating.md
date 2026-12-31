@@ -1,8 +1,8 @@
 # Adding a language
 
 The engine stays English and so do the saved games; texts are translated when they are shown (`src/lang.c`).
-A language is one file `assets/lang/<code>.txt` in UTF-8, where `<code>` has two letters like the language of the reader.
-`sk.txt` is the example. The first line is `# ` and the name of the language in itself. Lines are
+A language is one file `assets/lang/<code>.lang` in UTF-8, where `<code>` has two letters like the language of the reader.
+`sk.lang` is the example. The first line is `# ` and the name of the language in itself. Lines are
 `English<TAB>translation`, `\n` is a line break, texts without a translation stay English.
 
 | Section | What it holds |
