@@ -1,6 +1,7 @@
 #define _GNU_SOURCE
 #include "update.h"
 
+#include <dirent.h>
 #include <errno.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -238,4 +239,24 @@ void confirmUpdate(const char *directory) {
         snprintf(path, sizeof path, "%s/%s", directory, names[i]);
         remove(path);
     }
+}
+
+void removeFalseBooks(const char *directory) {
+    static const char *const names[] = {"DejaVu-LICENSE.txt", "ICON-LICENSE.txt", "update.zip"};
+    char path[PATH_SIZE], renamed[PATH_SIZE];
+    for (size_t i = 0; i < sizeof names / sizeof *names; i++) {
+        snprintf(path, sizeof path, "%s/%s", directory, names[i]);
+        remove(path);
+    }
+    snprintf(path, sizeof path, "%s/lang", directory);
+    DIR *d = opendir(path);
+    for (struct dirent *e; d && (e = readdir(d));) {
+        const size_t n = strcspn(e->d_name, ".");
+        if (!n || n > 15 || strcmp(e->d_name + n, ".txt")) continue;
+        snprintf(path, sizeof path, "%s/lang/%.*s.txt", directory, (int)n, e->d_name);
+        snprintf(renamed, sizeof renamed, "%s/lang/%.*s.lang", directory, (int)n, e->d_name);
+        if (!access(renamed, F_OK)) remove(path);
+        else rename(path, renamed);
+    }
+    if (d) closedir(d);
 }

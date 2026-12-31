@@ -62,10 +62,10 @@ int main(void) {
     mkdir(in("applications"), 0755);
     mkdir(in("applications/brogue"), 0755);
     put("applications/brogue/brogue", "one");
-    pack("applications/brogue/lang/xx.lang", "two");
+    pack("applications/brogue/lang/xx.txt", "two");
     CHECK(installPackage(in("p.zip"), root, error, sizeof error));
     CHECK(has("applications/brogue/brogue", "two") && has("applications/brogue/brogue.old", "one"));
-    CHECK(has("applications/brogue/lang/xx.lang", "text") && has("applications/brogue/lang/xx.lang.new", NULL));
+    CHECK(has("applications/brogue/lang/xx.txt", "text") && has("applications/brogue/lang/xx.txt.new", NULL));
     CHECK(has("applications/brogue/update.pending", ""));
     confirmUpdate(in("applications/brogue"));
     CHECK(has("applications/brogue/brogue.old", NULL) && has("applications/brogue/update.pending", NULL));
@@ -109,6 +109,21 @@ int main(void) {
     CHECK(installPackage(in("p.zip"), root, error, sizeof error));
     confirmUpdate(in("applications/brogue"));
     CHECK(has("applications/brogue/brogue-allwinner.old", NULL) && has("applications/brogue/brogue-rk3566.old", NULL) && !system(command) && has("applications/brogue/brogue", "script 2"));
+
+    // nothing in the application looks like a book
+    static const char *const old[] = {"DejaVu-LICENSE.txt", "ICON-LICENSE.txt", "update.zip", "lang/sk.txt", "lang/yy.txt"};
+    char name[100];
+    for (int i = 0; i < 5; i++) {
+        snprintf(name, sizeof name, "applications/brogue/%s", old[i]);
+        put(name, "old");
+    }
+    put("applications/brogue/lang/sk.lang", "new");
+    removeFalseBooks(in("applications/brogue"));
+    for (int i = 0; i < 5; i++) {
+        snprintf(name, sizeof name, "applications/brogue/%s", old[i]);
+        CHECK(has(name, NULL));
+    }
+    CHECK(has("applications/brogue/lang/sk.lang", "new") && has("applications/brogue/lang/yy.lang", "old"));
 
     // the choice of the program: assets/brogue.sh
     put("applications/brogue/brogue-allwinner", "#!/bin/sh\necho allwinner\n");

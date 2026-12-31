@@ -93,7 +93,7 @@ When the reader is in its dark mode (firmware 6.8 or newer), the game is dark to
 
 ## Questions
 
-**How do I change the language?** Menu > Language. A new language is one text file, see
+**How do I change the language?** Menu > Language. A new language is one text file with the ending `.lang`, see
 [docs/translating.md](docs/translating.md). Corrections of the present ones are welcome too.
 
 **Where are my games?** In `system/brogue/` on the reader. The log is `system/brogue.log`; please attach it when you
