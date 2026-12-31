@@ -89,6 +89,7 @@ A short guide opens in the first new game. Later it is in **Menu > How to play**
 
 What the patterns mean: lava is black with white waves, fire is black with a white flame, a chasm is dark with light
 dots, a known trap has a black frame and gas is hatched.
+When the reader is in its dark mode (firmware 6.8 or newer), the game is dark too and black and white change places.
 
 ## Questions
 

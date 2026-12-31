@@ -1,5 +1,6 @@
 // Brogue for PocketBook: the display, touches and buttons of the reader (InkView).
 #define _GNU_SOURCE
+#include <dlfcn.h>
 #include <inkview.h>
 #include <stdarg.h>
 #include <stdio.h>
@@ -257,6 +258,23 @@ static void start(void) {
     startPolling();
 }
 
+// Dark mode: firmware 6.8 and newer turns the colours of the display around by itself, but only for an application that
+// says it can bear it. Older firmware and the SDK do not have these calls, so the game has to start without them.
+enum { CAN_BE_DARK = 1, EVENT_DARK_CHANGED = 268 };  // APP_CAPABILITY_SUPPORT_SCREEN_INVERSION, EVT_SCREEN_INVERSION_MODE_CHANGED
+
+static bool isDark(void) {
+    bool (*dark)(void);
+    *(void **)&dark = dlsym(RTLD_DEFAULT, "IvGetScreenModeInversion");
+    return dark && dark();
+}
+
+static void allowDark(void) {
+    void (*allow)(int);
+    *(void **)&allow = dlsym(RTLD_DEFAULT, "IvSetAppCapability");
+    if (allow) allow(CAN_BE_DARK);
+    logf_("dark mode: %s", !allow ? "not in this firmware" : isDark() ? "on" : "off");
+}
+
 static void key(int code) {
     logf_("key 0x%02x", code);
     switch (code) {
@@ -273,6 +291,7 @@ static int handler(int type, int par1, int par2) {
     switch (type) {
         case EVT_INIT:
             SetPanelType(PANEL_DISABLED);
+            allowDark();
             break;
         case EVT_SHOW:
             if (!running && !firstShown) {
@@ -283,6 +302,11 @@ static int handler(int type, int par1, int par2) {
                 FullUpdate();
                 partials = 0;
             }
+            break;
+        case EVENT_DARK_CHANGED:  // the picture stays the same, the reader only has to show all of it again
+            logf_("dark mode: %s", isDark() ? "on" : "off");
+            FullUpdate();
+            partials = 0;
             break;
         case EVT_POINTERDOWN:
             held = false;
